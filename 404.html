@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/share-the-file/" />
     <title>Studio for Eclectic Architecture</title>
     <script>
       (function() {
@@ -16,7 +17,32 @@
           return;
         }
         // If visiting a route without trailing slash, redirect with trailing slash
-        var validRoutes = ["/about", "/careers", "/contact", "/projects", "/projects/architecture", "/projects/interior", "/projects/landscape", "/projects/bim"];
+        var validRoutes = [
+          "/about",
+          "/about-copy",
+          "/careers",
+          "/contact",
+          "/projects",
+          "/projects/architecture",
+          "/projects/interior",
+          "/projects/landscape",
+          "/projects/bim",
+          "/projects/rega-prime",
+          "/projects/sarika-estate",
+          "/projects/mantralayam",
+          "/projects/krishna-sindhura-hospital",
+          "/projects/gangadhar-estate",
+          "/projects/kishore-jain-kms-infra",
+          "/projects/sravya-residence",
+          "/projects/mallikarjun-reddy-residence",
+          "/projects/naksthravnam",
+          "/projects/laiton-crafts",
+          "/projects/mallikarjun-reddy-landscape",
+          "/projects/chandramouli",
+          "/projects/kishore-jain-duplex",
+          "/projects/mallikarjun-reddy-interior",
+          "/projects/matysa-villa"
+        ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {
             window.location.replace(base + validRoutes[i] + "/" + window.location.search + window.location.hash);

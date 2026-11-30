@@ -7,7 +7,7 @@ import { getProjectsByCategory, SEA_PROJECT_CATEGORIES, SEA_PROJECT_CATEGORY_HEA
 import SeaProjectShell from "@/components/SeaProjectShell";
 import architectureBanner from "@/assets/infra-three.webp";
 
-const COL_Y_RANGES: [string, string][] = [["0%", "4%"], ["10%", "-4%"], ["0%", "4%"]];
+const COL_Y_RANGES: [string, string][] = [["-7%", "7%"], ["7%", "-7%"], ["-7%", "7%"]];
 
 export default function SeaProjects({ category }: { category?: SeaProjectCategory }) {
   const projects = getProjectsByCategory(category);
