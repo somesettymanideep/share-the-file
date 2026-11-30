@@ -10,26 +10,42 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 (function(){
-  if(window.location.hostname.indexOf("github.io")!==-1){
-    var liveBase="https://share-the-file.lovable.app";
-    document.addEventListener("click",function(e){
-      var a=e.target&&e.target.closest?e.target.closest("a"):null;
-      if(!a)return;
-      var href=a.getAttribute("href");
-      if(href&&href.charAt(0)==="/"&&href.charAt(1)!=="/"){
+  var isGitHub = window.location.hostname.indexOf("github.io") !== -1;
+  var liveBase = "https://share-the-file.lovable.app";
+
+  function fixLinks() {
+    if (!isGitHub) return;
+    var anchors = document.querySelectorAll('a[href^="/"]');
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      var href = a.getAttribute("href");
+      if (href && href.charAt(0) === "/" && href.charAt(1) !== "/") {
+        a.setAttribute("href", liveBase + href);
+      }
+    }
+  }
+
+  if (isGitHub) {
+    // 1. Intercept any click in capture phase across all static and dynamic elements
+    window.addEventListener("click", function(e) {
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href) return;
+      if (href.charAt(0) === "/" && href.charAt(1) !== "/") {
         e.preventDefault();
         e.stopPropagation();
-        window.location.href=liveBase+href;
+        window.location.href = liveBase + href;
       }
-    },true);
-    document.addEventListener("pointerover",function(e){
-      var a=e.target&&e.target.closest?e.target.closest("a"):null;
-      if(!a)return;
-      var href=a.getAttribute("href");
-      if(href&&href.charAt(0)==="/"&&href.charAt(1)!=="/"){
-        a.href=liveBase+href;
-      }
-    },true);
+    }, true);
+
+    // 2. Rewrite links immediately on DOM load and poll periodically for React-rendered menu
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fixLinks);
+    } else {
+      fixLinks();
+    }
+    setInterval(fixLinks, 400);
   }
 })();
 </script>
