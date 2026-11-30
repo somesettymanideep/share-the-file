@@ -33,7 +33,7 @@ function Box() {
 
 export default function App() {
   return (
-    <Canvas shadows="percentage" camera={{ position: [3, 2, 4], fov: 50 }}>
+    <Canvas shadows="percentage" camera={ { position: [3, 2, 4], fov: 50 } }>
       <color attach="background" args={["#111827"]} />
       <ambientLight intensity={0.4} />
       <directionalLight position={[3, 4, 2]} intensity={2} castShadow />
@@ -58,8 +58,8 @@ export function App() {
       dpr={[1, 2]}
       frameloop="demand"
       flat
-      camera={{ position: [0, 2, 6], fov: 45 }}
-      gl={{ powerPreference: "high-performance" }}
+      camera={ { position: [0, 2, 6], fov: 45 } }
+      gl={ { powerPreference: "high-performance" } }
       onCreated={(state) => state.gl.setClearColor("#111827")}
     >
       {/* scene contents */}
@@ -68,7 +68,7 @@ export function App() {
 }
 ```
 
-- `camera`: props for the default camera, or a camera instance. Without it you get a `PerspectiveCamera` with fov 75, near 0.1, far 1000, at z 5 looking at the origin; fiber updates aspect (or left/right/top/bottom with `orthographic`) and the projection matrix on every resize. `camera={{ manual: true }}` puts projection entirely in your hands.
+- `camera`: props for the default camera, or a camera instance. Without it you get a `PerspectiveCamera` with fov 75, near 0.1, far 1000, at z 5 looking at the origin; fiber updates aspect (or left/right/top/bottom with `orthographic`) and the projection matrix on every resize. `camera={ { manual: true } }` puts projection entirely in your hands.
 - `dpr`: a number, or `[min, max]` clamped against `window.devicePixelRatio`; the range follows display changes.
 - `shadows`: `true` enables shadow maps, a string (`'basic'`, `'percentage'`, `'variance'`) picks the filter type, an object merges into the renderer's `shadowMap` properties. `true`, `'soft'` and the default `false` all set PCFSoftShadowMap, which three swaps for PCFShadowMap with a console warning (WebGLRenderer when shadows render, WebGPURenderer on every Canvas); `'percentage'` is the same soft filter without the warning.
 - `flat` sets NoToneMapping; without it fiber applies ACESFilmicToneMapping — unlike plain three.js, tone mapping is on by default. `linear` switches the output to LinearSRGBColorSpace; the default is sRGB. `legacy` disables three's ColorManagement.
@@ -196,7 +196,7 @@ function Pickable() {
 }
 ```
 
-Pointer events work under any renderer: the default raycaster tests CPU geometry in `intersectObject(object, true)`. Pass `raycaster={{ params: { Line: { threshold: 0.1 } } }}` to tune it.
+Pointer events work under any renderer: the default raycaster tests CPU geometry in `intersectObject(object, true)`. Pass `raycaster={ { params: { Line: { threshold: 0.1 } } } }` to tune it.
 
 ## Loading Assets
 
@@ -221,7 +221,7 @@ export function App() {
   return (
     <>
       <Hud />
-      <Canvas camera={{ position: [3, 2, 4], fov: 50 }}>
+      <Canvas camera={ { position: [3, 2, 4], fov: 50 } }>
         <Suspense fallback={null}>
           <Environment preset="city" />
           <Model url="model.glb" />
@@ -301,7 +301,7 @@ export function Dressing({ overlay }) { // overlay: a ref to a DOM element laid 
 - `ContactShadows` renders the scene from below into a depth target and blurs it — a soft contact shadow plane under objects near the floor, with no shadow-map setup; set `frames={1}` to bake it once for still scenes.
 - `Lightformer` is a card of light — a mesh with a basic material, `form` `circle`, `ring`, `rect` or `box` — meant to sit inside an `<Environment>` children scene that bakes into reflections.
 - `Text` renders SDF text (troika) with layout props `maxWidth`, `textAlign`, `lineHeight`, `letterSpacing`, `characters`; it suspends while the font loads.
-- `Html` projects a DOM node into the scene; `transform` renders it as a 3D-rotated overlay instead of a screen-facing one. `occlude` (`true` or `"raycast"`) hides it while geometry blocks the ray to its anchor, so never anchor it inside a mesh; `occlude="blending"` hides it by depth through a ShaderMaterial (WebGL only). With fiber 9.8, drei 10.7 and React 19.2, an `Html` that mounts in the same commit as a default (WebGLRenderer) Canvas comes up empty, and so does one that remounts with its Canvas; pass `portal` a ref to a DOM element laid over the canvas, which keeps its container fixed, as the Dressing does: `<div ref={overlay} style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />` after the Canvas, inside a `position: relative` wrapper.
+- `Html` projects a DOM node into the scene; `transform` renders it as a 3D-rotated overlay instead of a screen-facing one. `occlude` (`true` or `"raycast"`) hides it while geometry blocks the ray to its anchor, so never anchor it inside a mesh; `occlude="blending"` hides it by depth through a ShaderMaterial (WebGL only). With fiber 9.8, drei 10.7 and React 19.2, an `Html` that mounts in the same commit as a default (WebGLRenderer) Canvas comes up empty, and so does one that remounts with its Canvas; pass `portal` a ref to a DOM element laid over the canvas, which keeps its container fixed, as the Dressing does: `<div ref={overlay} style={ { position: "absolute", inset: 0, pointerEvents: "none" } } />` after the Canvas, inside a `position: relative` wrapper.
 - `Center` recenters children on their bounding box (`top`/`bottom`/`left`/`right`/`front`/`back` align to an edge, `precise={false}` measures per-object bounds instead of every vertex, `onCentered` reports the box). It measures vertex positions, so it misplaces drei `Text`, whose geometry is a unit quad; place Text with `anchorX`, `anchorY` and `position` instead.
 - `Bounds` fits and frames the camera around its children (`fit`, `clip` adjusts near/far, `observe` refits on resize); `useBounds()` returns its imperative API (`refresh`, `reset`, `moveTo`, `lookAt`, `fit`, `clip`).
 
@@ -439,7 +439,7 @@ function Knot() {
 export default function App() {
   return (
     <Canvas
-      camera={{ position: [3, 2, 4], fov: 50 }}
+      camera={ { position: [3, 2, 4], fov: 50 } }
       gl={async (props) => {
         const renderer = new THREE.WebGPURenderer(props);
         await renderer.init();
@@ -467,7 +467,7 @@ Not WebGPU-safe: `Text` draws one untextured quad instead of glyphs (troika inje
 - `useFrame(() => { ref.current.rotation.y += 0.01; })` → `useFrame((_, delta) => { ref.current.rotation.y += delta; })`: the second argument is the frame delta; a fixed increment runs at a different speed on every refresh rate.
 - `useFrame((_, delta) => setRotation((r) => r + delta))` → `useFrame((_, delta) => { ref.current.rotation.y += delta; })`: state set in the frame loop re-renders React each frame; mutate objects through refs.
 - `useFrame((state, delta) => { ref.current.rotation.y += delta; }, 1)` → `useFrame((_, delta) => { ref.current.rotation.y += delta; })`: a positive render priority makes the Canvas stop rendering, and the scene goes black unless your callback calls `state.gl.render(state.scene, state.camera)` itself.
-- `<mesh position={{ x: 1, y: 0, z: 0 }}>` → `<mesh position={[1, 0, 0]}>`: `position` is a read-only property holding a Vector3, so a plain object throws "Cannot assign to read only property" and the Canvas fails, while arrays, numbers and Vector3s are written into the existing Vector3 (`fromArray`, `setScalar`, `copy`).
+- `<mesh position={ { x: 1, y: 0, z: 0 } }>` → `<mesh position={[1, 0, 0]}>`: `position` is a read-only property holding a Vector3, so a plain object throws "Cannot assign to read only property" and the Canvas fails, while arrays, numbers and Vector3s are written into the existing Vector3 (`fromArray`, `setScalar`, `copy`).
 - `useEffect(() => { new GLTFLoader().load(url, (gltf) => setScene(gltf.scene)); }, [])` → `const gltf = useGLTF(url)`: useGLTF suspends, caches the parsed model by URL for remounts and preloading, and wires Draco and meshopt decoding, while the effect version refetches and reparses on every mount and has no Draco decoder.
 - `useGLTF(url).scene.clone()` → `useMemo(() => SkeletonUtils.clone(scene), [scene])`: Object3D.clone() shares one skeleton, so copies stay bound to the original's bones, while SkeletonUtils rebinds each copy and useMemo keeps one clone per component instead of one per render.
 - `scene.add(gltf.scene)` → `<primitive object={gltf.scene} />`: an imperatively added object takes no fiber event props and stays in the scene after the component unmounts, while a primitive takes event props and is added and removed with the component (its disposal stays yours).

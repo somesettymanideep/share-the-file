@@ -33,7 +33,7 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
   "X made simple", "at your fingertips", "in just a few clicks", "It's not just a X, it's a Y", "Not
   only X but also Y", "Here's the thing", "Let that sink in".
 - **Residue** [copy-residue]: "Certainly!", "I hope this helps", "[Company Name]", lorem ipsum,
-  `{{tokens}}`, markdown asterisks or `##` on the rendered page, a `[NEED]` left in. The strongest single
+  `{ {tokens} }`, markdown asterisks or `##` on the rendered page, a `[NEED]` left in. The strongest single
   tell: a conversation or a template pasted into the page.
 - **Shapes:** the -ing rider tacked onto a fact (", ensuring a smooth start") [copy-ing-rider]; the
   question answered at once ("The result? Three hours back.") and the colon reveal ("One thing changed:
