@@ -13,6 +13,7 @@ import logoColor from "@/assets/sea-logo-color.png";
 import awardIndiaDesign from "@/assets/sea-award-india-design.png";
 import awardBharatBusiness from "@/assets/sea-award-bharat-business.png";
 import awardArchitectureHerald from "@/assets/sea-award-architecture-herald.png";
+import { getHomeUrl } from "@/lib/utils";
 
 const awards = [
   { name: "THE INDIA DESIGN AWARDS", year: "2024", image: awardIndiaDesign, alt: "P.V. Naresh Kumar receiving the India Design Awards 2024 plaque on stage" },
@@ -26,6 +27,8 @@ export default function SeaAbout() {
   const [dropdownClosed, setDropdownClosed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const homeUrl = getHomeUrl();
+  const whatWeDoUrl = getHomeUrl("studio.html#services");
   const handleProjectClick = () => {
     setDropdownClosed(true);
     setMenuOpen(false);
@@ -89,9 +92,9 @@ export default function SeaAbout() {
 
   return <div className="sea-about" ref={root}>
     <header className={"sea-header" + (scrolled ? " is-scrolled" : "")}>
-      <Link to="/" aria-label="SEA home" className="sea-brand"><img src={logoColor} alt="SEA – Studio for Eclectic Architecture" /></Link>
+      <a href={homeUrl} aria-label="SEA home" className="sea-brand"><img src={logoColor} alt="SEA – Studio for Eclectic Architecture" /></a>
       <nav className="sea-header-nav" aria-label="Main navigation">
-        <Link to="/">Home</Link>
+        <a href={homeUrl}>Home</a>
         <Link to="/about" aria-current="page">Who We Are</Link>
         <div
           className={`sea-nav-item${dropdownClosed ? " is-closed" : ""}`}
@@ -126,7 +129,7 @@ export default function SeaAbout() {
       <div className="sea-menu-overlay" role="dialog" aria-label="Menu">
         <button type="button" className="sea-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
         <nav aria-label="Main navigation">
-          <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
+          <a href={homeUrl} onClick={() => setMenuOpen(false)}>Home</a>
           <Link to="/about" aria-current="page" onClick={() => setMenuOpen(false)}>Who We Are</Link>
           <div className="sea-nav-item">
             <Link to="/projects/$slug" params={{ slug: "architecture" }} className="sea-nav-has-sub" onClick={handleProjectClick}>
@@ -162,7 +165,7 @@ export default function SeaAbout() {
     </main>
     <footer className="sea-footer" id="contact">
       <div className="sea-footer-top"><h2>Let’s Create<br />Something Meaningful</h2><address><a href="tel:+917075779600">+91 7075779600</a><a href="mailto:operations@s4eaindia.com">operations@s4eaindia.com</a></address></div>
-      <div className="sea-footer-bottom"><span>© 2026 SEA – Studio for Eclectic Architecture</span><nav aria-label="Footer"><Link to="/about">Who We Are</Link><Link to="/projects/$slug" params={{ slug: "architecture" }}>Projects</Link><Link to="/careers">Careers</Link><a href="/studio.html#services">What We Do</a><Link to="/contact">Contact</Link></nav></div>
+      <div className="sea-footer-bottom"><span>© 2026 SEA – Studio for Eclectic Architecture</span><nav aria-label="Footer"><Link to="/about">Who We Are</Link><Link to="/projects/$slug" params={{ slug: "architecture" }}>Projects</Link><Link to="/careers">Careers</Link><a href={whatWeDoUrl}>What We Do</a><Link to="/contact">Contact</Link></nav></div>
     </footer>
     <button type="button" className={"sea-scroll-top" + (showTop ? " is-visible" : "")} aria-label="Scroll to top" onClick={scrollSeaToTop}><ArrowUp size={20} aria-hidden="true" /></button>
   </div>;

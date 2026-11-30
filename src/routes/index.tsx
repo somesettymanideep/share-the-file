@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { getHomeUrl } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   beforeLoad: () => {
-    throw redirect({ href: "/studio.html", reloadDocument: true });
+    throw redirect({ href: getHomeUrl(), reloadDocument: true });
   },
   component: () => null,
 });
