@@ -555,6 +555,173 @@ html.lenis, html.lenis body { height: auto; }
 .award2-year { display: inline-block; padding: 7px 16px; background: var(--sea-awards-accent); color: #fff; font-family: "Oswald", sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.06em; }
 .award2-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; }
 .award2-arrow { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1.5px solid var(--sea-awards-accent); border-radius: 50%; color: var(--sea-awards-accent); flex: 0 0 auto; }
+
+/* =========================================================================
+   About-Copy: Team Mosaic Grid (6-column staggered layout)
+   ========================================================================= */
+.sea2-team {
+  padding: 100px 5% 120px;
+  background-color: var(--sea-awards-background);
+  color: var(--sea-awards-ink);
+}
+.sea2-team-header {
+  max-width: 1320px;
+  margin: 0 auto 48px;
+}
+.sea2-team-eyebrow {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sea-awards-accent);
+  margin-bottom: 12px;
+}
+.sea2-team-title {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(38px, 5.2vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--sea-awards-ink);
+  margin: 0;
+}
+.sea2-team-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.sea2-team-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sea2-team-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #e5e8e8;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.sea2-team-card:hover,
+.sea2-team-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -12px rgba(10, 34, 42, 0.3);
+  outline: none;
+}
+.sea2-team-card.is-tall {
+  height: 310px;
+}
+.sea2-team-card.is-short {
+  height: 215px;
+}
+.sea2-team-card-media {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #e5e8e8;
+}
+.sea2-team-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%) contrast(1.04);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  display: block;
+}
+.sea2-team-card:hover .sea2-team-card-img,
+.sea2-team-card:focus-visible .sea2-team-card-img {
+  transform: scale(1.05);
+  filter: grayscale(60%) contrast(1.08);
+}
+.sea2-team-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 34, 42, 0) 0%,
+    rgba(10, 34, 42, 0.65) 45%,
+    rgba(10, 34, 42, 0.94) 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+  pointer-events: none;
+  z-index: 2;
+}
+.sea2-team-card:hover .sea2-team-card-overlay,
+.sea2-team-card:focus-visible .sea2-team-card-overlay {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.sea2-team-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sea2-team-card-badge {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d48b47;
+  margin-bottom: 4px;
+}
+.sea2-team-card-name {
+  margin: 0;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.sea2-team-card-accent-bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--primary);
+  margin-top: 6px;
+}
+@media (max-width: 1024px) {
+  .sea2-team-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .sea2-team-card.is-tall {
+    height: 270px;
+  }
+  .sea2-team-card.is-short {
+    height: 195px;
+  }
+}
+@media (max-width: 640px) {
+  .sea2-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .sea2-team-card.is-tall {
+    height: 230px;
+  }
+  .sea2-team-card.is-short {
+    height: 170px;
+  }
+}
 .sea2-footer { position: relative; overflow: hidden; isolation: isolate; padding: 72px 4% 28px; background: var(--sea-footer-background); color: var(--sea-footer-foreground); }
 .sea2-footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; }
 .sea2-footer-top h2 { font-size: 76px; line-height: .97; font-weight: 700; text-transform: uppercase; min-width: 0; }

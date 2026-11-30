@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AboutHero from "./AboutHero";
 import FounderSection from "./FounderSection";
 import RoomSlider3D from "./RoomSlider3D";
+import TeamMosaic from "./TeamMosaic";
 import SeaPeopleSections from "@/components/SeaPeopleSections";
 import { scrollSeaToTop } from "@/components/SeaSmoothScroll";
 import logoColor from "@/assets/sea-logo-color.png";
@@ -172,7 +173,7 @@ export default function SeaAbout() {
       </section>
       <SeaPeopleSections testimonialStyle="editorial" parts="testimonials" />
       <RoomSlider3D />
-      <SeaPeopleSections testimonialStyle="editorial" parts="team" />
+      <TeamMosaic />
     </main>
     <footer className="sea2-footer" id="contact">
       <div className="sea2-footer-top"><h2>Let’s build<br />something lasting.</h2><address><a href="tel:+917075779600">+91 7075779600</a><a href="mailto:operations@s4eaindia.com">operations@s4eaindia.com</a></address></div>
