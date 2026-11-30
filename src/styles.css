@@ -2041,13 +2041,13 @@ html.lenis, html.lenis body { height: auto; }
 .sea-projects-scroll {
   height: 210vh;
   margin-top: 0;
-  margin-bottom: clamp(48px, 6vw, 100px);
+  margin-bottom: clamp(80px, 8vw, 140px);
 }
 .sea-projects-sticky {
   height: 100svh;
   display: flex;
   align-items: flex-start;
-  padding: calc(var(--sea-header-height) + 16px) 4% clamp(24px, 4vh, 48px);
+  padding: calc(var(--sea-header-height) + 16px) 4% clamp(48px, 6vh, 80px);
   overflow: visible !important;
 }
 .sea-projects-gallery { gap: 18px; align-content: flex-start; }
@@ -2060,11 +2060,11 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1440px) {
   .sea-projects-scroll {
     height: 195vh;
-    margin-bottom: 48px;
+    margin-bottom: 90px;
   }
   .sea-projects-sticky {
     padding-top: calc(var(--sea-header-height) + 12px);
-    padding-bottom: 24px;
+    padding-bottom: 60px;
   }
   .sea-projects-gallery {
     max-width: 1720px;
@@ -2075,7 +2075,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1920px) {
   .sea-projects-scroll {
     height: 180vh;
-    margin-bottom: 48px;
+    margin-bottom: 100px;
   }
   .sea-projects-gallery {
     max-width: 1920px;

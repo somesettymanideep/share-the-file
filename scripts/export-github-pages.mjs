@@ -1,12 +1,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 
 process.env.ROUTER_BASEPATH = '/share-the-file';
 
-async function exportGithubPages() {
-  console.log('--- Exporting GitHub Pages Static Site ---');
+async function runFullBuildAndExport() {
+  console.log('--- Step 1: Preparing clean environment for Vite / Nitro build ---');
+  // Nitro scans root assets/ for CSS and root index.html as a template.
+  // We temporarily remove them so TanStack Start builds authentic SSR handlers.
+  if (fs.existsSync('assets')) {
+    fs.rmSync('assets', { recursive: true, force: true });
+    console.log('Cleaned root assets/');
+  }
+  let savedIndexHtml = null;
+  if (fs.existsSync('index.html')) {
+    savedIndexHtml = fs.readFileSync('index.html', 'utf-8');
+    fs.unlinkSync('index.html');
+    console.log('Temporarily removed root index.html');
+  }
 
-  // 1. Copy built assets from .output/public/assets to root assets/
+  console.log('--- Step 2: Running Vite build ---');
+  execSync('node --max-old-space-size=8192 ./node_modules/vite/bin/vite.js build', {
+    stdio: 'inherit',
+    env: { ...process.env, ROUTER_BASEPATH: '/share-the-file' },
+  });
+
+  console.log('--- Step 3: Exporting GitHub Pages Static Site ---');
+
+  // Copy built assets from .output/public/assets to root assets/
   const srcAssets = path.resolve('.output/public/assets');
   const dstAssets = path.resolve('assets');
   if (fs.existsSync(srcAssets)) {
@@ -15,7 +36,7 @@ async function exportGithubPages() {
     console.log('Copied .output/public/assets -> ./assets');
   }
 
-  // 2. Copy images, videos, favicon.svg
+  // Copy images, videos, favicon.svg
   if (fs.existsSync('public/images')) {
     fs.cpSync('public/images', 'images', { recursive: true });
     console.log('Copied public/images -> ./images');
@@ -31,13 +52,11 @@ async function exportGithubPages() {
   // Ensure .nojekyll exists
   fs.writeFileSync('.nojekyll', '', 'utf-8');
 
-  // 3. Homepage: public/studio.html -> index.html
+  // Homepage & studio.html: public/studio.html
   let studioHtml = fs.readFileSync('public/studio.html', 'utf-8');
-  // Inject base tag if not present
   if (!studioHtml.includes('<base href=')) {
     studioHtml = studioHtml.replace('<head>', '<head>\n  <base href="/share-the-file/">');
   }
-  // Make sure internal links point strictly to /share-the-file/ paths
   studioHtml = studioHtml
     .replaceAll('href="/about"', 'href="/share-the-file/about/"')
     .replaceAll('href="/about-copy"', 'href="/share-the-file/about-copy/"')
@@ -48,15 +67,22 @@ async function exportGithubPages() {
     .replaceAll('href="/projects/interior"', 'href="/share-the-file/projects/interior/"')
     .replaceAll('href="/projects/landscape"', 'href="/share-the-file/projects/landscape/"')
     .replaceAll('href="/projects/bim"', 'href="/share-the-file/projects/bim/"')
+    .replaceAll('href="/studio.html', 'href="/share-the-file/studio.html')
+    .replaceAll('"/images/', '"/share-the-file/images/')
+    .replaceAll("'/images/", "'/share-the-file/images/")
+    .replaceAll('"/videos/', '"/share-the-file/videos/')
+    .replaceAll("'/videos/", "'/share-the-file/videos/")
     .replaceAll('["/projects/architecture"]', '["/share-the-file/projects/architecture/"]')
     .replaceAll('["/projects/interior"]', '["/share-the-file/projects/interior/"]')
     .replaceAll('["/projects/landscape"]', '["/share-the-file/projects/landscape/"]')
     .replaceAll('["/projects/bim"]', '["/share-the-file/projects/bim/"]')
     .replaceAll('href="/"', 'href="/share-the-file/"');
-  fs.writeFileSync('index.html', studioHtml, 'utf-8');
-  console.log('Generated index.html (Homepage)');
 
-  // 4. Render SSR routes using .output/server/index.mjs
+  fs.writeFileSync('index.html', studioHtml, 'utf-8');
+  fs.writeFileSync('studio.html', studioHtml, 'utf-8');
+  console.log('Generated index.html & studio.html (Homepage)');
+
+  // Render SSR routes using .output/server/index.mjs
   const server = await import('../.output/server/index.mjs');
   const env = { ASSETS: { fetch: async () => new Response('not found', { status: 404 }) } };
   const context = { waitUntil: () => {} };
@@ -95,24 +121,25 @@ async function exportGithubPages() {
   ];
 
   for (const { route, outDir } of routes) {
-    // TanStack router with basepath expects requests at /share-the-file + route
     let res = await server.default.fetch(new Request('http://localhost/share-the-file' + route), env, context);
-    if (res.status === 404) {
-      // Fallback without basepath
+    if (res.status === 307 || res.status === 404) {
       res = await server.default.fetch(new Request('http://localhost' + route), env, context);
     }
     let html = await res.text();
 
-    // Inject <base href="/share-the-file/"> if not present
     if (!html.includes('<base href=')) {
       html = html.replace('<head>', '<head>\n    <base href="/share-the-file/">');
     }
 
-    // Adjust paths for GitHub Pages subpath (/share-the-file/)
     html = html
       .replaceAll('"/assets/', '"/share-the-file/assets/')
       .replaceAll("'/assets/", "'/share-the-file/assets/")
+      .replaceAll('"/images/', '"/share-the-file/images/')
+      .replaceAll("'/images/", "'/share-the-file/images/")
+      .replaceAll('"/videos/', '"/share-the-file/videos/')
+      .replaceAll("'/videos/", "'/share-the-file/videos/")
       .replaceAll('"/favicon.svg"', '"/share-the-file/favicon.svg"')
+      .replaceAll('href="/studio.html', 'href="/share-the-file/studio.html')
       .replaceAll('href="/about"', 'href="/share-the-file/about/"')
       .replaceAll('href="/about-copy"', 'href="/share-the-file/about-copy/"')
       .replaceAll('href="/careers"', 'href="/share-the-file/careers/"')
@@ -128,7 +155,7 @@ async function exportGithubPages() {
     console.log(`Generated ${outDir}/index.html (${html.length} bytes, status ${res.status})`);
   }
 
-  // 5. projects/index.html redirects to /share-the-file/projects/architecture/
+  // projects/index.html redirects to /share-the-file/projects/architecture/
   const projectsIndexHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -149,7 +176,7 @@ async function exportGithubPages() {
   fs.writeFileSync('projects/index.html', projectsIndexHtml, 'utf-8');
   console.log('Generated projects/index.html');
 
-  // 6. Update 404.html to keep routing strictly on GitHub Pages (/share-the-file/)
+  // 404.html
   const notFoundHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -168,7 +195,6 @@ async function exportGithubPages() {
           window.location.replace(base + "/");
           return;
         }
-        // If visiting a route without trailing slash, redirect with trailing slash
         var validRoutes = [
           "/about",
           "/about-copy",
@@ -213,4 +239,4 @@ async function exportGithubPages() {
   console.log('Updated 404.html (GitHub-only routing, zero lovable references)');
 }
 
-exportGithubPages().catch(console.error);
+runFullBuildAndExport().catch(console.error);
