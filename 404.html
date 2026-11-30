@@ -4,15 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Studio for Eclectic Architecture</title>
-    <meta http-equiv="refresh" content="0; url=./public/studio.html" />
     <script>
-      // Automatically redirect to the public studio homepage on GitHub Pages 404
-      var basePath = window.location.pathname.split("/")[1];
-      var target = "/" + basePath + "/public/studio.html";
-      window.location.replace(target);
+      (function() {
+        var base = "https://share-the-file.lovable.app";
+        var pathname = window.location.pathname;
+        var repoName = "/share-the-file";
+        if (pathname.indexOf(repoName) === 0) {
+          pathname = pathname.substring(repoName.length);
+        }
+        if (!pathname || pathname === "/" || pathname === "/index.html") {
+          pathname = "/studio.html";
+        }
+        window.location.replace(base + pathname + window.location.search + window.location.hash);
+      })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="./public/studio.html">Studio for Eclectic Architecture</a>...</p>
+    <p>Redirecting to <a href="https://share-the-file.lovable.app">Studio for Eclectic Architecture</a>...</p>
   </body>
 </html>
