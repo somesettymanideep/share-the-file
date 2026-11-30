@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowUp, Menu, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoColor from "@/assets/sea-logo-color.png";
 import SeaLogoMark from "@/components/SeaLogoMark";
@@ -8,6 +8,7 @@ import { scrollSeaToTop } from "@/components/SeaSmoothScroll";
 
 export default function SeaProjectShell({ children, heroHeader = false }: { children: ReactNode; heroHeader?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownClosed, setDropdownClosed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -25,22 +26,45 @@ export default function SeaProjectShell({ children, heroHeader = false }: { chil
     return () => { window.removeEventListener("scroll", read); window.removeEventListener("resize", read); };
   }, [heroHeader, pathname]);
   useEffect(() => {
+    setDropdownClosed(false);
+  }, [pathname]);
+  useEffect(() => {
     if (!menuOpen) return;
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [menuOpen]);
+  const handleProjectClick = () => {
+    setDropdownClosed(true);
+    setMenuOpen(false);
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
   const projectLinks = <>
-    <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={() => setMenuOpen(false)}>Architecture</Link>
-    <Link to="/projects/$slug" params={{ slug: "interior" }} onClick={() => setMenuOpen(false)}>Interior</Link>
-    <Link to="/projects/$slug" params={{ slug: "landscape" }} onClick={() => setMenuOpen(false)}>Landscape</Link>
-    <Link to="/projects/$slug" params={{ slug: "bim" }} onClick={() => setMenuOpen(false)}>BIM</Link>
+    <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={handleProjectClick}>Architecture</Link>
+    <Link to="/projects/$slug" params={{ slug: "interior" }} onClick={handleProjectClick}>Interior</Link>
+    <Link to="/projects/$slug" params={{ slug: "landscape" }} onClick={handleProjectClick}>Landscape</Link>
+    <Link to="/projects/$slug" params={{ slug: "bim" }} onClick={handleProjectClick}>BIM</Link>
   </>;
   const navigation = <>
     <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
     <Link to="/about" onClick={() => setMenuOpen(false)}>Who We Are</Link>
-    <div className="sea-nav-item">
-      <Link to="/projects/$slug" params={{ slug: "architecture" }} aria-current={pathname.startsWith("/projects") ? "page" : undefined} onClick={() => setMenuOpen(false)}>Projects</Link>
+    <div
+      className={`sea-nav-item${dropdownClosed ? " is-closed" : ""}`}
+      onMouseEnter={() => setDropdownClosed(false)}
+      onMouseLeave={() => setDropdownClosed(false)}
+    >
+      <Link
+        to="/projects/$slug"
+        params={{ slug: "architecture" }}
+        aria-current={pathname.startsWith("/projects") ? "page" : undefined}
+        onClick={handleProjectClick}
+        className="sea-nav-has-sub"
+      >
+        <span>Projects</span>
+        <ChevronDown className="sea-nav-arrow" aria-hidden="true" />
+      </Link>
       <div className="sea-nav-sub" role="menu" aria-label="Project categories">{projectLinks}</div>
     </div>
     <Link to="/careers" aria-current={pathname === "/careers" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Careers</Link>

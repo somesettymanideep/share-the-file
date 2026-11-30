@@ -1,9 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import SeaProjectShell from "@/components/SeaProjectShell";
 
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ children, to, ...props }: { children: React.ReactNode; to: string }) => <a href={to} {...props}>{children}</a>,
+  Link: ({ children, to, onClick, ...props }: { children: React.ReactNode; to: string; onClick?: (e: React.MouseEvent) => void }) => (
+    <a
+      href={to}
+      onClick={(e) => {
+        e.preventDefault();
+        onClick?.(e);
+      }}
+      {...props}
+    >
+      {children}
+    </a>
+  ),
   useLocation: ({ select }: { select: (location: { pathname: string }) => unknown }) => select({ pathname: "/projects/gangadhar-estate" }),
 }));
 afterEach(cleanup);
@@ -26,5 +37,34 @@ describe("Project detail header boundary", () => {
     bottom = 120;
     act(() => window.dispatchEvent(new Event("scroll")));
     expect(header.classList.contains("is-scrolled")).toBe(false);
+  });
+
+  it("renders dropdown arrow next to Projects and closes dropdown on category click", () => {
+    const { container } = render(<SeaProjectShell><div /></SeaProjectShell>);
+    const navItem = container.querySelector(".sea-nav-item");
+    if (!navItem) throw new Error("sea-nav-item missing");
+
+    // Dropdown arrow exists
+    const arrow = navItem.querySelector(".sea-nav-arrow");
+    expect(arrow).not.toBeNull();
+
+    // Submenu links exist
+    const sub = navItem.querySelector(".sea-nav-sub");
+    expect(sub).not.toBeNull();
+    const architectureLink = Array.from(sub!.querySelectorAll("a")).find(
+      (a) => a.textContent === "Architecture"
+    );
+    expect(architectureLink).toBeDefined();
+
+    // Initially not is-closed
+    expect(navItem.classList.contains("is-closed")).toBe(false);
+
+    // Clicking sublink closes dropdown
+    fireEvent.click(architectureLink!);
+    expect(navItem.classList.contains("is-closed")).toBe(true);
+
+    // Hovering again clears is-closed
+    fireEvent.mouseEnter(navItem);
+    expect(navItem.classList.contains("is-closed")).toBe(false);
   });
 });

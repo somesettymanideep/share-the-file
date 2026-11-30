@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AboutHero from "@/components/AboutHero";
@@ -23,8 +23,16 @@ const awards = [
 export default function SeaAbout() {
   const root = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownClosed, setDropdownClosed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const handleProjectClick = () => {
+    setDropdownClosed(true);
+    setMenuOpen(false);
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
   useEffect(() => {
     let frame = 0;
     const read = () => {
@@ -85,13 +93,25 @@ export default function SeaAbout() {
       <nav className="sea-header-nav" aria-label="Main navigation">
         <Link to="/">Home</Link>
         <Link to="/about" aria-current="page">Who We Are</Link>
-        <div className="sea-nav-item">
-          <Link to="/projects/$slug" params={{ slug: "architecture" }}>Projects</Link>
+        <div
+          className={`sea-nav-item${dropdownClosed ? " is-closed" : ""}`}
+          onMouseEnter={() => setDropdownClosed(false)}
+          onMouseLeave={() => setDropdownClosed(false)}
+        >
+          <Link
+            to="/projects/$slug"
+            params={{ slug: "architecture" }}
+            className="sea-nav-has-sub"
+            onClick={handleProjectClick}
+          >
+            <span>Projects</span>
+            <ChevronDown className="sea-nav-arrow" aria-hidden="true" />
+          </Link>
           <div className="sea-nav-sub" role="menu" aria-label="Project categories">
-            <Link to="/projects/$slug" params={{ slug: "architecture" }}>Architecture</Link>
-            <Link to="/projects/$slug" params={{ slug: "interior" }}>Interior</Link>
-            <Link to="/projects/$slug" params={{ slug: "landscape" }}>Landscape</Link>
-            <Link to="/projects/$slug" params={{ slug: "bim" }}>BIM</Link>
+            <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={handleProjectClick}>Architecture</Link>
+            <Link to="/projects/$slug" params={{ slug: "interior" }} onClick={handleProjectClick}>Interior</Link>
+            <Link to="/projects/$slug" params={{ slug: "landscape" }} onClick={handleProjectClick}>Landscape</Link>
+            <Link to="/projects/$slug" params={{ slug: "bim" }} onClick={handleProjectClick}>BIM</Link>
           </div>
         </div>
         <Link to="/careers">Careers</Link>
@@ -109,12 +129,15 @@ export default function SeaAbout() {
           <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link to="/about" aria-current="page" onClick={() => setMenuOpen(false)}>Who We Are</Link>
           <div className="sea-nav-item">
-            <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={() => setMenuOpen(false)}>Projects</Link>
+            <Link to="/projects/$slug" params={{ slug: "architecture" }} className="sea-nav-has-sub" onClick={handleProjectClick}>
+              <span>Projects</span>
+              <ChevronDown className="sea-nav-arrow" aria-hidden="true" />
+            </Link>
             <div className="sea-nav-sub" role="menu" aria-label="Project categories">
-              <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={() => setMenuOpen(false)}>Architecture</Link>
-              <Link to="/projects/$slug" params={{ slug: "interior" }} onClick={() => setMenuOpen(false)}>Interior</Link>
-              <Link to="/projects/$slug" params={{ slug: "landscape" }} onClick={() => setMenuOpen(false)}>Landscape</Link>
-              <Link to="/projects/$slug" params={{ slug: "bim" }} onClick={() => setMenuOpen(false)}>BIM</Link>
+              <Link to="/projects/$slug" params={{ slug: "architecture" }} onClick={handleProjectClick}>Architecture</Link>
+              <Link to="/projects/$slug" params={{ slug: "interior" }} onClick={handleProjectClick}>Interior</Link>
+              <Link to="/projects/$slug" params={{ slug: "landscape" }} onClick={handleProjectClick}>Landscape</Link>
+              <Link to="/projects/$slug" params={{ slug: "bim" }} onClick={handleProjectClick}>BIM</Link>
             </div>
           </div>
           <Link to="/careers" onClick={() => setMenuOpen(false)}>Careers</Link>

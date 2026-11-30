@@ -20,6 +20,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import SeaProjectShell from "@/components/SeaProjectShell";
+import studioCourtyardBanner from "@/assets/studio-courtyard.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -210,7 +211,7 @@ export default function SeaCareers() {
         <section className="careers-hero" aria-labelledby="careers-hero-heading">
           <div className="careers-hero-media">
             <img
-              src="/images/studio-courtyard.jpg"
+              src={studioCourtyardBanner}
               alt="Architects collaborating in the sunlit concrete courtyard of Studio for Eclectic Architecture"
               className="careers-hero-img"
             />
