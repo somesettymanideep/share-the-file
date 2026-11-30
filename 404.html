@@ -6,20 +6,28 @@
     <title>Studio for Eclectic Architecture</title>
     <script>
       (function() {
-        var base = "https://share-the-file.lovable.app";
+        var base = "/share-the-file";
         var pathname = window.location.pathname;
-        var repoName = "/share-the-file";
-        if (pathname.indexOf(repoName) === 0) {
-          pathname = pathname.substring(repoName.length);
+        if (pathname.indexOf(base) === 0) {
+          pathname = pathname.substring(base.length);
         }
         if (!pathname || pathname === "/" || pathname === "/index.html") {
-          pathname = "/studio.html";
+          window.location.replace(base + "/");
+          return;
         }
-        window.location.replace(base + pathname + window.location.search + window.location.hash);
+        // If visiting a route without trailing slash, redirect with trailing slash
+        var validRoutes = ["/about", "/careers", "/contact", "/projects", "/projects/architecture", "/projects/interior", "/projects/landscape", "/projects/bim"];
+        for (var i = 0; i < validRoutes.length; i++) {
+          if (pathname === validRoutes[i]) {
+            window.location.replace(base + validRoutes[i] + "/" + window.location.search + window.location.hash);
+            return;
+          }
+        }
+        window.location.replace(base + "/");
       })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="https://share-the-file.lovable.app">Studio for Eclectic Architecture</a>...</p>
+    <p>Redirecting to <a href="/share-the-file/">Studio for Eclectic Architecture</a>...</p>
   </body>
 </html>

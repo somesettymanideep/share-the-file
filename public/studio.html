@@ -11,7 +11,14 @@
 <script>
 (function(){
   var isGitHub = window.location.hostname.indexOf("github.io") !== -1;
-  var liveBase = "https://share-the-file.lovable.app";
+  var repoBase = "/share-the-file";
+
+  function toRepoUrl(href) {
+    if (!href || href.charAt(0) !== "/" || href.charAt(1) === "/") return href;
+    if (href === "/" || href === "/studio.html") return repoBase + "/";
+    var clean = href.replace(/\/$/, "");
+    return repoBase + clean + "/";
+  }
 
   function fixLinks() {
     if (!isGitHub) return;
@@ -19,27 +26,25 @@
     for (var i = 0; i < anchors.length; i++) {
       var a = anchors[i];
       var href = a.getAttribute("href");
-      if (href && href.charAt(0) === "/" && href.charAt(1) !== "/") {
-        a.setAttribute("href", liveBase + href);
+      if (href && href.indexOf(repoBase) !== 0) {
+        a.setAttribute("href", toRepoUrl(href));
       }
     }
   }
 
   if (isGitHub) {
-    // 1. Intercept any click in capture phase across all static and dynamic elements
     window.addEventListener("click", function(e) {
       var a = e.target && e.target.closest ? e.target.closest("a") : null;
       if (!a) return;
       var href = a.getAttribute("href");
       if (!href) return;
-      if (href.charAt(0) === "/" && href.charAt(1) !== "/") {
+      if (href.charAt(0) === "/" && href.charAt(1) !== "/" && href.indexOf(repoBase) !== 0) {
         e.preventDefault();
         e.stopPropagation();
-        window.location.href = liveBase + href;
+        window.location.href = toRepoUrl(href);
       }
     }, true);
 
-    // 2. Rewrite links immediately on DOM load and poll periodically for React-rendered menu
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fixLinks);
     } else {
@@ -327,18 +332,4 @@ new IntersectionObserver(function(e){cancelAnimationFrame(raf);if(e[0].isInterse
 function u(){tick=false;var h=document.documentElement.scrollHeight-innerHeight,y=window.scrollY,p=h>0?Math.min(1,y/h):0;b.classList.toggle("show",y>innerHeight*.8);rp.style.strokeDashoffset=(138.2*(1-p)).toFixed(1)}
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(u)}},{passive:true});addEventListener("resize",u);u();
 b.addEventListener("click",function(){if(window.__lenis)window.__lenis.scrollTo(0,{duration:1.6});else window.scrollTo({top:0,behavior:"smooth"})})})()</script>
-<script>(function(){
-  var isGh = window.location.hostname.indexOf("github.io") !== -1;
-  if (!isGh) return;
-  var liveBase = "https://share-the-file.lovable.app";
-  document.addEventListener("click", function(e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href^="/"]');
-    if (!a) return;
-    var href = a.getAttribute("href");
-    if (!href || href === "/" || href === "/studio.html") return;
-    e.preventDefault();
-    e.stopPropagation();
-    window.location.href = liveBase + href;
-  }, true);
-})();</script>
 </body></html>
