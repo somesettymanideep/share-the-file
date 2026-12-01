@@ -29,11 +29,15 @@ import chandramouli3 from "@/assets/sea-project-chandramouli-03.jpg";
 import chandramouli4 from "@/assets/sea-project-chandramouli-04.jpg";
 import chandramouli5 from "@/assets/sea-project-chandramouli-05.jpg";
 import chandramouli6 from "@/assets/sea-project-chandramouli-06.jpg";
-import laitonCrafts1 from "@/assets/sea-project-laiton-crafts-01.png";
+import laitonCrafts1 from "@/assets/lation-crafts-05.png";
 import laitonCrafts2 from "@/assets/sea-project-laiton-crafts-02.jpg";
 import laitonCrafts3 from "@/assets/sea-project-laiton-crafts-03.jpg";
-import laitonCrafts4 from "@/assets/sea-project-laiton-crafts-04.jpg";
+import laitonCrafts4 from "@/assets/sea-project-laiton-crafts-01.png";
 import laitonCrafts5 from "@/assets/sea-project-laiton-crafts-05.jpg";
+import laitonCrafts6 from "@/assets/lation-crafts-01.png";
+import laitonCrafts7 from "@/assets/lation-crafts-02.png";
+import laitonCrafts8 from "@/assets/lation-crafts-03.png";
+import laitonCrafts9 from "@/assets/lation-crafts-04.png";
 import kishoreDuplex1 from "@/assets/kishore-jain-duplex-main.png";
 import kishoreDuplex2 from "@/assets/sea-project-kishore-jain-duplex-02.webp";
 import kishoreDuplex3 from "@/assets/sea-project-kishore-jain-duplex-03.webp";
@@ -284,6 +288,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: laitonCrafts3, alt: "Laiton Crafts industrial frontage with golden sculptural art installations — view 03" },
       { image: laitonCrafts4, alt: "Laiton Crafts driveway promenade with circular seating pods and blooming trees — view 04" },
       { image: laitonCrafts5, alt: "Laiton Crafts courtyard garden with timber pergola and manicured hedges — view 05" },
+       { image: laitonCrafts6, alt: "Laiton Crafts facility facade with raised bamboo planter beds and paved promenade — view 02" },
+      { image: laitonCrafts7, alt: "Laiton Crafts industrial frontage with golden sculptural art installations — view 03" },
+      { image: laitonCrafts8, alt: "Laiton Crafts driveway promenade with circular seating pods and blooming trees — view 04" },
+      { image: laitonCrafts9, alt: "Laiton Crafts courtyard garden with timber pergola and manicured hedges — view 05" },
     ],
   },
   {
