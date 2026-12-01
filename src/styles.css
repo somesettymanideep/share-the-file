@@ -2220,7 +2220,7 @@ html.lenis, html.lenis body { height: auto; }
   margin-bottom: clamp(100px, 8vw, 140px);
 }
 .sea-projects-sticky {
-  height: auto;
+  height: auto!important;
   min-height: 100svh;
   display: flex;
   align-items: flex-start;
