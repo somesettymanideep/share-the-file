@@ -205,6 +205,9 @@ describe("Project details", () => {
       "mallikarjun-reddy-residence",
     );
     expect(getAdjacentProjects("mallikarjun-reddy-residence").next?.slug).toBe(
+      "chandramouli-architecture",
+    );
+    expect(getAdjacentProjects("chandramouli-architecture").next?.slug).toBe(
       "naksthravnam",
     );
     expect(getAdjacentProjects("naksthravnam").next?.slug).toBe("laiton-crafts");
@@ -226,8 +229,11 @@ describe("Project details", () => {
     expect(getAdjacentProjects("mallikarjun-reddy-residence").previous?.slug).toBe(
       "sravya-residence",
     );
-    expect(getAdjacentProjects("naksthravnam").previous?.slug).toBe(
+    expect(getAdjacentProjects("chandramouli-architecture").previous?.slug).toBe(
       "mallikarjun-reddy-residence",
+    );
+    expect(getAdjacentProjects("naksthravnam").previous?.slug).toBe(
+      "chandramouli-architecture",
     );
     expect(getAdjacentProjects("chandramouli").previous?.slug).toBe(
       "mallikarjun-reddy-landscape",
@@ -288,6 +294,22 @@ describe("Project details", () => {
     expect(gallery.every((slot) => slot.image !== null)).toBe(true);
     expect(new Set(gallery.map((slot) => slot.image)).size).toBe(9);
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(9);
+  });
+
+  it("shows three distinct Chandramouli gallery images under architecture category", () => {
+    const project = getProject("chandramouli-architecture");
+    expect(project).toBeDefined();
+    expect(project).toMatchObject({
+      title: "Chandramouli",
+      category: "architecture",
+    });
+
+    const gallery = getProjectGallery(project!);
+    expect(gallery).toHaveLength(3);
+    expect(gallery[0]?.image).toBe(project?.image);
+    expect(gallery.every((slot) => slot.image !== null)).toBe(true);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(3);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(3);
   });
 
   it("shows six distinct Chandramouli gallery images under interior category", () => {    const project = getProject("chandramouli");
@@ -390,15 +412,16 @@ describe("Project details", () => {
     expect(getProject("unknown")).toBeUndefined();
   });
 
-  it("lists all nine architecture projects including Chandramouli, Sravya Residence, Mallikarjun Reddy Residence and Matysa Villa and excluding Sarika Estate", () => {
+  it("lists all nine architecture projects including Chandramouli Architecture, Sravya Residence, Mallikarjun Reddy Residence and Matysa Villa and excluding interior Chandramouli and Sarika Estate", () => {
     const archProjects = getProjectsByCategory("architecture");
     expect(archProjects).toHaveLength(9);
-    expect(archProjects.map((p) => p.slug)).toContain("chandramouli");
+    expect(archProjects.map((p) => p.slug)).toContain("chandramouli-architecture");
+    expect(archProjects.map((p) => p.slug)).not.toContain("chandramouli");
     expect(archProjects.map((p) => p.slug)).toContain("sravya-residence");
     expect(archProjects.map((p) => p.slug)).toContain("mallikarjun-reddy-residence");
     expect(archProjects.map((p) => p.slug)).toContain("matysa-villa");
     expect(archProjects.map((p) => p.slug)).not.toContain("sarika-estate");
-    expect(getProjectsByCategory()).toHaveLength(15);
+    expect(getProjectsByCategory()).toHaveLength(16);
   });
 
   it("lists Naksthravnam and Laiton Crafts under landscape, Chandramouli under interior, and returns empty list for BIM", () => {

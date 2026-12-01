@@ -23,6 +23,9 @@ import naksthravnam4 from "@/assets/naksthravanam-one.png";
 import naksthravnam5 from "@/assets/Naksthravnam-five.png";
 import naksthravnam6 from "@/assets/Naksthravnam-six.png";
 import naksthravnam7 from "@/assets/Naksthravnam-seven.webp";
+import chandramouliArchMain from "@/assets/chandramouli-arch-main.jpg";
+import chandramouliArchOne from "@/assets/chandramouli-arch-one.jpg";
+import chandramouliArchThree from "@/assets/chandramouli-arch-three.png";
 import chandramouli1 from "@/assets/sea-project-chandramouli-01.jpg";
 import chandramouli2 from "@/assets/sea-project-chandramouli-02.jpg";
 import chandramouli3 from "@/assets/sea-project-chandramouli-03.jpg";
@@ -253,6 +256,33 @@ export const SEA_PROJECTS: SeaProject[] = [
     ],
   },
   {
+    slug: "chandramouli-architecture",
+    title: "Chandramouli",
+    category: "architecture",
+    location: "Chimakurthy,AP.",
+    architectureStyle: "Modern",
+    plotSize: "12500 Sq.ft.",
+    status: "Completed",
+    description:
+      "A contemporary exposed-brick residence defined by a double-height perforated brick jali screen, recessed entry court, geometric facade apertures, and landscaped perimeter planters.",
+    image: chandramouliArchMain,
+    alt: "Chandramouli residence corner elevation featuring exposed terracotta brickwork, a full-height perforated brick jali screen, and diamond facade cutout",
+    gallery: [
+      {
+        image: chandramouliArchMain,
+        alt: "Chandramouli residence corner elevation with exposed brickwork, perforated jali screen, and geometric diamond cutout — view 01",
+      },
+      {
+        image: chandramouliArchOne,
+        alt: "Chandramouli residence front facade elevation with perforated brick jali tower, recessed entry steps, and pendant lighting — view 02",
+      },
+      {
+        image: chandramouliArchThree,
+        alt: "Chandramouli residence arrival perspective framed by palm trees, cobblestone driveway, and brick jali screen — view 03",
+      },
+    ],
+  },
+  {
     slug: "naksthravnam",
     title: "Naksthravnam",
     category: "landscape",
@@ -323,7 +353,6 @@ export const SEA_PROJECTS: SeaProject[] = [
     slug: "chandramouli",
     title: "Chandramouli",
     category: "interior",
-    categories: ["interior", "architecture"],
     location: "Chimakurthy,AP.",
     architectureStyle: "Modern",
     plotSize: "12500 Sq.ft.",
