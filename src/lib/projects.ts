@@ -62,6 +62,11 @@ import mallikarjunInterior5 from "@/assets/malikarjun-reddy-interior-five.png";
 import mallikarjunLandscape1 from "@/assets/malikarjun-reddy-landscape-three.png";
 import mallikarjunLandscape2 from "@/assets/malikarjun-reddy-landscape-two.png";
 import mallikarjunLandscape3 from "@/assets/malikarjun-reddy-landscape-one.png";
+import matysaVillaArch1 from "@/assets/matysa-villa-arch.png";
+import matysaVillaArch2 from "@/assets/matysa-villa-two-arch.png";
+import matysaLandscape1 from "@/assets/matysa-landscape-main.png";
+import matysaLandscape2 from "@/assets/matysa-landscape-two.png";
+import matysaLandscape3 from "@/assets/matysa-landscape-three.png";
 import matysaVilla1 from "@/assets/matsya-villa-seven.png";
 import matysaVilla2 from "@/assets/matsya-villa-one.png";
 import matysaVilla3 from "@/assets/matysa-villa-four.png";
@@ -283,6 +288,27 @@ export const SEA_PROJECTS: SeaProject[] = [
     ],
   },
   {
+    slug: "matysa-villa-architecture",
+    title: "Matysa Villa",
+    category: "architecture",
+    status: "Completed",
+    architectureStyle: "Biophilic Tropical Modern",
+    description:
+      "A contemporary two-story tropical residence featuring a cantilevered concrete roof with timber soffits, a terracotta cantilevered entrance volume, an exposed brick feature wall, double-height glazing, and illuminated landscaped plinths.",
+    image: matysaVillaArch1,
+    alt: "Matysa Villa corner exterior elevation with cantilevered concrete roof, timber soffit, terracotta volume, double-height glazing, and tropical perimeter landscaping",
+    gallery: [
+      {
+        image: matysaVillaArch1,
+        alt: "Matysa Villa corner exterior elevation with cantilevered concrete roof, terracotta accent box, and double-height glazing — view 01",
+      },
+      {
+        image: matysaVillaArch2,
+        alt: "Matysa Villa front elevation showing cantilevered terracotta volume over carved entry door, exposed brick feature wall, and lit stone steps — view 02",
+      },
+    ],
+  },
+  {
     slug: "naksthravnam",
     title: "Naksthravnam",
     category: "landscape",
@@ -346,6 +372,31 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: mallikarjunLandscape3,
         alt: "Mallikarjun Reddy Residence cinema pavilion with grid-iron glass facade overlooking the landscaped courtyard — view 03",
+      },
+    ],
+  },
+  {
+    slug: "matysa-villa-landscape",
+    title: "Matysa Villa",
+    category: "landscape",
+    status: "Completed",
+    architectureStyle: "Biophilic Tropical Modern",
+    description:
+      "A lush tropical courtyard landscape featuring stepping-stone lawn walkways, a perforated terracotta brick jali garden promenade, an open-air cinema terrace, and a flagstone fire-pit lounge.",
+    image: matysaLandscape1,
+    alt: "Matysa Villa stepping-stone tropical lawn garden leading to an outdoor cinema deck and fire-pit seating at dusk",
+    gallery: [
+      {
+        image: matysaLandscape1,
+        alt: "Matysa Villa stepping-stone lawn garden with tropical foliage and outdoor cinema terrace — view 01",
+      },
+      {
+        image: matysaLandscape2,
+        alt: "Matysa Villa garden walkway with stepping stones, bollard lights, tropical plantings, and perforated brick jali wall — view 02",
+      },
+      {
+        image: matysaLandscape3,
+        alt: "Matysa Villa flagstone and pebble courtyard with woven lounge chairs around a stone fire pit — view 03",
       },
     ],
   },
@@ -427,8 +478,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "matysa-villa",
     title: "Matysa Villa",
-    category: "architecture",
-    categories: ["architecture", "landscape", "interior"],
+    category: "interior",
     status: "Completed",
     architectureStyle: "Biophilic Tropical Modern",
     description:
