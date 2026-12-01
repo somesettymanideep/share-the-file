@@ -211,6 +211,9 @@ describe("Project details", () => {
       "matysa-villa-architecture",
     );
     expect(getAdjacentProjects("matysa-villa-architecture").next?.slug).toBe(
+      "evergreen-nunna",
+    );
+    expect(getAdjacentProjects("evergreen-nunna").next?.slug).toBe(
       "naksthravnam",
     );
     expect(getAdjacentProjects("naksthravnam").next?.slug).toBe("laiton-crafts");
@@ -239,8 +242,11 @@ describe("Project details", () => {
     expect(getAdjacentProjects("matysa-villa-architecture").previous?.slug).toBe(
       "chandramouli-architecture",
     );
-    expect(getAdjacentProjects("naksthravnam").previous?.slug).toBe(
+    expect(getAdjacentProjects("evergreen-nunna").previous?.slug).toBe(
       "matysa-villa-architecture",
+    );
+    expect(getAdjacentProjects("naksthravnam").previous?.slug).toBe(
+      "evergreen-nunna",
     );
     expect(getAdjacentProjects("chandramouli").previous?.slug).toBe(
       "matysa-villa-landscape",
@@ -417,6 +423,22 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(2);
   });
 
+  it("shows five distinct Evergreen Nunna gallery images under architecture category", () => {
+    const project = getProject("evergreen-nunna");
+    expect(project).toBeDefined();
+    expect(project).toMatchObject({
+      title: "Evergreen Nunna",
+      category: "architecture",
+    });
+
+    const gallery = getProjectGallery(project!);
+    expect(gallery).toHaveLength(5);
+    expect(gallery[0]?.image).toBe(project?.image);
+    expect(gallery.every((slot) => slot.image !== null)).toBe(true);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(5);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(5);
+  });
+
   it("shows three distinct Matysa Villa gallery images under landscape category", () => {
     const project = getProject("matysa-villa-landscape");
     expect(project).toBeDefined();
@@ -454,9 +476,10 @@ describe("Project details", () => {
     expect(getProject("unknown")).toBeUndefined();
   });
 
-  it("lists all nine architecture projects including Chandramouli Architecture, Matysa Villa Architecture, Sravya Residence and Mallikarjun Reddy Residence and excluding interior Chandramouli, Matysa Villa and Sarika Estate", () => {
+  it("lists all ten architecture projects including Evergreen Nunna, Chandramouli Architecture, Matysa Villa Architecture, Sravya Residence and Mallikarjun Reddy Residence and excluding interior Chandramouli, Matysa Villa and Sarika Estate", () => {
     const archProjects = getProjectsByCategory("architecture");
-    expect(archProjects).toHaveLength(9);
+    expect(archProjects).toHaveLength(10);
+    expect(archProjects.map((p) => p.slug)).toContain("evergreen-nunna");
     expect(archProjects.map((p) => p.slug)).toContain("chandramouli-architecture");
     expect(archProjects.map((p) => p.slug)).toContain("matysa-villa-architecture");
     expect(archProjects.map((p) => p.slug)).not.toContain("chandramouli");
@@ -464,7 +487,7 @@ describe("Project details", () => {
     expect(archProjects.map((p) => p.slug)).toContain("sravya-residence");
     expect(archProjects.map((p) => p.slug)).toContain("mallikarjun-reddy-residence");
     expect(archProjects.map((p) => p.slug)).not.toContain("sarika-estate");
-    expect(getProjectsByCategory()).toHaveLength(18);
+    expect(getProjectsByCategory()).toHaveLength(19);
   });
 
   it("lists Naksthravnam, Laiton Crafts, Mallikarjun Reddy Landscape and Matysa Villa Landscape under landscape, Chandramouli under interior, and returns empty list for BIM", () => {

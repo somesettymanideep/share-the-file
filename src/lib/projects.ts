@@ -64,6 +64,11 @@ import mallikarjunLandscape2 from "@/assets/malikarjun-reddy-landscape-two.png";
 import mallikarjunLandscape3 from "@/assets/malikarjun-reddy-landscape-one.png";
 import matysaVillaArch1 from "@/assets/matysa-villa-arch.png";
 import matysaVillaArch2 from "@/assets/matysa-villa-two-arch.png";
+import evergreenNunna1 from "@/assets/Nunna-architecture-main.png";
+import evergreenNunna2 from "@/assets/Nunna-architecture-two.png";
+import evergreenNunna3 from "@/assets/Nunna-architecture-three.png";
+import evergreenNunna4 from "@/assets/Nunna-architecture-four.png";
+import evergreenNunna5 from "@/assets/Nunna-architecture-five.png";
 import matysaLandscape1 from "@/assets/matysa-landscape-main.png";
 import matysaLandscape2 from "@/assets/matysa-landscape-two.png";
 import matysaLandscape3 from "@/assets/matysa-landscape-three.png";
@@ -305,6 +310,37 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: matysaVillaArch2,
         alt: "Matysa Villa front elevation showing cantilevered terracotta volume over carved entry door, exposed brick feature wall, and lit stone steps — view 02",
+      },
+    ],
+  },
+  {
+    slug: "evergreen-nunna",
+    title: "Evergreen Nunna",
+    category: "architecture",
+    description:
+      "An integrated residential villa community and sculptural clubhouse defined by arched brick porticos, curving perforated brick jali walls, planted concrete terraces, flaring column colonnades, and pitched-roof brick homes.",
+    image: evergreenNunna1,
+    alt: "Evergreen Nunna clubhouse front elevation with curved concrete terraces, terracotta brick jali walls, planted balconies, and an arched brick drop-off portico",
+    gallery: [
+      {
+        image: evergreenNunna1,
+        alt: "Evergreen Nunna clubhouse front elevation with curved concrete terraces, perforated brick jali walls, and arched brick drop-off portico — view 01",
+      },
+      {
+        image: evergreenNunna2,
+        alt: "Evergreen Nunna pitched-roof brick and concrete villas with cascading balcony greenery along a palm-lined street — view 02",
+      },
+      {
+        image: evergreenNunna3,
+        alt: "Evergreen Nunna twilight perspective down the symmetrical residential avenue flanked by gabled brick villas and palms — view 03",
+      },
+      {
+        image: evergreenNunna4,
+        alt: "Evergreen Nunna full front elevation of the clubhouse showing symmetrical curved wings on flaring columns and central brick arches — view 04",
+      },
+      {
+        image: evergreenNunna5,
+        alt: "Evergreen Nunna side perspective showcasing curving cantilevered concrete wings on sculptural flaring columns and vertical louver fins — view 05",
       },
     ],
   },
