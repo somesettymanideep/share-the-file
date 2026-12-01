@@ -230,4 +230,11 @@ describe("SeaCareers Page", () => {
     const nonExistent = getRoleById("astronomer");
     expect(nonExistent).toBeUndefined();
   });
+
+  it("renders the unique Careers footer heading", () => {
+    const { container } = render(<SeaCareers />);
+    expect(container.querySelector(".sea-footer-top h2")?.textContent).toBe(
+      "Curious about what wecould create together?",
+    );
+  });
 });

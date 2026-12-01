@@ -67,4 +67,20 @@ describe("Project detail header boundary", () => {
     fireEvent.mouseEnter(navItem);
     expect(navItem.classList.contains("is-closed")).toBe(false);
   });
+
+  it("renders custom footerHeading when provided and falls back to default", () => {
+    const { container, rerender } = render(
+      <SeaProjectShell footerHeading="Unique footer heading">
+        <div />
+      </SeaProjectShell>
+    );
+    expect(container.querySelector(".sea-footer-top h2")?.textContent).toBe("Unique footer heading");
+
+    rerender(
+      <SeaProjectShell>
+        <div />
+      </SeaProjectShell>
+    );
+    expect(container.querySelector(".sea-footer-top h2")?.textContent).toBe("Let’s CreateSomething Meaningful");
+  });
 });

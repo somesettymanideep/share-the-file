@@ -85,4 +85,18 @@ describe("SeaProjects image reveal", () => {
 
     unmount();
   });
+
+  it("renders unique footer headings for architecture, interior, landscape, and bim project pages", () => {
+    const cases = [
+      { category: "architecture" as const, expected: "Architecture,approached differently" },
+      { category: "interior" as const, expected: "Next interesting spacecould start here" },
+      { category: "landscape" as const, expected: "Outdoor spaces designedto grow with you." },
+      { category: "bim" as const, expected: "Precision modelsbehind every build." },
+    ];
+    for (const { category, expected } of cases) {
+      const { container, unmount } = render(<SeaProjects category={category} />);
+      expect(container.querySelector(".sea-footer-top h2")?.textContent).toBe(expected);
+      unmount();
+    }
+  });
 });

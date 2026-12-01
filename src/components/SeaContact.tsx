@@ -99,7 +99,7 @@ export default function SeaContact() {
     setDraftUrl(url);
     window.location.href = url;
   }
-  return <SeaProjectShell><main ref={root} className="sea-contact">
+  return <SeaProjectShell footerHeading={<>Let&apos;s explore an idea<br />worth building on.</>}><main ref={root} className="sea-contact">
     <section className="contact-opening" aria-labelledby="contact-heading">
       <h1 id="contact-heading">Let’s Create Something <span>Extraordinary.</span></h1>
       <div className="contact-copy">

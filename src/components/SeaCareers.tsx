@@ -203,7 +203,10 @@ export default function SeaCareers() {
   };
 
   return (
-    <SeaProjectShell heroHeader>
+    <SeaProjectShell
+      heroHeader
+      footerHeading={<>Curious about what we<br />could create together?</>}
+    >
       <main className="sea-careers">
         {/* =========================================================================
             SECTION 1: HERO STARTING BANNER

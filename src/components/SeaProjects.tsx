@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +8,13 @@ import SeaProjectShell from "@/components/SeaProjectShell";
 import architectureBanner from "@/assets/infra-three.webp";
 
 const COL_Y_RANGES: [string, string][] = [["-5%", "5%"], ["5%", "-5%"], ["-5%", "5%"]];
+
+const SEA_PROJECT_FOOTER_HEADINGS: Record<SeaProjectCategory, ReactNode> = {
+  architecture: <>Architecture,<br />approached differently</>,
+  interior: <>Next interesting space<br />could start here</>,
+  landscape: <>Outdoor spaces designed<br />to grow with you.</>,
+  bim: <>Precision models<br />behind every build.</>,
+};
 
 export default function SeaProjects({ category }: { category?: SeaProjectCategory }) {
   const projects = getProjectsByCategory(category);
@@ -74,7 +81,13 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
     };
   }, [category]);
 
-  return <SeaProjectShell heroHeader={category === "architecture"}>
+  const footerHeading = category ? (
+    SEA_PROJECT_FOOTER_HEADINGS[category]
+  ) : (
+    <>Every bold vision<br />starts right here.</>
+  );
+
+  return <SeaProjectShell heroHeader={category === "architecture"} footerHeading={footerHeading}>
       <main>
         {category === "architecture" ? (
           <section className="sea-projects-hero-banner" aria-labelledby="projects-heading">

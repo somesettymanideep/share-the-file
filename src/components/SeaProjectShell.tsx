@@ -7,7 +7,15 @@ import SeaLogoMark from "@/components/SeaLogoMark";
 import { scrollSeaToTop } from "@/components/SeaSmoothScroll";
 import { getHomeUrl } from "@/lib/utils";
 
-export default function SeaProjectShell({ children, heroHeader = false }: { children: ReactNode; heroHeader?: boolean }) {
+export default function SeaProjectShell({
+  children,
+  heroHeader = false,
+  footerHeading,
+}: {
+  children: ReactNode;
+  heroHeader?: boolean;
+  footerHeading?: ReactNode;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownClosed, setDropdownClosed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -85,7 +93,7 @@ export default function SeaProjectShell({ children, heroHeader = false }: { chil
     </div>}
     {children}
     <footer className="sea-footer" id="contact">
-      <div className="sea-footer-top"><h2>Let’s Create<br />Something Meaningful</h2><address>
+      <div className="sea-footer-top"><h2>{footerHeading ?? <>Let’s Create<br />Something Meaningful</>}</h2><address>
         <a href="tel:+917075779600">+91 7075779600</a><a href="mailto:operations@s4eaindia.com">operations@s4eaindia.com</a>
       </address></div>
       <div className="sea-footer-bottom"><span>© 2026 SEA – Studio for Eclectic Architecture</span><nav aria-label="Footer">

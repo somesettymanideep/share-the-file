@@ -47,7 +47,7 @@ function ProjectDetailsPage() {
   const project = getProject(slug);
   if (!project) return null;
   const { previous, next } = getAdjacentProjects(slug);
-  return <SeaProjectShell heroHeader><main className="project-details" key={slug}>
+  return <SeaProjectShell heroHeader footerHeading={<>Have a site in mind?<br />Let&apos;s shape your space.</>}><main className="project-details" key={slug}>
     <Link to="/projects/$slug" params={{ slug: project.category }} className="project-back project-back-overlay"><ArrowLeft size={18} />Back to Projects</Link>
     <ProjectMorphGallery key={slug} project={project} />
     <section className="project-information" aria-labelledby="project-information-heading">
