@@ -23,16 +23,17 @@ describe("Contact presence map", () => {
     expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka"]);
     expect(screen.queryByRole("status")).toBeNull();
   });
-  it("highlights Andhra Pradesh for projects and restores Telangana for Head Office", () => {
+  it("omits the projects tab and restores Telangana when switching back to Head Office", () => {
     render(<ContactLocations />);
-    fireEvent.click(screen.getByRole("tab", { name: "Projects" }));
-    expect(selectedStates()).toEqual(["Andhra Pradesh"]);
+    expect(screen.queryByRole("tab", { name: "Projects" })).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Branches" }));
+    expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka"]);
     expect(screen.queryByRole("status")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: "Head Office" }));
     expect(selectedStates()).toEqual(["Telangana"]);
     expect(screen.queryByRole("status")).toBeNull();
   });
-  it.each(["Head Office", "Branches", "Projects"])("shows %s pin details only during hover or keyboard focus", tab => {
+  it.each(["Head Office", "Branches"])("shows %s pin details only during hover or keyboard focus", tab => {
     render(<ContactLocations />);
     fireEvent.click(screen.getByRole("tab", { name: tab }));
     const pin = document.querySelector(".contact-pin");

@@ -122,7 +122,7 @@ export default function SeaContact() {
           <div className="contact-field"><label htmlFor="contact-budget">Estimated Budget</label><select id="contact-budget" name="budget" defaultValue="To be discussed">{BUDGETS.map(budget => <option key={budget}>{budget}</option>)}</select></div>
           <div className="contact-field contact-field-wide"><label htmlFor="contact-message">Message / Project Details<span className="contact-required"> *</span></label><Textarea id="contact-message" name="message" placeholder="Tell us about your project…" rows={4} maxLength={2000} required aria-invalid={Boolean(errors['message'])} aria-describedby={errors['message'] ? "error-message" : undefined} />{errors['message'] && <p id="error-message" className="contact-error">{errors['message']}</p>}</div>
         </div>
-        <Button type="submit" className="contact-submit"><Send size={17} />Prepare Enquiry<ArrowUpRight size={18} /></Button>
+        <Button type="submit" className="contact-submit"><Send size={17} />Submit Enquiry<ArrowUpRight size={18} /></Button>
         <p className="contact-form-note">Opens your email app with your enquiry ready to send.</p>
         {draftUrl && <div className="contact-feedback" role="status">Your enquiry draft is ready. Send it from your email app to reach SEA. <a href={draftUrl}>Open email draft<ArrowUpRight size={16} /></a></div>}
       </form>

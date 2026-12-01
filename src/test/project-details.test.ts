@@ -530,7 +530,7 @@ describe("Project details", () => {
   });
 
   it("defines the custom headings for all project category pages", () => {
-    expect(SEA_PROJECT_CATEGORY_HEADINGS.architecture).toBe("The Art of Architecture");
+    expect(SEA_PROJECT_CATEGORY_HEADINGS.architecture).toBe("Architectures that inspires, design that endures");
     expect(SEA_PROJECT_CATEGORY_HEADINGS.interior).toBe("Crafted from the Inside Out");
     expect(SEA_PROJECT_CATEGORY_HEADINGS.landscape).toBe("Outdoor Spaces, Shaped by Design");
     expect(SEA_PROJECT_CATEGORY_HEADINGS.bim).toBe("The Models Behind the Build");
@@ -546,6 +546,6 @@ describe("Project details", () => {
     expect(SEA_PROJECT_CATEGORY_HEADING_LINES.interior).toEqual(["Crafted from", "the Inside Out"]);
     expect(SEA_PROJECT_CATEGORY_HEADING_LINES.landscape).toEqual(["Outdoor Spaces,", "Shaped by Design"]);
     expect(SEA_PROJECT_CATEGORY_HEADING_LINES.bim).toEqual(["The Models", "Behind the Build"]);
-    expect(SEA_PROJECT_CATEGORY_HEADING_LINES.architecture).toEqual(["The Art of", "Architecture"]);
+    expect(SEA_PROJECT_CATEGORY_HEADING_LINES.architecture).toEqual(["Architectures that inspires,", "design that endures"]);
   });
 });

@@ -1,38 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Building2, LayoutGrid, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 import { INDIA_REGIONS, indiaRegionPoint } from "@/lib/india-regions";
 import { STUDIO_BRANCHES, STUDIO_CONTACT, STUDIO_LOCATIONS, type StudioLocation } from "@/lib/contact";
 
-type PresenceTab = "office" | "branches" | "projects";
+type PresenceTab = "office" | "branches";
 const PRESENCE_TABS: { id: PresenceTab; label: string; icon: typeof Building2 }[] = [
   { id: "office", label: "Head Office", icon: Building2 },
   { id: "branches", label: "Branches", icon: MapPin },
-  { id: "projects", label: "Projects", icon: LayoutGrid },
 ];
 
 const HEAD_OFFICE = STUDIO_LOCATIONS.find(location => location.kind === "office");
-const PROJECT_LOCATIONS = STUDIO_LOCATIONS.filter(location => location.kind === "project");
-
-interface ProjectGroup {
-  city: string;
-  latitude: number;
-  longitude: number;
-  items: StudioLocation[];
-}
-// Several projects can share one city; those collapse into a single count marker.
-const PROJECT_GROUPS: ProjectGroup[] = Object.values(
-  PROJECT_LOCATIONS.reduce<Record<string, ProjectGroup>>((groups, project) => {
-    const group = groups[project.city] ?? { city: project.city, latitude: project.latitude, longitude: project.longitude, items: [] };
-    group.items.push(project);
-    groups[project.city] = group;
-    return groups;
-  }, {}),
-);
 
 interface MapPinData {
   id: string;
-  pinKind: "office" | "branch" | "project";
+  pinKind: "office" | "branch";
   name: string;
   city: string;
   latitude: number;
@@ -47,9 +28,6 @@ const PIN_PATH = "M0 0 C-1.6 -4.2 -9 -7.6 -9 -14 A9 9 0 1 1 9 -14 C9 -7.6 1.6 -4
 function PinGlyph({ kind }: { kind: MapPinData["pinKind"] }) {
   if (kind === "office") {
     return <g className="contact-pin-glyph"><rect x="-3.4" y="-16.8" width="1.9" height="6.2" /><rect x="-0.95" y="-18.6" width="1.9" height="8" /><rect x="1.5" y="-15.4" width="1.9" height="4.8" /></g>;
-  }
-  if (kind === "project") {
-    return <g className="contact-pin-glyph"><rect x="-3.7" y="-17.7" width="3" height="3" /><rect x="0.7" y="-17.7" width="3" height="3" /><rect x="-3.7" y="-13.3" width="3" height="3" /><rect x="0.7" y="-13.3" width="3" height="3" /></g>;
   }
   return <circle className="contact-pin-glyph" cy="-14" r="2.4" />;
 }
@@ -73,29 +51,19 @@ export default function ContactLocations() {
   function selectTab(next: PresenceTab) {
     setTab(next);
     setHoveredPin(null);
-    const locations = next === "office" ? (HEAD_OFFICE ? [HEAD_OFFICE] : [])
-      : next === "branches" ? STUDIO_BRANCHES : PROJECT_LOCATIONS;
+    const locations = next === "office" ? (HEAD_OFFICE ? [HEAD_OFFICE] : []) : STUDIO_BRANCHES;
     const regions = INDIA_REGIONS.filter(region => locations.some(location => location.city.endsWith(`, ${region.name}`))).map(region => region.name);
     setActive(regions);
     setFocusedRegion(regions[0] ?? "Telangana");
     setActivePin(
-      next === "office" ? (HEAD_OFFICE?.id ?? null)
-        : next === "branches" ? (STUDIO_BRANCHES[0]?.id ?? null)
-          : (PROJECT_GROUPS[0] ? `city-${PROJECT_GROUPS[0].city}` : null),
+      next === "office" ? (HEAD_OFFICE?.id ?? null) : (STUDIO_BRANCHES[0]?.id ?? null),
     );
   }
 
   const pins: MapPinData[] =
     tab === "office"
       ? HEAD_OFFICE ? [{ ...HEAD_OFFICE, pinKind: "office", count: 1, items: [HEAD_OFFICE] }] : []
-      : tab === "branches"
-        ? STUDIO_BRANCHES.map(branch => ({ ...branch, pinKind: "branch" as const, count: 1, items: [branch] }))
-        : PROJECT_GROUPS.map(group => ({
-          id: `city-${group.city}`, pinKind: "project" as const,
-          name: group.items.length > 1 ? `${group.items.length} projects` : (group.items[0]?.name ?? group.city),
-          city: group.city, latitude: group.latitude, longitude: group.longitude,
-          image: group.items[0]?.image, count: group.items.length, items: group.items,
-        }));
+      : STUDIO_BRANCHES.map(branch => ({ ...branch, pinKind: "branch" as const, count: 1, items: [branch] }));
   const tooltipPin = pins.find(pin => pin.id === hoveredPin);
 
   function selectRegion(name: string) {
@@ -157,7 +125,6 @@ export default function ContactLocations() {
         <ul className="contact-map-legend">
           <li><i className="contact-legend-pin contact-legend-pin--office" aria-hidden="true" />Head Office</li>
           <li><i className="contact-legend-pin contact-legend-pin--branch" aria-hidden="true" />Branch Offices</li>
-          <li><i className="contact-legend-pin contact-legend-pin--project" aria-hidden="true" />Projects</li>
         </ul>
       </div>
       <div className="contact-presence">
@@ -184,15 +151,6 @@ export default function ContactLocations() {
               </div>}
             </li>)}
           </ul> : <p className="contact-presence-empty">No branch offices yet — our Hyderabad head office serves clients across India.</p>)}
-          {tab === "projects" && <ul className="contact-project-list">
-            {PROJECT_LOCATIONS.map(project => <li key={project.id}>
-              <button type="button" className={`contact-project-card${activePin === `city-${project.city}` ? " is-active" : ""}`} onClick={() => setActivePin(`city-${project.city}`)}>
-                {project.image && <img src={project.image} alt="" />}
-                <span className="contact-project-info"><strong>{project.name}</strong><span>{project.city}{project.status ? ` · ${project.status}` : ""}</span></span>
-              </button>
-              {project.slug && <Link className="contact-project-link" to="/projects/$slug" params={{ slug: project.slug }}>View Project<ArrowUpRight size={14} aria-hidden="true" /></Link>}
-            </li>)}
-          </ul>}
         </div>
       </div>
     </div>

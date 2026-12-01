@@ -223,8 +223,8 @@ export const careerApplicationSchema = z.object({
   experience: z.string().min(1, "Select your experience level."),
   portfolioUrl: z.string().trim().min(4, "Provide a link to your portfolio (Drive, Behance, Issuu, website, etc.).").max(500),
   resumeUrl: z.string().trim().min(4, "Provide a link to your resume or LinkedIn profile.").max(500),
-  roleThought: z.string().trim().min(15, "Please share your thoughts on this question (at least 15 characters).").max(2000),
-  philosophyNote: z.string().trim().min(15, "Tell us what philosophy guides your approach to architecture and design (at least 15 characters).").max(2000),
+  roleThought: z.string().trim().max(2000).optional(),
+  philosophyNote: z.string().trim().max(2000).optional(),
 });
 
 export type CareerApplication = z.infer<typeof careerApplicationSchema>;
@@ -250,18 +250,28 @@ export function createCareerEmailDraft(input: CareerApplication): string {
     `Experience Level: ${input.experience}`,
     `Portfolio Link: ${input.portfolioUrl}`,
     `Resume / LinkedIn: ${input.resumeUrl}`,
-    ``,
-    `HOW YOU THINK (ROLE-SPECIFIC INQUIRY)`,
-    `--------------------------------------`,
-    `Question: ${role ? role.thinkingPrompt.title : "Specialized Inquiry"}`,
-    `${input.roleThought}`,
-    ``,
-    `DESIGN PHILOSOPHY & STATEMENT`,
-    `-----------------------------`,
-    `${input.philosophyNote}`,
-    ``,
-    `Submitted via SEA Careers Portal (s4eaindia.com)`
   ];
+
+  if (input.roleThought?.trim()) {
+    bodyLines.push(
+      ``,
+      `HOW YOU THINK (ROLE-SPECIFIC INQUIRY)`,
+      `--------------------------------------`,
+      `Question: ${role ? role.thinkingPrompt.title : "Specialized Inquiry"}`,
+      `${input.roleThought.trim()}`,
+    );
+  }
+
+  if (input.philosophyNote?.trim()) {
+    bodyLines.push(
+      ``,
+      `DESIGN PHILOSOPHY & STATEMENT`,
+      `-----------------------------`,
+      `${input.philosophyNote.trim()}`,
+    );
+  }
+
+  bodyLines.push(``, `Submitted via SEA Careers Portal (s4eaindia.com)`);
 
   const body = bodyLines.join("\n");
   return `mailto:${STUDIO_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

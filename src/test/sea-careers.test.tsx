@@ -105,30 +105,18 @@ describe("SeaCareers Page", () => {
     // Role select input in the form is updated
     const select = screen.getByLabelText(/Applying for Role/i) as HTMLSelectElement;
     expect(select.value).toBe("interior-architect-ffe");
-
-    // Dynamic prompt updates for Interior Architect
-    expect(screen.getByText("Materiality, Light & Sensory Experience")).toBeInTheDocument();
   });
 
-  it("renders 'Show us How You think' section with dynamic role-based questions", () => {
-    render(<SeaCareers />);
+  it("renders 'Show us How You think' section as a two-step application form without 'Design Inquiry'", () => {
+    const { container } = render(<SeaCareers />);
 
     const formHeading = screen.getByRole("heading", { level: 2, name: /Show us How You think/i });
     expect(formHeading).toBeInTheDocument();
 
-    const roleSelect = screen.getByLabelText(/Applying for Role/i) as HTMLSelectElement;
-
-    // Switch to BIM
-    fireEvent.change(roleSelect, { target: { value: "bim-manager-computation" } });
-    expect(screen.getByText("Information Architecture & Clash Strategy")).toBeInTheDocument();
-
-    // Switch to Structural
-    fireEvent.change(roleSelect, { target: { value: "structural-design-engineer" } });
-    expect(screen.getByText("Structural Elegance & Architectural Harmony")).toBeInTheDocument();
-
-    // Switch to Visualizer
-    fireEvent.change(roleSelect, { target: { value: "junior-architect-visualizer" } });
-    expect(screen.getByText("Atmosphere, Light & Visual Storytelling")).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: /Design Inquiry/i })).toBeNull();
+    expect(container.querySelector("#careers-step-3")).toBeNull();
+    expect(screen.queryByLabelText(/Your Thought Process/i)).toBeNull();
+    expect(screen.queryByLabelText(/What philosophy or spatial ambition/i)).toBeNull();
   });
 
   it("validates form fields and generates email draft upon valid submission", () => {
@@ -151,8 +139,6 @@ describe("SeaCareers Page", () => {
       experience: "Senior (5–8 Years)",
       portfolioUrl: "https://drive.google.com/priya-portfolio",
       resumeUrl: "https://linkedin.com/in/priya-nair",
-      roleThought: "We resolved the structural span by introducing a post-tensioned beam grid that preserved the double-height ceiling.",
-      philosophyNote: "Architecture should be an uncompromised dialogue between structural logic and experiential light.",
     };
 
     const parseResult = careerApplicationSchema.safeParse(validData);
@@ -181,24 +167,23 @@ describe("SeaCareers Page", () => {
     expect(screen.queryByText(/At SEA, we care deeply about your thought process/i)).toBeNull();
   });
 
-  it("displays the application form as a three-step form with step navigation and stepper controls", () => {
+  it("displays the application form as a two-step form with step navigation and stepper controls", () => {
     const { container } = render(<SeaCareers />);
 
-    // Stepper with 3 steps
+    // Stepper with 2 steps
     const stepper = container.querySelector(".careers-stepper");
     expect(stepper).toBeInTheDocument();
 
     const stepTabs = screen.getAllByRole("tab");
-    expect(stepTabs.length).toBeGreaterThanOrEqual(3);
+    expect(stepTabs).toHaveLength(2);
 
     expect(screen.getByText("Personal Details")).toBeInTheDocument();
     expect(screen.getByText("Position & Experience")).toBeInTheDocument();
-    expect(screen.getByText("Design Inquiry")).toBeInTheDocument();
+    expect(screen.queryByText("Design Inquiry")).toBeNull();
 
     // Step 1 active initially
     const step1 = container.querySelector("#careers-step-1");
     const step2 = container.querySelector("#careers-step-2");
-    const step3 = container.querySelector("#careers-step-3");
 
     expect(step1?.classList.contains("is-active")).toBe(true);
 
@@ -209,17 +194,10 @@ describe("SeaCareers Page", () => {
 
     expect(step2?.classList.contains("is-active")).toBe(true);
 
-    // Advance to Step 3 using Stepper tab
-    const step3Tab = container.querySelector("#careers-step-tab-3");
-    expect(step3Tab).toBeInTheDocument();
-    fireEvent.click(step3Tab!);
-
-    expect(step3?.classList.contains("is-active")).toBe(true);
-
-    // Navigate back to Step 2 using previous button
-    const backBtn = screen.getByRole("button", { name: /Back: Position/i });
+    // Navigate back to Step 1 using previous button
+    const backBtn = screen.getByRole("button", { name: /Back: Personal Details/i });
     fireEvent.click(backBtn);
-    expect(step2?.classList.contains("is-active")).toBe(true);
+    expect(step1?.classList.contains("is-active")).toBe(true);
   });
 
   it("correctly looks up roles by id", () => {

@@ -2196,18 +2196,18 @@ html.lenis, html.lenis body { height: auto; }
 .sea-projects-hero-banner-title {
   font-family: "Archivo", "Oswald", system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(3rem, 6.5vw, 5.8rem);
-  line-height: 1.02;
+  font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: #ffffff;
   margin: 0 auto;
   text-transform: uppercase;
-  max-width: 1080px;
+  max-width: 1120px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 .sea-projects-hero-banner-title .sea-projects-heading-line {
   display: block;
-  white-space: nowrap;
+  white-space: normal;
 }
 .sea-projects-hero-banner-title .sea-projects-dot {
   color: var(--sea-awards-accent);
@@ -2277,7 +2277,7 @@ html.lenis, html.lenis body { height: auto; }
     padding: calc(var(--sea-header-height) + 24px) 16px 36px;
   }
   .sea-projects-hero-banner-content { padding: 0 12px; }
-  .sea-projects-hero-banner-title { font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.08; }
+  .sea-projects-hero-banner-title { font-size: clamp(1.5rem, 6.2vw, 2.4rem); line-height: 1.1; }
 }
 
 /* Slug-based project detail pages; no changes to the imported homepage. */

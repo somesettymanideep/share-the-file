@@ -23,7 +23,6 @@ import SeaProjectShell from "@/components/SeaProjectShell";
 import studioCourtyardBanner from "@/assets/studio-courtyard.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   CAREER_ROLES,
   CAREER_DEPARTMENTS,
@@ -38,7 +37,7 @@ export default function SeaCareers() {
   const [selectedDept, setSelectedDept] = useState<CareerDepartment>("All");
   const [activeModalRole, setActiveModalRole] = useState<CareerRole | null>(null);
   const [selectedRoleForForm, setSelectedRoleForForm] = useState<string>(CAREER_ROLES[0]?.id ?? "");
-  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
+  const [currentStep, setCurrentStep] = useState<1 | 2>(1);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [draftUrl, setDraftUrl] = useState<string | null>(null);
 
@@ -69,8 +68,6 @@ export default function SeaCareers() {
   const filteredRoles = selectedDept === "All"
     ? CAREER_ROLES
     : CAREER_ROLES.filter((r) => r.department === selectedDept);
-
-  const activeFormRole = CAREER_ROLES.find((r) => r.id === selectedRoleForForm) ?? CAREER_ROLES[0]!;
 
   const handleApplyFromModal = (role: CareerRole) => {
     setSelectedRoleForForm(role.id);
@@ -121,36 +118,6 @@ export default function SeaCareers() {
     setCurrentStep(2);
   };
 
-  const handleGoToStep3 = () => {
-    const portfolioInput = document.getElementById("career-field-portfolioUrl") as HTMLInputElement | null;
-    const resumeInput = document.getElementById("career-field-resumeUrl") as HTMLInputElement | null;
-
-    const errors: Record<string, string> = {};
-    if (!portfolioInput?.value.trim() || !/^https?:\/\//i.test(portfolioInput.value.trim())) {
-      errors["portfolioUrl"] = "Provide a valid URL (http:// or https://) for your portfolio.";
-    }
-    if (!resumeInput?.value.trim() || !/^https?:\/\//i.test(resumeInput.value.trim())) {
-      errors["resumeUrl"] = "Provide a valid URL (http:// or https://) for your resume/LinkedIn.";
-    }
-
-    if (Object.keys(errors).length > 0) {
-      setFormErrors((prev) => ({ ...prev, ...errors }));
-      const firstField = Object.keys(errors)[0];
-      if (firstField) document.getElementById(`career-field-${firstField}`)?.focus();
-      return;
-    }
-
-    setFormErrors((prev) => {
-      const next = { ...prev };
-      delete next["portfolioUrl"];
-      delete next["resumeUrl"];
-      delete next["roleId"];
-      delete next["experience"];
-      return next;
-    });
-    setCurrentStep(3);
-  };
-
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -163,8 +130,6 @@ export default function SeaCareers() {
       experience: String(formData.get("experience") ?? "").trim(),
       portfolioUrl: String(formData.get("portfolioUrl") ?? "").trim(),
       resumeUrl: String(formData.get("resumeUrl") ?? "").trim(),
-      roleThought: String(formData.get("roleThought") ?? "").trim(),
-      philosophyNote: String(formData.get("philosophyNote") ?? "").trim(),
     };
 
     const parsed = careerApplicationSchema.safeParse(data);
@@ -183,8 +148,6 @@ export default function SeaCareers() {
         setCurrentStep(1);
       } else if (errors["roleId"] || errors["experience"] || errors["portfolioUrl"] || errors["resumeUrl"]) {
         setCurrentStep(2);
-      } else if (errors["roleThought"] || errors["philosophyNote"]) {
-        setCurrentStep(3);
       }
 
       const firstErrorField = Object.keys(errors)[0];
@@ -456,7 +419,7 @@ export default function SeaCareers() {
               {/* Form Card */}
               <div className="careers-form-card">
                 <form className="careers-form" onSubmit={handleFormSubmit} noValidate>
-                  {/* 3-Step Stepper Progress Bar */}
+                  {/* 2-Step Stepper Progress Bar */}
                   <div className="careers-stepper" role="tablist" aria-label="Application form steps">
                     <button
                       type="button"
@@ -484,33 +447,13 @@ export default function SeaCareers() {
                       id="careers-step-tab-2"
                       aria-selected={currentStep === 2}
                       aria-controls="careers-step-2"
-                      className={`careers-stepper-item ${currentStep === 2 ? "is-active" : ""} ${currentStep > 2 ? "is-complete" : ""}`}
+                      className={`careers-stepper-item ${currentStep === 2 ? "is-active" : ""}`}
                       onClick={() => setCurrentStep(2)}
                     >
-                      <div className="careers-stepper-badge">
-                        {currentStep > 2 ? <Check size={14} aria-hidden="true" /> : "02"}
-                      </div>
+                      <div className="careers-stepper-badge">02</div>
                       <div className="careers-stepper-info">
                         <span className="careers-stepper-step">Step 2</span>
                         <span className="careers-stepper-title">Position &amp; Experience</span>
-                      </div>
-                    </button>
-
-                    <div className={`careers-stepper-divider ${currentStep > 2 ? "is-complete" : ""}`} aria-hidden="true" />
-
-                    <button
-                      type="button"
-                      role="tab"
-                      id="careers-step-tab-3"
-                      aria-selected={currentStep === 3}
-                      aria-controls="careers-step-3"
-                      className={`careers-stepper-item ${currentStep === 3 ? "is-active" : ""}`}
-                      onClick={() => setCurrentStep(3)}
-                    >
-                      <div className="careers-stepper-badge">03</div>
-                      <div className="careers-stepper-info">
-                        <span className="careers-stepper-step">Step 3</span>
-                        <span className="careers-stepper-title">Design Inquiry</span>
                       </div>
                     </button>
                   </div>
@@ -744,95 +687,6 @@ export default function SeaCareers() {
                       >
                         <ArrowLeft size={18} />
                         <span>Back: Personal Details</span>
-                      </Button>
-                      <Button
-                        type="button"
-                        className="careers-step-next-btn"
-                        onClick={handleGoToStep3}
-                      >
-                        <span>Next: Design Inquiry</span>
-                        <ArrowRight size={18} />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* ================= STEP 3: Design Inquiry & Philosophy ================= */}
-                  <div
-                    id="careers-step-3"
-                    role="tabpanel"
-                    aria-labelledby="careers-step-tab-3"
-                    className={`careers-form-step ${currentStep === 3 ? "is-active" : ""}`}
-                  >
-                    {/* DYNAMIC ROLE-BASED QUESTION */}
-                    <fieldset className="careers-fieldset careers-fieldset--highlight">
-                      <div className="careers-highlight-head">
-                        <Sparkles size={18} className="careers-sparkle-icon" aria-hidden="true" />
-                        <div>
-                          <span className="careers-highlight-badge">Specialized Inquiry</span>
-                          <h3 className="careers-highlight-title">
-                            {activeFormRole.thinkingPrompt.title}
-                          </h3>
-                          <p className="careers-highlight-desc">
-                            {activeFormRole.thinkingPrompt.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="careers-field">
-                        <label htmlFor="career-field-roleThought">
-                          Your Thought Process &amp; Approach <span className="careers-required">*</span>
-                        </label>
-                        <Textarea
-                          id="career-field-roleThought"
-                          name="roleThought"
-                          rows={5}
-                          placeholder={activeFormRole.thinkingPrompt.placeholder}
-                          required
-                          aria-invalid={Boolean(formErrors["roleThought"])}
-                          aria-describedby={formErrors["roleThought"] ? "error-roleThought" : undefined}
-                        />
-                        {formErrors["roleThought"] && (
-                          <p id="error-roleThought" className="careers-field-error">
-                            {formErrors["roleThought"]}
-                          </p>
-                        )}
-                      </div>
-                    </fieldset>
-
-                    {/* General Philosophy / Cover Statement */}
-                    <fieldset className="careers-fieldset">
-                      <legend className="careers-legend">3. Studio Philosophy &amp; Motivation</legend>
-                      <div className="careers-field">
-                        <label htmlFor="career-field-philosophyNote">
-                          What philosophy or spatial ambition drives your work? Why Studio for Eclectic Architecture? <span className="careers-required">*</span>
-                        </label>
-                        <Textarea
-                          id="career-field-philosophyNote"
-                          name="philosophyNote"
-                          rows={4}
-                          placeholder="Tell us what draws you to our work, what kind of architecture you aspire to create, and what you hope to contribute to the studio..."
-                          required
-                          aria-invalid={Boolean(formErrors["philosophyNote"])}
-                          aria-describedby={formErrors["philosophyNote"] ? "error-philosophyNote" : undefined}
-                        />
-                        {formErrors["philosophyNote"] && (
-                          <p id="error-philosophyNote" className="careers-field-error">
-                            {formErrors["philosophyNote"]}
-                          </p>
-                        )}
-                      </div>
-                    </fieldset>
-
-                    {/* Step 3 Submit Actions */}
-                    <div className="careers-step-actions">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className="careers-step-prev-btn"
-                        onClick={() => setCurrentStep(2)}
-                      >
-                        <ArrowLeft size={18} />
-                        <span>Back: Position</span>
                       </Button>
                       <Button type="submit" className="careers-submit-btn">
                         <Send size={18} />
