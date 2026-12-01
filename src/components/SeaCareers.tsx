@@ -373,7 +373,7 @@ export default function SeaCareers() {
                   <div>
                     <strong>How We Evaluate Candidates:</strong>
                     <p>
-                      We review design portfolios for spatial clarity, construction understanding, and original thought. When applying below, make sure to answer the role-specific inquiry in the form.
+                      We review design portfolios for spatial clarity, construction understanding, and original thought. Click "Apply for this Position" below to start your application.
                     </p>
                   </div>
                 </div>

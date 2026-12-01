@@ -35,17 +35,30 @@ describe("SeaCareers Page", () => {
     expect(container.querySelector(".careers-hero-actions")).toBeNull();
   });
 
-  it("renders all 5 open positions with View Details buttons", () => {
+  it("renders all 7 open positions with View Details buttons and matching role dropdown options", () => {
     render(<SeaCareers />);
 
     expect(screen.getByRole("heading", { level: 2, name: /Find Your place at SEAIPL/i })).toBeInTheDocument();
+
+    expect(CAREER_ROLES.map((role) => role.title)).toEqual([
+      "Senior Architect / Project Lead",
+      "Junior Architect",
+      "3D Visualizer",
+      "Interior Designer",
+      "BIM Manager",
+      "BIM Architect",
+      "BIM Modeller",
+    ]);
 
     for (const role of CAREER_ROLES) {
       expect(screen.getByRole("heading", { level: 3, name: role.title })).toBeInTheDocument();
     }
 
     const viewDetailsButtons = screen.getAllByRole("button", { name: /View detailed info about/i });
-    expect(viewDetailsButtons).toHaveLength(5);
+    expect(viewDetailsButtons).toHaveLength(7);
+
+    const roleSelect = screen.getByLabelText(/Applying for Role/i) as HTMLSelectElement;
+    expect(roleSelect.options).toHaveLength(7);
   });
 
   it("filters roles when department buttons are clicked", () => {
@@ -55,8 +68,10 @@ describe("SeaCareers Page", () => {
     const bimFilter = screen.getByRole("button", { name: "BIM" });
     fireEvent.click(bimFilter);
 
-    // Only BIM role should be visible in the list
-    expect(screen.getByRole("heading", { level: 3, name: "BIM Manager / Computational Lead" })).toBeInTheDocument();
+    // Only BIM roles should be visible in the list
+    expect(screen.getByRole("heading", { level: 3, name: "BIM Manager" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "BIM Architect" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "BIM Modeller" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 3, name: "Senior Architect / Project Lead" })).toBeNull();
 
     // Click 'All' to restore
@@ -89,9 +104,9 @@ describe("SeaCareers Page", () => {
   it("selects the role in the form when 'Apply for this Position' is clicked in the modal", () => {
     render(<SeaCareers />);
 
-    // Open Interior Architect modal
+    // Open Interior Designer modal
     const interiorBtn = screen.getByRole("button", {
-      name: /View detailed info about Interior Architect & FF&E Specialist/i,
+      name: /View detailed info about Interior Designer/i,
     });
     fireEvent.click(interiorBtn);
 
@@ -104,7 +119,7 @@ describe("SeaCareers Page", () => {
 
     // Role select input in the form is updated
     const select = screen.getByLabelText(/Applying for Role/i) as HTMLSelectElement;
-    expect(select.value).toBe("interior-architect-ffe");
+    expect(select.value).toBe("interior-designer");
   });
 
   it("renders 'Show us How You think' section as a two-step application form without 'Design Inquiry'", () => {

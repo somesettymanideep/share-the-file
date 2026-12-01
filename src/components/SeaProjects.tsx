@@ -6,8 +6,25 @@ import { ContainerAnimated, ContainerScroll, ContainerStagger, ContainerSticky, 
 import { getProjectsByCategory, SEA_PROJECT_CATEGORIES, SEA_PROJECT_CATEGORY_HEADINGS, SEA_PROJECT_CATEGORY_HEADING_LINES, SEA_PROJECT_CATEGORY_LABELS, type SeaProjectCategory } from "@/lib/projects";
 import SeaProjectShell from "@/components/SeaProjectShell";
 import architectureBanner from "@/assets/infra-three.webp";
+import interiorBanner from "@/assets/malikarjun-reddy-interior-three.png";
+import landscapeBanner from "@/assets/Naksthravnam-four.png";
 
 const COL_Y_RANGES: [string, string][] = [["-5%", "5%"], ["5%", "-5%"], ["-5%", "5%"]];
+
+const SEA_PROJECT_CATEGORY_BANNERS: Partial<Record<SeaProjectCategory, { image: string; alt: string }>> = {
+  architecture: {
+    image: architectureBanner,
+    alt: "Architecture Portfolio — Biophilic residential balconies",
+  },
+  interior: {
+    image: interiorBanner,
+    alt: "Interior Portfolio — Sunlit living lounge with botanical palm mural and fluted timber screen",
+  },
+  landscape: {
+    image: landscapeBanner,
+    alt: "Landscape Portfolio — Aerial view of Nakshatravanam central pergola pavilion and stone walkways",
+  },
+};
 
 const SEA_PROJECT_FOOTER_HEADINGS: Record<SeaProjectCategory, ReactNode> = {
   architecture: <>Architecture,<br />approached differently</>,
@@ -87,14 +104,16 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
     <>Every bold vision<br />starts right here.</>
   );
 
-  return <SeaProjectShell heroHeader={category === "architecture"} footerHeading={footerHeading}>
+  const banner = category ? SEA_PROJECT_CATEGORY_BANNERS[category] : undefined;
+
+  return <SeaProjectShell heroHeader={Boolean(banner)} footerHeading={footerHeading}>
       <main>
-        {category === "architecture" ? (
+        {banner ? (
           <section className="sea-projects-hero-banner" aria-labelledby="projects-heading">
             <div className="sea-projects-hero-banner-media">
               <img
-                src={architectureBanner}
-                alt="Architecture Portfolio — Biophilic residential balconies"
+                src={banner.image}
+                alt={banner.alt}
                 className="sea-projects-hero-banner-img"
                 loading="eager"
               />

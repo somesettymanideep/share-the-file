@@ -4,7 +4,7 @@ import { STUDIO_CONTACT } from "@/lib/contact";
 export interface CareerRole {
   id: string;
   title: string;
-  department: "Architecture" | "BIM" | "Interiors" | "Structural";
+  department: "Architecture" | "Visualization" | "Interiors" | "BIM";
   departmentLabel: string;
   locations: string[];
   type: string;
@@ -34,7 +34,7 @@ export const CAREER_ROLES: CareerRole[] = [
     overview: "As a Senior Architect and Project Lead at SEA, you will steward projects across architectural conception, schematic design, technical development, and construction supervision. You will collaborate directly with Principal Architects, client stakeholders, and site engineers, translating client narratives into tectonic reality.",
     responsibilities: [
       "Drive conceptual and schematic design for luxury residences, commercial hubs, and healthcare facilities.",
-      "Lead cross-functional teams of architectural assistants, draftspersons, and 3D visualizers.",
+      "Lead cross-functional teams of junior architects, draftspersons, and 3D visualizers.",
       "Coordinate with structural, MEP, and landscape consultants to ensure cohesive execution.",
       "Conduct regular site visits to inspect construction milestones, finishes, and architectural detailing.",
       "Oversee municipal sanction drawings, tender packages, and client review presentations."
@@ -59,151 +59,219 @@ export const CAREER_ROLES: CareerRole[] = [
     }
   },
   {
-    id: "junior-architect-visualizer",
-    title: "Architectural Associate & 3D Visualizer",
+    id: "junior-architect",
+    title: "Junior Architect",
     department: "Architecture",
-    departmentLabel: "Architecture & Visual Computation",
-    locations: ["Vijayawada", "Hyderabad"],
+    departmentLabel: "Architectural Design & Detailing",
+    locations: ["Vijayawada", "Hyderabad (Corporate Office)"],
     type: "Full-Time",
     experience: "1–3 Years",
-    shortDescription: "Craft compelling 3D visualizations, spatial vignettes, and working drawings that convey the atmosphere of unbuilt spaces.",
-    overview: "Join our studio at the foundational stage of your career. In this role, you will assist design leads in translating spatial diagrams into high-fidelity architectural renderings, physical study models, and working drawing sets for active construction sites.",
+    shortDescription: "Develop spatial concepts, 3D massing studies, and detailed working drawings for active residential and commercial builds.",
+    overview: "Join our studio at the foundational stage of your architectural career. As a Junior Architect, you will work alongside Senior Architects and Principal Architects to translate design concepts into coordinated 3D massing models, municipal submissions, and construction working drawing sets.",
     responsibilities: [
-      "Develop atmospheric architectural visualizations, day/dusk lighting studies, and material mockups.",
-      "Produce detailed 2D architectural working drawings, elevations, sections, and detail blow-ups.",
-      "Assist in physical model making and digital 3D massing studies.",
-      "Support site measurement surveys and client presentation preparation."
+      "Prepare architectural concept plans, elevations, sections, and detailed construction drawings in AutoCAD and Revit.",
+      "Build digital 3D massing studies and physical study models during schematic design.",
+      "Coordinate door, window, staircase, and toilet detail blow-ups with project leads.",
+      "Support site measurement surveys, material sample reviews, and client presentation decks."
     ],
     requirements: [
       "B.Arch from a recognized architectural school.",
-      "1–3 years experience (including internship) in an architectural design studio.",
-      "Strong portfolio demonstrating atmospheric rendering (Enscape, Rhino, SketchUp, V-Ray, Lumion, or Blender).",
-      "Working knowledge of AutoCAD drafting conventions and construction drawings.",
-      "Eagerness to learn, ask sharp questions, and absorb architectural knowledge."
+      "1–3 years of experience (including architectural internship) in a design-led studio.",
+      "Strong command of AutoCAD, SketchUp or Revit, and Adobe Creative Suite.",
+      "Sound grasp of architectural drafting standards, proportions, and construction detailing.",
+      "Curiosity to learn on active sites and collaborate across studio disciplines."
     ],
     benefits: [
-      "Accelerated learning curve with exposure across all stages of practice.",
-      "Mentorship directly under seasoned Senior Architects and Principal Architects.",
-      "Dedicated time for digital design workshops, tool experiments, and software mastery.",
-      "Competitive starting package with annual performance review."
+      "Hands-on exposure across concept design, working drawings, and site execution.",
+      "Close mentorship from Senior Architects and Principal Architects.",
+      "Structured design reviews, material workshops, and software upskilling.",
+      "Competitive starting package with annual performance reviews."
+    ],
+    thinkingPrompt: {
+      title: "Spatial Clarity & Detailing",
+      description: "Share an architectural detail or spatial threshold you worked on recently and explain how drawing precision shaped the built outcome.",
+      placeholder: "e.g., While detailing a cantilevered brick screen, we resolved the drip edge and steel anchorage..."
+    }
+  },
+  {
+    id: "3d-visualizer",
+    title: "3D Visualizer",
+    department: "Visualization",
+    departmentLabel: "3D Visualization & Atmospheric Storytelling",
+    locations: ["Vijayawada", "Hyderabad (Corporate Office)"],
+    type: "Full-Time",
+    experience: "2–5 Years",
+    shortDescription: "Craft photorealistic architectural renders, lighting studies, and walkthrough animations that convey space before it is built.",
+    overview: "At SEA, visualization sits inside the design studio—not after it. As a 3D Visualizer, you will partner directly with architects and interior designers to test materiality, daylight, landscape atmosphere, and camera storytelling through still renders and cinematic sequences.",
+    responsibilities: [
+      "Produce high-fidelity exterior, interior, and aerial architectural renderings from CAD, SketchUp, and Revit models.",
+      "Develop physically accurate material shaders, foliage libraries, and natural/artificial lighting setups.",
+      "Create animated walkthroughs, dusk-to-day transitions, and client presentation visuals.",
+      "Collaborate with project leads during early massing to validate façade proportions and finish palettes."
+    ],
+    requirements: [
+      "Background in Architecture, Interior Design, or 3D Visualization.",
+      "2–5 years of portfolio-proven experience in architectural visualization.",
+      "Mastery of rendering engines such as Blender, V-Ray, Corona, Enscape, Lumion, or Unreal/D5 Render, plus Photoshop post-production.",
+      "Strong eye for photographic composition, natural lighting, shadows, and tactile realism.",
+      "Ability to iterate rapidly alongside architectural design reviews."
+    ],
+    benefits: [
+      "Work directly with design leads on landmark residential, hospitality, and landscape commissions.",
+      "High-performance visualization workstations and dedicated rendering resources.",
+      "Creative autonomy to refine studio visual standards and lighting workflows.",
+      "Competitive compensation with performance-linked growth."
     ],
     thinkingPrompt: {
       title: "Atmosphere, Light & Visual Storytelling",
-      description: "When rendering an architectural space, what is your approach to composition and light? What distinguishes an architectural image that tells a story from a sterile computer render?",
-      placeholder: "e.g., I always look for how sunlight washes over natural texture, capturing the dust motes and micro-shadows that make a space feel lived-in..."
+      description: "When rendering an architectural space, what is your approach to composition and light? What distinguishes an image that tells a story from a sterile render?",
+      placeholder: "e.g., I start with sun-angle studies to let natural light graze raw textures before placing interior fill lights..."
     }
   },
   {
-    id: "bim-manager-computation",
-    title: "BIM Manager / Computational Lead",
-    department: "BIM",
-    departmentLabel: "Building Information Modeling & Computation",
-    locations: ["Hyderabad (Corporate Office)"],
-    type: "Full-Time",
-    experience: "4–7 Years",
-    shortDescription: "Champion BIM standards (LOD 300–400), multidisciplinary clash detection, and parametric modeling workflows.",
-    overview: "SEA bridges imaginative design with digital rigor. As our BIM Manager & Computational Lead, you will define and oversee our studio-wide BIM Execution Plans (BEP), parametric scripts, and clash-detection pipelines across large-scale commercial, institutional, and high-rise developments.",
-    responsibilities: [
-      "Formulate, implement, and maintain studio BIM execution standards, templates, and shared parameter libraries.",
-      "Manage federation of architectural, structural, and MEP models in Autodesk Revit and Navisworks.",
-      "Run automated clash reports, coordinate spatial resolution meetings, and sign off on coordination models.",
-      "Develop custom Dynamo or Grasshopper computational routines for complex geometries and façade panelization.",
-      "Train and mentor junior architectural and engineering staff on advanced Revit practices."
-    ],
-    requirements: [
-      "Degree in Architecture, Civil Engineering, or Computational Design.",
-      "4–7 years in dedicated BIM coordination or management roles on complex building projects.",
-      "Mastery of Autodesk Revit Architecture, Navisworks Manage, and Dynamo or Rhino/Grasshopper.",
-      "Solid knowledge of ISO 19650 standards, COBie data delivery, and IFC export interoperability.",
-      "Excellent communication skills to lead interdisciplinary coordination forums."
-    ],
-    benefits: [
-      "Leadership of a cutting-edge digital delivery practice in a progressive studio.",
-      "Workstations equipped with high-performance hardware and specialized software tooling.",
-      "Hybrid work flexibility for documentation and computational research phases.",
-      "Opportunity to publish case studies on computational architecture and BIM implementation."
-    ],
-    thinkingPrompt: {
-      title: "Information Architecture & Clash Strategy",
-      description: "How do you balance model fidelity (LOD) with team modeling speed? Share an example where your BIM strategy prevented a critical on-site conflict.",
-      placeholder: "e.g., In a multi-story healthcare project, MEP routing collided with post-tensioned beam drop panels..."
-    }
-  },
-  {
-    id: "interior-architect-ffe",
-    title: "Interior Architect & FF&E Specialist",
+    id: "interior-designer",
+    title: "Interior Designer",
     department: "Interiors",
-    departmentLabel: "Interior Architecture & Spatial Design",
-    locations: ["Hyderabad", "Vijayawada"],
+    departmentLabel: "Interior Architecture & FF&E",
+    locations: ["Hyderabad (Corporate Office)", "Vijayawada"],
     type: "Full-Time",
-    experience: "3–6 Years",
-    shortDescription: "Curate bespoke interior environments, sensory materiality palettes, custom lighting, and bespoke furniture.",
-    overview: "Interior architecture at SEA is never merely skin-deep; it is an organic continuation of structural form and light. In this role, you will craft bespoke residential interiors, boutique hospitality spaces, and executive offices from concept boards to bespoke joinery details.",
+    experience: "2–6 Years",
+    shortDescription: "Design bespoke residential and hospitality interiors, custom millwork, lighting layouts, and curated materiality palettes.",
+    overview: "Interior design at SEA is an organic continuation of architectural form, volume, and light. As an Interior Designer, you will lead interior packages from mood boards and spatial planning to bespoke joinery details, lighting coordination, and on-site styling.",
     responsibilities: [
-      "Develop comprehensive interior design packages including floor plans, reflected ceiling plans, elevations, and millwork details.",
-      "Source and curate tactile finishes: stone, handcrafted timber, terracotta tiles, woven textiles, and architectural lighting fixtures.",
-      "Design custom furniture, cabinetry, and hardware details for artisan fabrication.",
-      "Prepare finish schedules, material sample boards, and cost estimates.",
-      "Collaborate with vendors, carpenters, and craftsmen during prototyping and installation."
+      "Develop complete interior design packages including furniture layouts, reflected ceiling plans, wall elevations, and millwork joinery drawings.",
+      "Curate tactile material palettes spanning natural stone, timber veneers, acoustic paneling, textiles, and architectural lighting.",
+      "Design custom furniture, wardrobes, vanity units, and bespoke hardware for artisan fabrication.",
+      "Coordinate vendor quotes, material sample boards, and on-site installation quality checks."
     ],
     requirements: [
-      "Degree or Diploma in Interior Architecture, Interior Design, or Architecture.",
-      "3–6 years of demonstrated experience in high-end residential or boutique hospitality interiors.",
-      "Strong aesthetic sensibility backed by technical drawing precision in AutoCAD and SketchUp / Revit.",
-      "Experience rendering atmospheric spatial mockups with Enscape, V-Ray, or Blender.",
-      "Extensive knowledge of local vendor ecosystems, stone yards, timber suppliers, and hardware manufacturers."
+      "Degree or Diploma in Interior Design, Interior Architecture, or Architecture.",
+      "2–6 years of experience delivering high-end residential, villa, or boutique commercial interiors.",
+      "Strong proficiency in AutoCAD, SketchUp, and Enscape / V-Ray for spatial visualization.",
+      "Working knowledge of carpentry joinery, stone detailing, and Indian vendor/artisan ecosystems.",
+      "Sharp eye for proportion, color harmony, and finish execution."
     ],
     benefits: [
-      "Direct creative ownership of signature interior commissions across luxury residences.",
-      "Hands-on engagement with master craftsmen, stone artisans, and bespoke manufacturers.",
-      "Inspiring studio material library with continuously refreshed architectural samples.",
-      "Competitive compensation package commensurate with portfolio caliber."
+      "Creative ownership across bespoke luxury residences and signature interiors.",
+      "Hands-on collaboration with master craftsmen, stone yards, and lighting specialists.",
+      "Growing studio material library and curated vendor network.",
+      "Competitive remuneration aligned with portfolio caliber."
     ],
     thinkingPrompt: {
       title: "Materiality, Light & Sensory Experience",
-      description: "How do you select materials that age gracefully over time rather than looking worn? Describe your approach to pairing raw and refined textures in a recent space.",
-      placeholder: "e.g., We paired sandblasted limestone walls with unlacquered aged bronze hardware so that hand contact points..."
+      description: "How do you pair contrasting textures and lighting layers so an interior feels calm, tactile, and timeless?",
+      placeholder: "e.g., We balanced fluted dark walnut joinery with honed travertine and concealed warm cove illumination..."
     }
   },
   {
-    id: "structural-design-engineer",
-    title: "Structural Design Engineer",
-    department: "Structural",
-    departmentLabel: "Structural Engineering & Detailing",
+    id: "bim-manager",
+    title: "BIM Manager",
+    department: "BIM",
+    departmentLabel: "Building Information Modeling & Coordination",
     locations: ["Hyderabad (Corporate Office)"],
     type: "Full-Time",
-    experience: "3–6 Years",
-    shortDescription: "Engineer bold cantilevers, slender columns, and resilient RCC / steel structures in tight sync with architectural intent.",
-    overview: "SEA is known for architecture where structural clarity is visible and celebrated. You will work side-by-side with our architects to calculate, analyze, and detail innovative structural systems that make daring cantilevers, open spans, and earthquake-resilient structures both possible and economical.",
+    experience: "5–8 Years",
+    shortDescription: "Define studio BIM Execution Plans (BEP), oversee multidisciplinary model federation, and lead clash resolution across large builds.",
+    overview: "As SEA's BIM Manager, you will govern our digital delivery standards across multi-disciplinary architectural, structural, and MEP projects. You will establish BIM Execution Plans, manage model audits, lead coordination meetings, and mentor BIM Architects and Modellers.",
     responsibilities: [
-      "Perform static, dynamic, and seismic structural analysis for RCC, composite, and structural steel framing.",
-      "Model structures in ETABS, STAAD.Pro, and SAFE for foundations, slabs, and shear walls.",
-      "Prepare detailed structural reinforcement drawings and bar-bending schedules (BBS).",
-      "Collaborate with the architectural team to integrate structural grids harmoniously into spatial layouts.",
-      "Inspect reinforcement placement, shuttering, and concrete pours during key structural site stages."
+      "Establish and enforce studio-wide BIM Execution Plans (BEP), naming conventions, and ISO 19650 workflows.",
+      "Federate architectural, structural, and MEP models in Revit and Navisworks Manage for clash detection.",
+      "Lead interdisciplinary coordination workshops and issue tracked clash-resolution reports.",
+      "Maintain studio template libraries, shared parameters, and QA/QC model health scorecards.",
+      "Mentor BIM Architects and Modellers on advanced modeling and documentation automation."
     ],
     requirements: [
-      "B.Tech/B.E. or M.Tech in Civil / Structural Engineering.",
-      "3–6 years of structural design experience in multi-story residential, commercial, or institutional buildings in India.",
-      "Proficient in ETABS, STAAD.Pro, SAFE, and AutoCAD structural drafting.",
-      "Sound knowledge of Indian Standard Codes (IS 456, IS 1893, IS 13920, IS 875, IS 800).",
-      "Collaborative mindset — eager to explore structural solutions that enhance architectural beauty."
+      "Degree in Architecture or Civil Engineering.",
+      "5–8 years of experience managing BIM delivery on large-scale commercial, healthcare, or residential projects.",
+      "Expert command of Autodesk Revit, Navisworks Manage, BIM 360 / ACC, and Dynamo.",
+      "Thorough understanding of LOD 200–400 specifications, IFC interoperability, and COBie standards.",
+      "Strong leadership and client-facing coordination skills."
     ],
     benefits: [
-      "Rare opportunity to work where architects and structural engineers brainstorm under the same roof.",
-      "Exposure to non-standard structural forms, long spans, and expressive concrete finishes.",
-      "Continuous mentoring by senior structural consultants with decades of landmark project experience.",
-      "Industry-standard compensation, site visit allowances, and health coverage."
+      "Lead digital engineering and BIM governance across flagship studio commissions.",
+      "High-spec BIM workstations and licensed Autodesk / computational tooling.",
+      "Direct partnership with Principal Architects and external MEP/structural teams.",
+      "Competitive leadership compensation with performance bonuses."
     ],
     thinkingPrompt: {
-      title: "Structural Elegance & Architectural Harmony",
-      description: "Tell us about a design where conventional column grids clashed with architectural openings. How did you engineer an innovative solution without adding excessive tonnage?",
-      placeholder: "e.g., Rather than introducing deep transfer girders that compromised head height, we developed a vierendeel truss integrated into the partition wall..."
+      title: "Information Architecture & Clash Strategy",
+      description: "How do you balance model fidelity (LOD) with delivery speed, and how do you structure clash resolution across consultants?",
+      placeholder: "e.g., We prioritize discipline-based clash matrices early in schematic design before locking ceiling plenums..."
+    }
+  },
+  {
+    id: "bim-architect",
+    title: "BIM Architect",
+    department: "BIM",
+    departmentLabel: "BIM Architecture & Documentation",
+    locations: ["Hyderabad (Corporate Office)", "Vijayawada"],
+    type: "Full-Time",
+    experience: "3–5 Years",
+    shortDescription: "Author LOD 300–350 architectural Revit models, parametric families, and coordinated construction drawing sets.",
+    overview: "As a BIM Architect at SEA, you will bridge architectural design intent and constructible documentation inside Revit. You will structure clean architectural models, develop custom parametric families, coordinate sheets and schedules, and resolve model clashes alongside the BIM Manager.",
+    responsibilities: [
+      "Develop and maintain LOD 300–350 architectural Revit models from design development through GFC documentation.",
+      "Create parametric Revit families for custom facades, joinery, doors, windows, and architectural assemblies.",
+      "Generate coordinated plans, sections, elevations, door/window schedules, and quantity take-offs.",
+      "Work closely with architectural project leads and structural/MEP BIM teams to resolve spatial conflicts."
+    ],
+    requirements: [
+      "B.Arch or equivalent architectural qualification.",
+      "3–5 years of professional experience authoring architectural projects in Autodesk Revit.",
+      "Strong proficiency in Revit Architecture, family creation, worksharing, and Navisworks / ACC review.",
+      "Solid understanding of architectural construction detailing and Indian building conventions.",
+      "Detail-oriented approach to sheet standards, view templates, and model cleanliness."
+    ],
+    benefits: [
+      "Work on complex multi-story and institutional architectural models from concept to site.",
+      "Structured BIM mentorship and Dynamo automation exposure.",
+      "Modern hardware setup and collaborative multidisciplinary studio environment.",
+      "Competitive salary with annual review and growth path."
+    ],
+    thinkingPrompt: {
+      title: "Constructible Modeling & Design Intent",
+      description: "How do you keep a Revit model lightweight and coordinated while still capturing bespoke architectural details accurately?",
+      placeholder: "e.g., We keep core geometry clean at LOD 300 and link detail-heavy facade assemblies..."
+    }
+  },
+  {
+    id: "bim-modeller",
+    title: "BIM Modeller",
+    department: "BIM",
+    departmentLabel: "BIM Modeling & Drafting",
+    locations: ["Hyderabad (Corporate Office)", "Vijayawada"],
+    type: "Full-Time",
+    experience: "1–3 Years",
+    shortDescription: "Build accurate 3D Revit models from CAD/scan inputs, maintain model families, and assist with sheet production.",
+    overview: "As a BIM Modeller at SEA, you will support our BIM Architects and BIM Manager in building accurate 3D Revit models, translating 2D CAD markups into coordinated BIM geometry, maintaining component libraries, and preparing clean drawing sheets.",
+    responsibilities: [
+      "Model walls, slabs, roofs, curtain walls, stairs, and interior partitions accurately in Autodesk Revit.",
+      "Convert 2D AutoCAD drawings, sketches, and redline markups into structured 3D BIM models.",
+      "Assemble and tag drawing sheets, callouts, schedules, and revision clouds under BIM Architect guidance.",
+      "Perform routine model cleanup, purge checks, and family parameter updates."
+    ],
+    requirements: [
+      "Diploma / Degree in Architecture, Civil Engineering, or certified BIM / Revit Modeling.",
+      "1–3 years of hands-on Revit modeling experience in architecture or building engineering.",
+      "Working proficiency in Autodesk Revit and AutoCAD.",
+      "High attention to dimensional accuracy, naming standards, and drafting discipline.",
+      "Eagerness to grow into advanced BIM coordination and parametric workflows."
+    ],
+    benefits: [
+      "Clear progression pathway from BIM Modeller to BIM Architect.",
+      "Mentorship from experienced BIM Managers and senior architects.",
+      "Exposure to residential, healthcare, and commercial BIM deliverables.",
+      "Competitive starting compensation and structured skill training."
+    ],
+    thinkingPrompt: {
+      title: "Precision & Model Hygiene",
+      description: "What checks do you perform before publishing a Revit model or sheet set to ensure accuracy for downstream teams?",
+      placeholder: "e.g., I verify level constraints, run interference checks against structural grids, and audit view filters..."
     }
   }
 ];
 
-export const CAREER_DEPARTMENTS = ["All", "Architecture", "BIM", "Interiors", "Structural"] as const;
+export const CAREER_DEPARTMENTS = ["All", "Architecture", "Visualization", "Interiors", "BIM"] as const;
 export type CareerDepartment = typeof CAREER_DEPARTMENTS[number];
 
 export const EXPERIENCE_LEVELS = [

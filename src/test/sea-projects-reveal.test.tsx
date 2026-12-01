@@ -99,4 +99,13 @@ describe("SeaProjects image reveal", () => {
       unmount();
     }
   });
+
+  it("renders the hero banner section on architecture, interior, and landscape project pages", () => {
+    for (const category of ["architecture", "interior", "landscape"] as const) {
+      const { container, unmount } = render(<SeaProjects category={category} />);
+      expect(container.querySelector(".sea-projects-hero-banner")).not.toBeNull();
+      expect(container.querySelector(".sea-projects-hero-banner-img")).not.toBeNull();
+      unmount();
+    }
+  });
 });
