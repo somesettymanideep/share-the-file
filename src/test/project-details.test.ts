@@ -219,7 +219,8 @@ describe("Project details", () => {
     expect(getAdjacentProjects("naksthravnam").next?.slug).toBe("laiton-crafts");
     expect(getAdjacentProjects("laiton-crafts").next?.slug).toBe("mallikarjun-reddy-landscape");
     expect(getAdjacentProjects("mallikarjun-reddy-landscape").next?.slug).toBe("matysa-villa-landscape");
-    expect(getAdjacentProjects("matysa-villa-landscape").next?.slug).toBe("chandramouli");
+    expect(getAdjacentProjects("matysa-villa-landscape").next?.slug).toBe("evergreen-nunna-landscape");
+    expect(getAdjacentProjects("evergreen-nunna-landscape").next?.slug).toBe("chandramouli");
     expect(getAdjacentProjects("chandramouli").next?.slug).toBe("kishore-jain-duplex");
     expect(getAdjacentProjects("kishore-jain-duplex").next?.slug).toBe("mallikarjun-reddy-interior");
     expect(getAdjacentProjects("mallikarjun-reddy-interior").next?.slug).toBe("matysa-villa");
@@ -249,6 +250,9 @@ describe("Project details", () => {
       "evergreen-nunna",
     );
     expect(getAdjacentProjects("chandramouli").previous?.slug).toBe(
+      "evergreen-nunna-landscape",
+    );
+    expect(getAdjacentProjects("evergreen-nunna-landscape").previous?.slug).toBe(
       "matysa-villa-landscape",
     );
     expect(getAdjacentProjects("matysa-villa-landscape").previous?.slug).toBe(
@@ -455,6 +459,22 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(3);
   });
 
+  it("shows ten distinct Evergreen Nunna gallery images under landscape category", () => {
+    const project = getProject("evergreen-nunna-landscape");
+    expect(project).toBeDefined();
+    expect(project).toMatchObject({
+      title: "Evergreen Nunna",
+      category: "landscape",
+    });
+
+    const gallery = getProjectGallery(project!);
+    expect(gallery).toHaveLength(10);
+    expect(gallery[0]?.image).toBe(project?.image);
+    expect(gallery.every((slot) => slot.image !== null)).toBe(true);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(10);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(10);
+  });
+
   it("shows five distinct Matysa Villa gallery images under interior category", () => {
     const project = getProject("matysa-villa");
     expect(project).toBeDefined();
@@ -487,17 +507,18 @@ describe("Project details", () => {
     expect(archProjects.map((p) => p.slug)).toContain("sravya-residence");
     expect(archProjects.map((p) => p.slug)).toContain("mallikarjun-reddy-residence");
     expect(archProjects.map((p) => p.slug)).not.toContain("sarika-estate");
-    expect(getProjectsByCategory()).toHaveLength(19);
+    expect(getProjectsByCategory()).toHaveLength(20);
   });
 
-  it("lists Naksthravnam, Laiton Crafts, Mallikarjun Reddy Landscape and Matysa Villa Landscape under landscape, Chandramouli under interior, and returns empty list for BIM", () => {
+  it("lists Naksthravnam, Laiton Crafts, Mallikarjun Reddy Landscape, Matysa Villa Landscape and Evergreen Nunna Landscape under landscape, Chandramouli under interior, and returns empty list for BIM", () => {
     const landscapeProjects = getProjectsByCategory("landscape");
-    expect(landscapeProjects).toHaveLength(4);
+    expect(landscapeProjects).toHaveLength(5);
     expect(landscapeProjects.map((p) => p.slug)).toEqual([
       "naksthravnam",
       "laiton-crafts",
       "mallikarjun-reddy-landscape",
       "matysa-villa-landscape",
+      "evergreen-nunna-landscape",
     ]);
     expect(landscapeProjects.map((p) => p.slug)).not.toContain("matysa-villa");
     expect(getProjectsByCategory("interior")).toHaveLength(4);
