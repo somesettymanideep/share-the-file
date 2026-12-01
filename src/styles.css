@@ -2214,18 +2214,20 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .sea-projects-scroll {
-  height: 210vh;
+  height: auto;
+  min-height: 210vh;
   margin-top: 0;
-  margin-bottom: clamp(80px, 8vw, 140px);
+  margin-bottom: clamp(100px, 8vw, 140px);
 }
 .sea-projects-sticky {
-  height: 100svh;
+  height: auto;
+  min-height: 100svh;
   display: flex;
   align-items: flex-start;
-  padding: calc(var(--sea-header-height) + 16px) 4% clamp(48px, 6vh, 80px);
+  padding: calc(var(--sea-header-height) + 16px) 4% clamp(64px, 7vh, 96px);
   overflow: visible !important;
 }
-.sea-projects-gallery { gap: 18px; align-content: flex-start; }
+.sea-projects-gallery { height: auto; gap: 18px; align-content: flex-start; }
 .sea-projects-gallery > * { gap: 18px; }
 .sea-projects-col-mid { margin-top: 0; }
 .sea-projects-tile { position: relative; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -24px color-mix(in oklab, var(--sea-awards-ink) 45%, transparent); }
@@ -2234,12 +2236,12 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (min-width: 1440px) {
   .sea-projects-scroll {
-    height: 195vh;
-    margin-bottom: 90px;
+    min-height: 195vh;
+    margin-bottom: 110px;
   }
   .sea-projects-sticky {
     padding-top: calc(var(--sea-header-height) + 12px);
-    padding-bottom: 60px;
+    padding-bottom: 72px;
   }
   .sea-projects-gallery {
     max-width: 1720px;
@@ -2249,8 +2251,8 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (min-width: 1920px) {
   .sea-projects-scroll {
-    height: 180vh;
-    margin-bottom: 100px;
+    min-height: 180vh;
+    margin-bottom: 120px;
   }
   .sea-projects-gallery {
     max-width: 1920px;
@@ -2262,8 +2264,8 @@ html.lenis, html.lenis body { height: auto; }
   .sea-projects-hero { padding-top: calc(var(--sea-header-height) + 24px); }
   .sea-projects-heading { font-size: clamp(26px, 7.5vw, 42px); line-height: 1.12; }
   .sea-projects-intro { padding-bottom: 36px; }
-  .sea-projects-scroll { height: 260vh; margin-top: 16px; margin-bottom: 32px; }
-  .sea-projects-sticky { padding: calc(var(--sea-header-height) + 16px) 3% 3%; }
+  .sea-projects-scroll { min-height: 260vh; margin-top: 16px; margin-bottom: 56px; }
+  .sea-projects-sticky { padding: calc(var(--sea-header-height) + 16px) 3% 48px; }
   .sea-projects-gallery { gap: 10px; }
   .sea-projects-gallery > * { gap: 10px; }
   .sea-projects-tile { border-radius: 9px; }
