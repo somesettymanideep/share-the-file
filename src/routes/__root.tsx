@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -123,11 +124,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isAboutPage = useRouterState({
+    select: (state) => state.matches.some((match) => match.routeId === "/about"),
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
       <SeaSmoothScroll />
-      <SeaPreloader />
+      {!isAboutPage && <SeaPreloader />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
