@@ -452,48 +452,48 @@ export const SEA_PROJECTS: SeaProject[] = [
     category: "landscape",
     description:
       "A community waterfront landscape anchored by a circular Buddha meditation court, canal-side stepped ghats, tiled island gazebos, sculpted leaf promenades, a children's adventure park, and bougainvillea-draped trellis walks.",
-    image: evergreenNunnaLandscapeMain,
-    alt: "Evergreen Nunna circular Buddha meditation court with tiered stone water rings, purple jacaranda tree, curved timber pergolas, and lakeside promenade",
+    image: evergreenNunnaLandscape9,
+    alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset",
     gallery: [
       {
+        image: evergreenNunnaLandscape9,
+        alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset — view 01",
+      },
+      {
         image: evergreenNunnaLandscapeMain,
-        alt: "Evergreen Nunna circular Buddha meditation court with tiered stone water rings and curved timber pergolas — view 01",
+        alt: "Evergreen Nunna circular Buddha meditation court with tiered stone water rings and curved timber pergolas — view 02",
       },
       {
         image: evergreenNunnaLandscape1,
-        alt: "Evergreen Nunna sunset garden promenade flanked by perforated leaf sculptures, illuminated portals, and canopy towers — view 02",
+        alt: "Evergreen Nunna sunset garden promenade flanked by perforated leaf sculptures, illuminated portals, and canopy towers — view 03",
       },
       {
         image: evergreenNunnaLandscape2,
-        alt: "Evergreen Nunna circular red-roofed vine-wrapped gazebo with hanging rattan lanterns on a sunlit lawn — view 03",
+        alt: "Evergreen Nunna circular red-roofed vine-wrapped gazebo with hanging rattan lanterns on a sunlit lawn — view 04",
       },
       {
         image: evergreenNunnaLandscape3,
-        alt: "Evergreen Nunna curvilinear children's play park with timber log amphitheater edging and hedge maze — view 04",
+        alt: "Evergreen Nunna curvilinear children's play park with timber log amphitheater edging and hedge maze — view 05",
       },
       {
         image: evergreenNunnaLandscape4,
-        alt: "Evergreen Nunna aerial view of the canal island gazebo, circular plaza, and stepped waterfront terraces — view 05",
+        alt: "Evergreen Nunna aerial view of the canal island gazebo, circular plaza, and stepped waterfront terraces — view 06",
       },
       {
         image: evergreenNunnaLandscape5,
-        alt: "Evergreen Nunna arched timber footbridge leading to a two-tiered tiled octagonal gazebo over the canal — view 06",
+        alt: "Evergreen Nunna arched timber footbridge leading to a two-tiered tiled octagonal gazebo over the canal — view 07",
       },
       {
         image: evergreenNunnaLandscape6,
-        alt: "Evergreen Nunna covered tiled-roof stone bridge linking a brick-paved tree court to a curved stone amphitheater — view 07",
+        alt: "Evergreen Nunna covered tiled-roof stone bridge linking a brick-paved tree court to a curved stone amphitheater — view 08",
       },
       {
         image: evergreenNunnaLandscape7,
-        alt: "Evergreen Nunna aerial masterplan perspective of the central canal park, stepped water ghats, and avenue — view 08",
+        alt: "Evergreen Nunna aerial masterplan perspective of the central canal park, stepped water ghats, and avenue — view 09",
       },
       {
         image: evergreenNunnaLandscape8,
-        alt: "Evergreen Nunna waterfront deck with twin timber pergolas, stone stepped ghats descending to the water, and central palm planter — view 09",
-      },
-      {
-        image: evergreenNunnaLandscape9,
-        alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset — view 10",
+        alt: "Evergreen Nunna waterfront deck with twin timber pergolas, stone stepped ghats descending to the water, and central palm planter — view 10",
       },
     ],
   },
