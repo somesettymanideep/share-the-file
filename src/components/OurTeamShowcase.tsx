@@ -7,10 +7,6 @@ import harikaImg from "@/assets/harika.png";
 import vedaKuchipudiImg from "@/assets/Veda kuchipudi.png";
 import venkatramanaImg from "@/assets/Ventakaramana.png";
 import sudhaParameshImg from "@/assets/Sudha Paramesh Sr. Architect.png";
-import principalImg from "@/assets/team-member-one.png";
-import designLeadImg from "@/assets/team-member-two.png";
-import projectArchImg from "@/assets/team-member-three.png";
-import studioMgrImg from "@/assets/team-member-four.png";
 
 const AUTOPLAY_INTERVAL_MS = 5000;
 
@@ -78,42 +74,6 @@ export const OUR_TEAM_MEMBERS: TeamMemberCard[] = [
     alt: "Sudha Paramesh, Sr. Architect portrait",
     bio: "Leading senior architectural design, spatial planning, and comprehensive project execution across diverse typologies.",
     specialization: "Senior Architectural Leadership",
-  },
-  {
-    id: "principal-architect",
-    name: "Team Member Name",
-    role: "PRINCIPAL ARCHITECT",
-    image: principalImg,
-    alt: "Principal Architect, Team Member",
-    bio: "Guiding the architectural vision, conceptual framework, and sustainable design methodologies across master planning and residential commissions.",
-    specialization: "Architectural Vision & Master Planning",
-  },
-  {
-    id: "design-lead",
-    name: "Team Member Name",
-    role: "DESIGN LEAD",
-    image: designLeadImg,
-    alt: "Design Lead, Team Member",
-    bio: "Directing spatial innovation, material tactility, and integrated design development from concept articulation to realization.",
-    specialization: "Spatial Design & Materiality",
-  },
-  {
-    id: "project-architect",
-    name: "Team Member Name",
-    role: "PROJECT ARCHITECT",
-    image: projectArchImg,
-    alt: "Project Architect, Team Member",
-    bio: "Translating sophisticated architectural designs into precise technical coordination packages and site-responsive solutions.",
-    specialization: "Technical Coordination & Project Execution",
-  },
-  {
-    id: "studio-manager",
-    name: "Team Member Name",
-    role: "STUDIO MANAGER",
-    image: studioMgrImg,
-    alt: "Studio Manager, Team Member",
-    bio: "Orchestrating multi-disciplinary studio operations, client synergy, and collaborative workflow excellence across all active practices.",
-    specialization: "Studio Operations & Client Relations",
   },
 ];
 

@@ -31,16 +31,16 @@ describe("OurTeamShowcase", () => {
     expect(heading).toHaveTextContent("THE MINDS THAT MAKE SEAIPL");
   });
 
-  it("renders all 10 team member cards in the carousel track", () => {
+  it("renders all 6 team member cards in the carousel track without blazer placeholder cards", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const grid = container.querySelector(".sea-ourteam-grid");
     expect(grid).toBeInTheDocument();
 
     const cards = container.querySelectorAll(".sea-ourteam-card");
-    expect(cards.length).toBe(10);
+    expect(cards.length).toBe(6);
 
-    expect(OUR_TEAM_MEMBERS).toHaveLength(10);
+    expect(OUR_TEAM_MEMBERS).toHaveLength(6);
     expect(screen.getByText("Gunda Padma")).toBeInTheDocument();
     expect(screen.getByText("Deepu Divakaran")).toBeInTheDocument();
     expect(screen.getByText("Harika")).toBeInTheDocument();
@@ -48,17 +48,14 @@ describe("OurTeamShowcase", () => {
     expect(screen.getByText("Venkatramana")).toBeInTheDocument();
     expect(screen.getByText("Sudha Paramesh")).toBeInTheDocument();
     expect(screen.getByText("SR. ARCHITECT")).toBeInTheDocument();
-    expect(screen.getByText("PRINCIPAL ARCHITECT")).toBeInTheDocument();
-    expect(screen.getByText("DESIGN LEAD")).toBeInTheDocument();
-    expect(screen.getByText("PROJECT ARCHITECT")).toBeInTheDocument();
-    expect(screen.getByText("STUDIO MANAGER")).toBeInTheDocument();
+    expect(screen.queryByText("Team Member Name")).toBeNull();
   });
 
   it("renders the vertical SEA watermark inside each card", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const watermarks = container.querySelectorAll(".sea-ourteam-watermark");
-    expect(watermarks.length).toBe(10);
+    expect(watermarks.length).toBe(6);
     watermarks.forEach((wm) => {
       expect(wm).toHaveTextContent("SEA");
     });
@@ -88,8 +85,8 @@ describe("OurTeamShowcase", () => {
     });
     expect(screen.getByRole("button", { name: "Show team slide 2" })).toHaveAttribute("aria-pressed", "true");
 
-    // Advance through the remaining desktop positions (7 total positions: 0..6) and loop back to 1
-    for (let step = 0; step < 6; step++) {
+    // Advance through the remaining desktop positions (3 total positions: 0..2) and loop back to 1
+    for (let step = 0; step < 2; step++) {
       act(() => {
         vi.advanceTimersByTime(5000);
       });
@@ -131,12 +128,12 @@ describe("OurTeamShowcase", () => {
   it("opens modal on Enter key for keyboard accessibility", () => {
     render(<OurTeamShowcase />);
 
-    const designLeadCard = screen.getByRole("button", { name: /View profile of Team Member Name, DESIGN LEAD/i });
-    fireEvent.keyDown(designLeadCard, { key: "Enter" });
+    const seniorArchitectCard = screen.getByRole("button", { name: /View profile of Sudha Paramesh, SR\. ARCHITECT/i });
+    fireEvent.keyDown(seniorArchitectCard, { key: "Enter" });
 
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText("DESIGN LEAD")).toBeInTheDocument();
+    expect(within(dialog).getByText("SR. ARCHITECT")).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
