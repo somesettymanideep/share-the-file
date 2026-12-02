@@ -7,7 +7,7 @@ import { getProjectsByCategory, SEA_PROJECT_CATEGORIES, SEA_PROJECT_CATEGORY_HEA
 import SeaProjectShell from "@/components/SeaProjectShell";
 import architectureBanner from "@/assets/infra-three.webp";
 import interiorBanner from "@/assets/malikarjun-reddy-interior-three.png";
-import landscapeBanner from "@/assets/Naksthravnam-four.png";
+import landscapeBanner from "@/assets/NUnna-landscape-main.png";
 
 const COL_Y_RANGES: [string, string][] = [["-5%", "5%"], ["5%", "-5%"], ["-5%", "5%"]];
 
@@ -22,7 +22,7 @@ const SEA_PROJECT_CATEGORY_BANNERS: Partial<Record<SeaProjectCategory, { image: 
   },
   landscape: {
     image: landscapeBanner,
-    alt: "Landscape Portfolio — Aerial view of Nakshatravanam central pergola pavilion and stone walkways",
+    alt: "Landscape Portfolio — Circular Buddha meditation court with tiered stone water rings and lakeside pergola promenade",
   },
 };
 
