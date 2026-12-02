@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { X, Sparkles, Compass } from "lucide-react";
 
-import principalImg from "@/assets/team/our-team-1-principal-architect-portrait.png";
-import designLeadImg from "@/assets/team/our-team-2-design-lead-portrait.png";
-import projectArchImg from "@/assets/team/our-team-3-project-architect-portrait.png";
-import studioMgrImg from "@/assets/team/our-team-4-studio-manager-portrait.png";
+import principalImg from "@/assets/team-member-one.png";
+import designLeadImg from "@/assets/team-member-two.png";
+import projectArchImg from "@/assets/team-member-three.png";
+import studioMgrImg from "@/assets/team-member-four.png";
 
 export interface TeamMemberCard {
   id: string;
