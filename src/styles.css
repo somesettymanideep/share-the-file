@@ -1758,6 +1758,40 @@ html.lenis, html.lenis body { height: auto; }
 .sea-ourteam-header {
   margin-bottom: clamp(32px, 4vw, 44px);
   text-align: left;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sea-ourteam-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sea-ourteam-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(7, 30, 41, 0.22);
+  background: rgba(255, 255, 255, 0.55);
+  color: #071e29;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sea-ourteam-nav-btn:hover,
+.sea-ourteam-nav-btn:focus-visible {
+  background: #08616b;
+  border-color: #08616b;
+  color: #ffffff;
+  outline: none;
+  transform: translateY(-1px);
 }
 
 .sea-ourteam-title {
@@ -1785,15 +1819,26 @@ html.lenis, html.lenis body { height: auto; }
   color: #071e29;
 }
 
-.sea-ourteam-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 1.8vw, 24px);
+.sea-ourteam-viewport {
+  --ourteam-cols: 4;
+  --ourteam-gap: clamp(14px, 1.8vw, 24px);
+  overflow: hidden;
+  padding: 12px 4px 28px;
+  margin: -12px -4px -28px;
+}
+
+.sea-ourteam-grid,
+.sea-ourteam-track {
+  display: flex;
+  gap: var(--ourteam-gap);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .sea-ourteam-card {
   position: relative;
   display: block;
+  flex: 0 0 calc((100% - (var(--ourteam-cols) - 1) * var(--ourteam-gap)) / var(--ourteam-cols));
   background: linear-gradient(180deg, #072b31 0%, #041c22 100%);
   border-top-left-radius: 46px;
   border-top-right-radius: 16px;
@@ -1810,6 +1855,30 @@ html.lenis, html.lenis body { height: auto; }
               transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.4s ease,
               border-color 0.4s ease;
+}
+
+.sea-ourteam-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+
+.sea-ourteam-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(7, 30, 41, 0.24);
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.sea-ourteam-dot.is-active {
+  width: 24px;
+  background: #08616b;
 }
 
 .sea-ourteam-card.is-revealed {
@@ -2064,8 +2133,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (max-width: 991px) {
-  .sea-ourteam-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .sea-ourteam-viewport {
+    --ourteam-cols: 2;
   }
 }
 
@@ -2082,10 +2151,18 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (max-width: 480px) {
-  .sea-ourteam-grid {
-    grid-template-columns: 1fr;
+  .sea-ourteam-viewport {
+    --ourteam-cols: 1;
     max-width: 340px;
-    margin: 0 auto;
+    margin: -12px auto -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-ourteam-track,
+  .sea-ourteam-card,
+  .sea-ourteam-img {
+    transition: none;
   }
 }
 
@@ -2278,6 +2355,283 @@ html.lenis, html.lenis body { height: auto; }
   }
   .sea-projects-hero-banner-content { padding: 0 12px; }
   .sea-projects-hero-banner-title { font-size: clamp(1.5rem, 6.2vw, 2.4rem); line-height: 1.1; }
+}
+
+/* BIM Services page layout scoped under .sea-projects */
+.sea-projects .sea-bim {
+  color: var(--sea-awards-ink);
+  font-family: "DM Sans", sans-serif;
+}
+.sea-projects .sea-bim-band {
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 80px);
+}
+.sea-projects .sea-bim-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.sea-projects .sea-bim-eyebrow {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sea-awards-accent);
+  margin-bottom: 12px;
+}
+.sea-projects .sea-bim-heading {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  color: var(--sea-awards-ink);
+}
+.sea-projects .sea-bim-subheading {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--sea-awards-ink);
+}
+.sea-projects .sea-bim-body {
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.72;
+  color: color-mix(in oklab, var(--sea-awards-ink) 80%, transparent);
+  margin: 0;
+}
+.sea-projects .sea-bim-overview {
+  border-top: 1px solid color-mix(in oklab, var(--sea-awards-ink) 12%, transparent);
+}
+.sea-projects .sea-bim-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+.sea-projects .sea-bim-split--balanced {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.sea-projects .sea-bim-benefits-card,
+.sea-projects .sea-bim-why-sea-card {
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, var(--sea-awards-ink) 12%, transparent);
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow: 0 16px 36px -22px color-mix(in oklab, var(--sea-awards-ink) 35%, transparent);
+}
+.sea-projects .sea-bim-benefits-card .sea-bim-subheading {
+  margin-bottom: 20px;
+}
+.sea-projects .sea-bim-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.sea-projects .sea-bim-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--sea-awards-ink);
+}
+.sea-projects .sea-bim-check-icon {
+  color: var(--sea-awards-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sea-projects .sea-bim-services {
+  background: #e4eded;
+}
+.sea-projects .sea-bim-section-head {
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+.sea-projects .sea-bim-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.sea-projects .sea-bim-service-card {
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, var(--sea-awards-ink) 10%, transparent);
+  border-radius: 14px;
+  padding: clamp(22px, 2.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.sea-projects .sea-bim-service-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--sea-awards-accent) 45%, transparent);
+  box-shadow: 0 18px 34px -20px color-mix(in oklab, var(--sea-awards-ink) 40%, transparent);
+}
+.sea-projects .sea-bim-service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sea-projects .sea-bim-service-num {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sea-awards-accent);
+}
+.sea-projects .sea-bim-service-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--sea-awards-accent) 10%, transparent);
+  color: var(--sea-awards-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sea-projects .sea-bim-service-card h3 {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--sea-awards-ink);
+}
+.sea-projects .sea-bim-service-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  color: color-mix(in oklab, var(--sea-awards-ink) 78%, transparent);
+}
+.sea-projects .sea-bim-dimensions {
+  background: #06242c;
+  color: #f3f8f8;
+}
+.sea-projects .sea-bim-section-head--light .sea-bim-eyebrow {
+  color: #5ec6d4;
+}
+.sea-projects .sea-bim-section-head--light .sea-bim-heading {
+  color: #ffffff;
+}
+.sea-projects .sea-bim-dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.sea-projects .sea-bim-dim-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(94, 198, 212, 0.25);
+  border-radius: 14px;
+  padding: clamp(22px, 2.5vw, 30px);
+}
+.sea-projects .sea-bim-dim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.sea-projects .sea-bim-dim-code {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #5ec6d4;
+}
+.sea-projects .sea-bim-dim-icon {
+  color: rgba(243, 248, 248, 0.72);
+}
+.sea-projects .sea-bim-dim-label {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+  color: #e4f1f3;
+}
+.sea-projects .sea-bim-software-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sea-projects .sea-bim-software-pill {
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, var(--sea-awards-ink) 16%, transparent);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sea-awards-ink);
+}
+.sea-projects .sea-bim-why-sea-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.sea-projects .sea-bim-cta {
+  padding-top: 0;
+  padding-bottom: clamp(64px, 7vw, 100px);
+}
+.sea-projects .sea-bim-cta-box {
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, var(--sea-awards-ink) 12%, transparent);
+  border-radius: 18px;
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 48px);
+  flex-wrap: wrap;
+  box-shadow: 0 20px 44px -26px color-mix(in oklab, var(--sea-awards-ink) 40%, transparent);
+}
+.sea-projects .sea-bim-cta-copy {
+  max-width: 700px;
+}
+.sea-projects .sea-bim-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sea-awards-accent);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.sea-projects .sea-bim-cta-btn:hover,
+.sea-projects .sea-bim-cta-btn:focus-visible {
+  background: var(--sea-awards-ink);
+  transform: translateY(-2px);
+}
+@media (max-width: 960px) {
+  .sea-projects .sea-bim-split,
+  .sea-projects .sea-bim-split--balanced {
+    grid-template-columns: 1fr;
+  }
+  .sea-projects .sea-bim-dimensions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .sea-projects .sea-bim-dimensions-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Slug-based project detail pages; no changes to the imported homepage. */
@@ -3569,6 +3923,108 @@ html.sea-pre-lock body {
   color: #c2381a;
   margin: 2px 0 0;
   font-weight: 500;
+}
+
+.careers-file-upload {
+  position: relative;
+  border: 1px dashed rgba(0, 107, 128, 0.35);
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.careers-file-upload:focus-within {
+  border-color: #006b80;
+  box-shadow: 0 0 0 3px rgba(0, 107, 128, 0.15);
+}
+
+.careers-file-upload.has-file {
+  border-style: solid;
+  border-color: rgba(0, 107, 128, 0.35);
+  background-color: #f3f9fa;
+}
+
+.careers-file-upload.has-error {
+  border-color: #c2381a;
+}
+
+.careers-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.careers-file-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  color: #132830;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.careers-file-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.careers-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.careers-file-icon {
+  color: #006b80;
+  flex-shrink: 0;
+}
+
+.careers-file-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #132830;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.careers-file-size {
+  font-size: 0.8rem;
+  color: #5d757f;
+  flex-shrink: 0;
+}
+
+.careers-file-clear {
+  background: none;
+  border: none;
+  color: #5d757f;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.careers-file-clear:hover {
+  color: #c2381a;
+  background-color: rgba(194, 56, 26, 0.08);
+}
+
+.careers-file-hint {
+  font-size: 0.78rem;
+  color: #5d757f;
+  margin: 0;
 }
 
 /* Dynamic Highlight Fieldset */

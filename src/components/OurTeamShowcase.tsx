@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { X, Sparkles, Compass } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Sparkles, Compass } from "lucide-react";
 
+import gundaPadmaImg from "@/assets/gunda Padma.png";
+import deepuDivakaranImg from "@/assets/deepu divakaran.png";
+import harikaImg from "@/assets/harika.png";
+import vedaKuchipudiImg from "@/assets/Veda kuchipudi.png";
+import venkatramanaImg from "@/assets/Ventakaramana.png";
+import sudhaParameshImg from "@/assets/Sudha Paramesh Sr. Architect.png";
 import principalImg from "@/assets/team-member-one.png";
 import designLeadImg from "@/assets/team-member-two.png";
 import projectArchImg from "@/assets/team-member-three.png";
 import studioMgrImg from "@/assets/team-member-four.png";
+
+const AUTOPLAY_INTERVAL_MS = 5000;
 
 export interface TeamMemberCard {
   id: string;
@@ -17,6 +25,60 @@ export interface TeamMemberCard {
 }
 
 export const OUR_TEAM_MEMBERS: TeamMemberCard[] = [
+  {
+    id: "gunda-padma",
+    name: "Gunda Padma",
+    role: "TEAM MEMBER",
+    image: gundaPadmaImg,
+    alt: "Gunda Padma portrait",
+    bio: "Contributing to SEA's architectural design development, visual detailing, and collaborative project delivery.",
+    specialization: "Architecture & Design",
+  },
+  {
+    id: "deepu-divakaran",
+    name: "Deepu Divakaran",
+    role: "TEAM MEMBER",
+    image: deepuDivakaranImg,
+    alt: "Deepu Divakaran portrait",
+    bio: "Collaborating across spatial concepts, technical documentation, and multidisciplinary studio execution.",
+    specialization: "Architecture & Design",
+  },
+  {
+    id: "harika",
+    name: "Harika",
+    role: "TEAM MEMBER",
+    image: harikaImg,
+    alt: "Harika portrait",
+    bio: "Supporting thoughtful architectural planning, materiality exploration, and design coordination.",
+    specialization: "Architecture & Design",
+  },
+  {
+    id: "veda-kuchipudi",
+    name: "Veda Kuchipudi",
+    role: "TEAM MEMBER",
+    image: vedaKuchipudiImg,
+    alt: "Veda Kuchipudi portrait",
+    bio: "Advancing studio research, spatial design workflows, and detail-oriented project delivery.",
+    specialization: "Architecture & Design",
+  },
+  {
+    id: "venkatramana",
+    name: "Venkatramana",
+    role: "TEAM MEMBER",
+    image: venkatramanaImg,
+    alt: "Venkatramana portrait",
+    bio: "Driving technical precision, coordination, and design execution across active studio commissions.",
+    specialization: "Architecture & Design",
+  },
+  {
+    id: "sudha-paramesh",
+    name: "Sudha Paramesh",
+    role: "SR. ARCHITECT",
+    image: sudhaParameshImg,
+    alt: "Sudha Paramesh, Sr. Architect portrait",
+    bio: "Leading senior architectural design, spatial planning, and comprehensive project execution across diverse typologies.",
+    specialization: "Senior Architectural Leadership",
+  },
   {
     id: "principal-architect",
     name: "Team Member Name",
@@ -55,6 +117,13 @@ export const OUR_TEAM_MEMBERS: TeamMemberCard[] = [
   },
 ];
 
+function getVisibleColumnCount(): number {
+  if (typeof window === "undefined") return 4;
+  if (window.matchMedia("(max-width: 480px)").matches) return 1;
+  if (window.matchMedia("(max-width: 991px)").matches) return 2;
+  return 4;
+}
+
 interface OurTeamShowcaseProps {
   title?: string;
   titleOur?: string;
@@ -71,8 +140,21 @@ export default function OurTeamShowcase({
   className = "",
 }: OurTeamShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [selectedMember, setSelectedMember] = useState<TeamMemberCard | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(getVisibleColumnCount);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+
+  const maxIndex = Math.max(0, members.length - visibleCount);
+
+  useEffect(() => {
+    setActiveIndex((prev) => Math.min(prev, maxIndex));
+  }, [maxIndex]);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -97,6 +179,54 @@ export default function OurTeamShowcase({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const tabletMedia = window.matchMedia("(max-width: 991px)");
+    const mobileMedia = window.matchMedia("(max-width: 480px)");
+
+    const updateMotion = () => setReducedMotion(motionMedia.matches);
+    const updateCols = () => setVisibleCount(getVisibleColumnCount());
+    const updateVisibility = () => setIsVisible(!document.hidden);
+
+    updateMotion();
+    updateCols();
+    updateVisibility();
+
+    motionMedia.addEventListener("change", updateMotion);
+    tabletMedia.addEventListener("change", updateCols);
+    mobileMedia.addEventListener("change", updateCols);
+    document.addEventListener("visibilitychange", updateVisibility);
+
+    return () => {
+      motionMedia.removeEventListener("change", updateMotion);
+      tabletMedia.removeEventListener("change", updateCols);
+      mobileMedia.removeEventListener("change", updateCols);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  const autoplayEnabled =
+    maxIndex > 0 && !isHovered && !isFocused && !selectedMember && !reducedMotion && isVisible;
+
+  useEffect(() => {
+    if (!autoplayEnabled) return;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, autoplayEnabled, maxIndex]);
+
+  const goToPrev = useCallback(() => {
+    if (maxIndex === 0) return;
+    setActiveIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  }, [maxIndex]);
+
+  const goToNext = useCallback(() => {
+    if (maxIndex === 0) return;
+    setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  }, [maxIndex]);
+
   const closeModal = useCallback(() => {
     setSelectedMember(null);
   }, []);
@@ -120,6 +250,14 @@ export default function OurTeamShowcase({
       ref={sectionRef}
       className={`sea-ourteam-section ${isRevealed ? "is-revealed" : ""} ${className}`}
       aria-labelledby="sea-ourteam-title"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsFocused(false);
+        }
+      }}
     >
       <div className="sea-ourteam-inner">
         {/* Header matching provided layout */}
@@ -134,60 +272,126 @@ export default function OurTeamShowcase({
               </>
             )}
           </h2>
-        </div>
 
-        {/* 4 Cards Grid */}
-        <div className="sea-ourteam-grid" role="list">
-          {members.map((member, index) => {
-            const staggerDelay = index * 120;
-            return (
-              <article
-                key={member.id}
-                className={`sea-ourteam-card ${isRevealed ? "is-revealed" : ""}`}
-                style={{ transitionDelay: `${staggerDelay}ms` }}
-                onClick={() => setSelectedMember(member)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedMember(member);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-haspopup="dialog"
-                aria-label={`View profile of ${member.name}, ${member.role}`}
+          {maxIndex > 0 && (
+            <div className="sea-ourteam-controls">
+              <button
+                type="button"
+                className="sea-ourteam-nav-btn"
+                onClick={goToPrev}
+                aria-label="Previous team members"
+                title="Previous team members"
               >
-                <div className="sea-ourteam-card-media">
-                  {/* Subtle vertical SEA watermark on left side */}
-                  <div className="sea-ourteam-watermark" aria-hidden="true">
-                    <span>S</span>
-                    <span>E</span>
-                    <span>A</span>
-                  </div>
-
-                  {/* Team member portrait */}
-                  <img
-                    src={member.image}
-                    alt={member.alt}
-                    className="sea-ourteam-img"
-                    loading="lazy"
-                    width={454}
-                    height={690}
-                  />
-
-                  {/* Deep dark gradient scrim at bottom */}
-                  <div className="sea-ourteam-card-scrim" aria-hidden="true" />
-
-                  {/* Bottom info text */}
-                  <div className="sea-ourteam-card-info">
-                    <h3 className="sea-ourteam-name">{member.name}</h3>
-                    <p className="sea-ourteam-role">{member.role}</p>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="sea-ourteam-nav-btn"
+                onClick={goToNext}
+                aria-label="Next team members"
+                title="Next team members"
+              >
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Looping Autoplay Carousel */}
+        <div
+          className="sea-ourteam-viewport"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Team members"
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            if (touch) touchStartX.current = touch.clientX;
+          }}
+          onTouchEnd={(e) => {
+            const start = touchStartX.current;
+            touchStartX.current = null;
+            const touch = e.changedTouches[0];
+            if (start == null || !touch) return;
+            const dx = touch.clientX - start;
+            if (Math.abs(dx) > 40) {
+              if (dx < 0) goToNext();
+              else goToPrev();
+            }
+          }}
+        >
+          <div
+            className="sea-ourteam-grid sea-ourteam-track"
+            role="list"
+            style={{
+              transform: `translate3d(calc(-${activeIndex} * (100% + var(--ourteam-gap)) / var(--ourteam-cols)), 0, 0)`,
+            }}
+          >
+            {members.map((member, index) => {
+              const staggerDelay = Math.min(index, 4) * 120;
+              return (
+                <article
+                  key={member.id}
+                  className={`sea-ourteam-card ${isRevealed ? "is-revealed" : ""}`}
+                  style={{ transitionDelay: `${staggerDelay}ms` }}
+                  onClick={() => setSelectedMember(member)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedMember(member);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-haspopup="dialog"
+                  aria-label={`View profile of ${member.name}, ${member.role}`}
+                >
+                  <div className="sea-ourteam-card-media">
+                    {/* Subtle vertical SEA watermark on left side */}
+                    <div className="sea-ourteam-watermark" aria-hidden="true">
+                      <span>S</span>
+                      <span>E</span>
+                      <span>A</span>
+                    </div>
+
+                    {/* Team member portrait */}
+                    <img
+                      src={member.image}
+                      alt={member.alt}
+                      className="sea-ourteam-img"
+                      loading="lazy"
+                      width={454}
+                      height={690}
+                    />
+
+                    {/* Deep dark gradient scrim at bottom */}
+                    <div className="sea-ourteam-card-scrim" aria-hidden="true" />
+
+                    {/* Bottom info text */}
+                    <div className="sea-ourteam-card-info">
+                      <h3 className="sea-ourteam-name">{member.name}</h3>
+                      <p className="sea-ourteam-role">{member.role}</p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        {maxIndex > 0 && (
+          <div className="sea-ourteam-dots" aria-label="Choose team carousel position">
+            {Array.from({ length: maxIndex + 1 }, (_, slideIndex) => (
+              <button
+                key={slideIndex}
+                type="button"
+                className={`sea-ourteam-dot ${activeIndex === slideIndex ? "is-active" : ""}`}
+                aria-label={`Show team slide ${slideIndex + 1}`}
+                aria-pressed={activeIndex === slideIndex}
+                onClick={() => setActiveIndex(slideIndex)}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Profile Detail Modal */}

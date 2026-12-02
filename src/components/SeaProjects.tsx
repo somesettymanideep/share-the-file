@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContainerAnimated, ContainerScroll, ContainerStagger, ContainerSticky, GalleryCol, GalleryContainer } from "@/components/ui/animated-gallery";
 import { getProjectsByCategory, SEA_PROJECT_CATEGORIES, SEA_PROJECT_CATEGORY_HEADINGS, SEA_PROJECT_CATEGORY_HEADING_LINES, SEA_PROJECT_CATEGORY_LABELS, type SeaProjectCategory } from "@/lib/projects";
 import SeaProjectShell from "@/components/SeaProjectShell";
+import SeaBimSection from "@/components/SeaBimSection";
 import architectureBanner from "@/assets/infra-three.webp";
 import interiorBanner from "@/assets/malikarjun-reddy-interior-three.png";
 import landscapeBanner from "@/assets/NUnna-landscape-main.png";
@@ -146,6 +147,15 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
                   and form, crafted for the people who live with them.
                 </p>
               </ContainerAnimated>}
+              {category === "bim" && <ContainerAnimated>
+                <p className="sea-projects-lede">
+                  At Studio for Eclectic Architecture India Pvt. Ltd., we provide Building
+                  Information Modeling (BIM) services that integrate architecture, structural and
+                  MEP disciplines into intelligent digital models. Our BIM workflow improves
+                  collaboration, minimizes design conflicts, reduces rework, and enables efficient
+                  project delivery from concept to construction.
+                </p>
+              </ContainerAnimated>}
               {!category && <ContainerAnimated>
                 <nav className="sea-projects-filters" aria-label="Project categories">
                   <Link to="/projects" className="sea-projects-filter" aria-current="page">All</Link>
@@ -160,7 +170,9 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
           </section>
         )}
 
-        {projects.length === 0 ? (
+        {category === "bim" ? (
+          <SeaBimSection />
+        ) : projects.length === 0 ? (
           <div className="sea-projects-empty">
             <p>No {category ? SEA_PROJECT_CATEGORY_LABELS[category].toLowerCase() : ""} projects published yet.</p>
             <Link to="/projects/$slug" params={{ slug: "architecture" }} className="sea-projects-empty-link">View all projects</Link>

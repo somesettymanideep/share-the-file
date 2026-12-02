@@ -17,7 +17,9 @@ import {
   Filter,
   Check,
   ArrowLeft,
-  ArrowRight
+  ArrowRight,
+  Upload,
+  FileText
 } from "lucide-react";
 import SeaProjectShell from "@/components/SeaProjectShell";
 import studioCourtyardBanner from "@/assets/studio-courtyard.jpg";
@@ -27,10 +29,13 @@ import {
   CAREER_ROLES,
   CAREER_DEPARTMENTS,
   EXPERIENCE_LEVELS,
+  RESUME_FILE_ACCEPT,
   type CareerRole,
   type CareerDepartment,
   careerApplicationSchema,
-  createCareerEmailDraft
+  createCareerEmailDraft,
+  formatResumeFileSize,
+  validateResumeFile,
 } from "@/lib/careers";
 
 export default function SeaCareers() {
@@ -38,10 +43,12 @@ export default function SeaCareers() {
   const [activeModalRole, setActiveModalRole] = useState<CareerRole | null>(null);
   const [selectedRoleForForm, setSelectedRoleForForm] = useState<string>(CAREER_ROLES[0]?.id ?? "");
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [draftUrl, setDraftUrl] = useState<string | null>(null);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
+  const resumeInputRef = useRef<HTMLInputElement>(null);
   const modalCloseBtnRef = useRef<HTMLButtonElement>(null);
   const modalTitleId = useId();
   const modalDescId = useId();
@@ -118,9 +125,38 @@ export default function SeaCareers() {
     setCurrentStep(2);
   };
 
+  const handleResumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+    const validationError = validateResumeFile(file);
+    if (validationError) {
+      setResumeFile(null);
+      e.target.value = "";
+      setFormErrors((prev) => ({ ...prev, resume: validationError }));
+      return;
+    }
+    setResumeFile(file);
+    setFormErrors((prev) => {
+      const next = { ...prev };
+      delete next["resume"];
+      return next;
+    });
+  };
+
+  const handleClearResume = () => {
+    setResumeFile(null);
+    if (resumeInputRef.current) {
+      resumeInputRef.current.value = "";
+    }
+  };
+
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const resumeValidationError = validateResumeFile(resumeFile);
     const data = {
       fullName: String(formData.get("fullName") ?? "").trim(),
       email: String(formData.get("email") ?? "").trim(),
@@ -129,31 +165,43 @@ export default function SeaCareers() {
       roleId: String(formData.get("roleId") ?? "").trim(),
       experience: String(formData.get("experience") ?? "").trim(),
       portfolioUrl: String(formData.get("portfolioUrl") ?? "").trim(),
-      resumeUrl: String(formData.get("resumeUrl") ?? "").trim(),
+      resumeFileName: resumeFile?.name ?? "",
+      resumeFileSize: resumeFile?.size ?? 0,
     };
 
     const parsed = careerApplicationSchema.safeParse(data);
-    if (!parsed.success) {
+    if (!parsed.success || resumeValidationError) {
       const errors: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
-        const field = issue.path[0];
-        if (field && typeof field === "string") {
-          errors[field] = issue.message;
+      if (!parsed.success) {
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0];
+          if (field && typeof field === "string") {
+            if (field === "resumeFileName" || field === "resumeFileSize") {
+              errors["resume"] = errors["resume"] ?? issue.message;
+            } else {
+              errors[field] = issue.message;
+            }
+          }
         }
+      }
+      if (resumeValidationError) {
+        errors["resume"] = resumeValidationError;
       }
       setFormErrors(errors);
 
       // Navigate to the step containing the first error
       if (errors["fullName"] || errors["email"] || errors["phone"] || errors["currentLocation"]) {
         setCurrentStep(1);
-      } else if (errors["roleId"] || errors["experience"] || errors["portfolioUrl"] || errors["resumeUrl"]) {
+      } else if (errors["roleId"] || errors["experience"] || errors["portfolioUrl"] || errors["resume"]) {
         setCurrentStep(2);
       }
 
       const firstErrorField = Object.keys(errors)[0];
       if (firstErrorField) {
         setTimeout(() => {
-          document.getElementById(`career-field-${firstErrorField}`)?.focus();
+          const targetId =
+            firstErrorField === "roleId" ? "careers-role-select" : `career-field-${firstErrorField}`;
+          document.getElementById(targetId)?.focus();
         }, 50);
       }
       return;
@@ -596,7 +644,7 @@ export default function SeaCareers() {
                           >
                             {CAREER_ROLES.map((role) => (
                               <option key={role.id} value={role.id}>
-                                {role.title} ({role.departmentLabel})
+                                {role.title}
                               </option>
                             ))}
                           </select>
@@ -655,23 +703,57 @@ export default function SeaCareers() {
                           )}
                         </div>
 
-                        {/* Resume URL */}
+                        {/* Resume File Upload */}
                         <div className="careers-field">
-                          <label htmlFor="career-field-resumeUrl">
-                            Resume / LinkedIn Profile URL <span className="careers-required">*</span>
+                          <label htmlFor="career-field-resume">
+                            Resume (PDF or Word, Max 5 MB) <span className="careers-required">*</span>
                           </label>
-                          <Input
-                            id="career-field-resumeUrl"
-                            name="resumeUrl"
-                            type="url"
-                            placeholder="https://linkedin.com/in/... or drive link"
-                            required
-                            aria-invalid={Boolean(formErrors["resumeUrl"])}
-                            aria-describedby={formErrors["resumeUrl"] ? "error-resumeUrl" : undefined}
-                          />
-                          {formErrors["resumeUrl"] && (
-                            <p id="error-resumeUrl" className="careers-field-error">
-                              {formErrors["resumeUrl"]}
+                          <div
+                            className={`careers-file-upload ${resumeFile ? "has-file" : ""} ${formErrors["resume"] ? "has-error" : ""}`}
+                          >
+                            <input
+                              ref={resumeInputRef}
+                              id="career-field-resume"
+                              name="resume"
+                              type="file"
+                              accept={RESUME_FILE_ACCEPT}
+                              onChange={handleResumeChange}
+                              className="careers-file-input"
+                              required
+                              aria-invalid={Boolean(formErrors["resume"])}
+                              aria-describedby={formErrors["resume"] ? "error-resume" : "hint-resume"}
+                            />
+                            {resumeFile ? (
+                              <div className="careers-file-selected">
+                                <div className="careers-file-meta">
+                                  <FileText size={16} className="careers-file-icon" aria-hidden="true" />
+                                  <span className="careers-file-name">{resumeFile.name}</span>
+                                  <span className="careers-file-size">
+                                    ({formatResumeFileSize(resumeFile.size)})
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="careers-file-clear"
+                                  onClick={handleClearResume}
+                                  aria-label="Remove selected resume file"
+                                >
+                                  <X size={14} aria-hidden="true" />
+                                </button>
+                              </div>
+                            ) : (
+                              <label htmlFor="career-field-resume" className="careers-file-trigger">
+                                <Upload size={16} className="careers-file-icon" aria-hidden="true" />
+                                <span>Choose PDF or Word file</span>
+                              </label>
+                            )}
+                          </div>
+                          <p id="hint-resume" className="careers-file-hint">
+                            Accepted formats: .pdf, .doc, .docx (max 5 MB).
+                          </p>
+                          {formErrors["resume"] && (
+                            <p id="error-resume" className="careers-field-error">
+                              {formErrors["resume"]}
                             </p>
                           )}
                         </div>
@@ -695,7 +777,7 @@ export default function SeaCareers() {
                       </Button>
                     </div>
                     <p className="careers-submit-note">
-                      Opens your mail client with your complete structured application ready to send directly to <strong>operations@s4eaindia.com</strong>.
+                      Once you submit your application, our team will get back to you within 24–36 hours.
                     </p>
 
                     {draftUrl && (

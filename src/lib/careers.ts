@@ -282,6 +282,52 @@ export const EXPERIENCE_LEVELS = [
   "Lead / Specialist (8+ Years)"
 ] as const;
 
+export const MAX_RESUME_FILE_SIZE_BYTES = 5 * 1024 * 1024;
+export const RESUME_ACCEPTED_EXTENSIONS = [".pdf", ".doc", ".docx"] as const;
+export const RESUME_ACCEPTED_MIME_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+] as const;
+export const RESUME_FILE_ACCEPT =
+  ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export function validateResumeFile(
+  file: { name: string; size: number; type?: string } | null | undefined,
+): string | null {
+  if (!file || !file.name) {
+    return "Upload your resume (PDF or Word, max 5 MB).";
+  }
+
+  const lowerName = file.name.toLowerCase();
+  const hasValidExt = RESUME_ACCEPTED_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+  const mime = (file.type ?? "").toLowerCase();
+  const hasValidMime =
+    mime === "" ||
+    mime === "application/octet-stream" ||
+    (RESUME_ACCEPTED_MIME_TYPES as readonly string[]).includes(mime);
+
+  if (!hasValidExt || !hasValidMime) {
+    return "Only PDF or Word (.pdf, .doc, .docx) files are allowed.";
+  }
+
+  if (file.size <= 0) {
+    return "The selected resume file is empty.";
+  }
+
+  if (file.size > MAX_RESUME_FILE_SIZE_BYTES) {
+    return "Resume file must be 5 MB or smaller.";
+  }
+
+  return null;
+}
+
+export function formatResumeFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 export const careerApplicationSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name.").max(100),
   email: z.string().trim().email("Enter a valid email address.").max(255),
@@ -290,7 +336,15 @@ export const careerApplicationSchema = z.object({
   roleId: z.string().min(1, "Select the role you wish to apply for."),
   experience: z.string().min(1, "Select your experience level."),
   portfolioUrl: z.string().trim().min(4, "Provide a link to your portfolio (Drive, Behance, Issuu, website, etc.).").max(500),
-  resumeUrl: z.string().trim().min(4, "Provide a link to your resume or LinkedIn profile.").max(500),
+  resumeFileName: z.string().trim().min(1, "Upload your resume (PDF or Word, max 5 MB).").max(255).refine(
+    (name) => RESUME_ACCEPTED_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext)),
+    "Only PDF or Word (.pdf, .doc, .docx) files are allowed.",
+  ),
+  resumeFileSize: z
+    .number()
+    .int()
+    .positive("The selected resume file is empty.")
+    .max(MAX_RESUME_FILE_SIZE_BYTES, "Resume file must be 5 MB or smaller."),
   roleThought: z.string().trim().max(2000).optional(),
   philosophyNote: z.string().trim().max(2000).optional(),
 });
@@ -317,7 +371,7 @@ export function createCareerEmailDraft(input: CareerApplication): string {
     `Role Applied For: ${roleTitle}`,
     `Experience Level: ${input.experience}`,
     `Portfolio Link: ${input.portfolioUrl}`,
-    `Resume / LinkedIn: ${input.resumeUrl}`,
+    `Resume File: ${input.resumeFileName} (${formatResumeFileSize(input.resumeFileSize)} — attach this file before sending)`,
   ];
 
   if (input.roleThought?.trim()) {

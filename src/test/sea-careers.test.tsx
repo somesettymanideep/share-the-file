@@ -3,9 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import SeaCareers from "@/components/SeaCareers";
 import {
   CAREER_ROLES,
+  MAX_RESUME_FILE_SIZE_BYTES,
   careerApplicationSchema,
   createCareerEmailDraft,
   getRoleById,
+  validateResumeFile,
 } from "@/lib/careers";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -59,6 +61,9 @@ describe("SeaCareers Page", () => {
 
     const roleSelect = screen.getByLabelText(/Applying for Role/i) as HTMLSelectElement;
     expect(roleSelect.options).toHaveLength(7);
+    expect(Array.from(roleSelect.options).map((o) => o.text)).toEqual(
+      CAREER_ROLES.map((role) => role.title),
+    );
   });
 
   it("filters roles when department buttons are clicked", () => {
@@ -132,6 +137,10 @@ describe("SeaCareers Page", () => {
     expect(container.querySelector("#careers-step-3")).toBeNull();
     expect(screen.queryByLabelText(/Your Thought Process/i)).toBeNull();
     expect(screen.queryByLabelText(/What philosophy or spatial ambition/i)).toBeNull();
+    expect(
+      screen.getByText("Once you submit your application, our team will get back to you within 24–36 hours."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Opens your mail client/i)).toBeNull();
   });
 
   it("validates form fields and generates email draft upon valid submission", () => {
@@ -153,7 +162,8 @@ describe("SeaCareers Page", () => {
       roleId: "senior-architect-lead",
       experience: "Senior (5–8 Years)",
       portfolioUrl: "https://drive.google.com/priya-portfolio",
-      resumeUrl: "https://linkedin.com/in/priya-nair",
+      resumeFileName: "priya-nair-resume.pdf",
+      resumeFileSize: 1024 * 512,
     };
 
     const parseResult = careerApplicationSchema.safeParse(validData);
@@ -164,7 +174,42 @@ describe("SeaCareers Page", () => {
       expect(draft).toContain("mailto:operations@s4eaindia.com");
       expect(draft).toContain(encodeURIComponent("Ar. Priya Nair"));
       expect(draft).toContain(encodeURIComponent("Senior Architect / Project Lead"));
+      expect(draft).toContain(encodeURIComponent("priya-nair-resume.pdf"));
     }
+  });
+
+  it("enforces PDF/Word format and 5 MB max file size on the resume upload field", () => {
+    render(<SeaCareers />);
+
+    const resumeInput = screen.getByLabelText(/Resume \(PDF or Word, Max 5 MB\)/i) as HTMLInputElement;
+    expect(resumeInput).toHaveAttribute("type", "file");
+    expect(resumeInput.accept).toContain(".pdf");
+    expect(resumeInput.accept).toContain(".doc");
+    expect(resumeInput.accept).toContain(".docx");
+
+    // Reject unsupported file format
+    const imageFile = new File(["dummy"], "resume.png", { type: "image/png" });
+    fireEvent.change(resumeInput, { target: { files: [imageFile] } });
+    expect(screen.getByText("Only PDF or Word (.pdf, .doc, .docx) files are allowed.")).toBeInTheDocument();
+
+    // Reject oversized file (> 5 MB)
+    const oversizedPdf = new File([new Uint8Array(16)], "large-cv.pdf", { type: "application/pdf" });
+    Object.defineProperty(oversizedPdf, "size", { value: MAX_RESUME_FILE_SIZE_BYTES + 1 });
+    fireEvent.change(resumeInput, { target: { files: [oversizedPdf] } });
+    expect(screen.getByText("Resume file must be 5 MB or smaller.")).toBeInTheDocument();
+
+    // Accept valid Word (.docx) file within 5 MB
+    const validDocx = new File(["cv content"], "ananya-sharma-cv.docx", {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    });
+    fireEvent.change(resumeInput, { target: { files: [validDocx] } });
+    expect(screen.getByText("ananya-sharma-cv.docx")).toBeInTheDocument();
+    expect(screen.queryByText("Resume file must be 5 MB or smaller.")).toBeNull();
+
+    // Direct helper check for exact 5 MB boundary
+    expect(
+      validateResumeFile({ name: "boundary.doc", size: MAX_RESUME_FILE_SIZE_BYTES, type: "application/msword" }),
+    ).toBeNull();
   });
 
   it("removes the content subtitle paragraph under 'Show us How You think'", () => {
