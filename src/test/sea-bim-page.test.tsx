@@ -24,7 +24,7 @@ vi.mock("@tanstack/react-router", () => ({
     </a>
   ),
   useLocation: ({ select }: { select: (location: { pathname: string }) => unknown }) =>
-    select({ pathname: "/projects/bim" }),
+    select({ pathname: "/projects/bim-copy" }),
 }));
 
 afterEach(cleanup);

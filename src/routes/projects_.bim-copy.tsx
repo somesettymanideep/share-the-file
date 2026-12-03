@@ -1,20 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import SeaBimCopy from "@/components/SeaBimCopy";
+import SeaProjects from "@/components/SeaProjects";
 
 export const Route = createFileRoute("/projects_/bim-copy")({
   head: () => ({
     meta: [
-      { title: "BIM Services (Copy) | SEA – Studio for Eclectic Architecture" },
+      { title: "BIM Projects (Copy) | SEA – Studio for Eclectic Architecture" },
       {
         name: "description",
-        content:
-          "Intelligent BIM solutions integrating architecture, structure, and MEP for precision-driven project delivery by Studio for Eclectic Architecture.",
+        content: "Explore SEA's bim work by Studio for Eclectic Architecture, Vijayawada.",
       },
-      { property: "og:title", content: "BIM Services — Building the Future. Digitally." },
+      { property: "og:title", content: "BIM Projects | SEA" },
       {
         property: "og:description",
-        content:
-          "Architectural, Structural, and MEP BIM modeling, clash detection, 5D quantity take-off, Scan to BIM, and construction documentation.",
+        content: "Explore SEA's bim work by Studio for Eclectic Architecture, Vijayawada.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -27,5 +25,9 @@ export const Route = createFileRoute("/projects_/bim-copy")({
       },
     ],
   }),
-  component: SeaBimCopy,
+  component: BimCopyLegacyPage,
 });
+
+function BimCopyLegacyPage() {
+  return <SeaProjects category="bim" />;
+}

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-rout
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SeaProjectShell from "@/components/SeaProjectShell";
 import SeaProjects from "@/components/SeaProjects";
+import SeaBimCopy from "@/components/SeaBimCopy";
 import ProjectMorphGallery from "@/components/ProjectMorphGallery";
 import { Button } from "@/components/ui/button";
 import { getAdjacentProjects, getProject, SEA_PROJECT_CATEGORIES, SEA_PROJECT_CATEGORY_LABELS, type SeaProjectCategory } from "@/lib/projects";
@@ -16,11 +17,15 @@ export const Route = createFileRoute("/projects_/$slug")({
       const label = SEA_PROJECT_CATEGORY_LABELS[category];
       return { meta: [
         { title: `${label} Projects | SEA – Studio for Eclectic Architecture` },
-        { name: "description", content: `Explore SEA's ${label.toLowerCase()} work by Studio for Eclectic Architecture, Vijayawada.` },
+        { name: "description", content: category === "bim"
+          ? "Intelligent BIM solutions integrating architecture, structure, and MEP for precision-driven project delivery by Studio for Eclectic Architecture."
+          : `Explore SEA's ${label.toLowerCase()} work by Studio for Eclectic Architecture, Vijayawada.` },
         { property: "og:title", content: `${label} Projects | SEA` },
-        { property: "og:description", content: `Explore SEA's ${label.toLowerCase()} work by Studio for Eclectic Architecture, Vijayawada.` },
+        { property: "og:description", content: category === "bim"
+          ? "Architectural, Structural, and MEP BIM modeling, clash detection, 5D quantity take-off, Scan to BIM, and construction documentation."
+          : `Explore SEA's ${label.toLowerCase()} work by Studio for Eclectic Architecture, Vijayawada.` },
         { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-      ], links: [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" }] };
+      ], links: [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" }] };
     }
     const project = getProject(params.slug);
     const title = project ? `${project.title} — Architecture | SEA` : "Project unavailable | SEA";
@@ -43,6 +48,7 @@ export const Route = createFileRoute("/projects_/$slug")({
 function ProjectDetailsPage() {
   const { slug } = Route.useParams();
   const category = asCategory(slug);
+  if (category === "bim") return <SeaBimCopy />;
   if (category) return <SeaProjects category={category} />;
   const project = getProject(slug);
   if (!project) return null;

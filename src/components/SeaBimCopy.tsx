@@ -1,20 +1,21 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
+  Calendar,
   CheckCircle2,
-  Clock,
+  Handshake,
   Layers,
-  Play,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import SeaProjectShell from "@/components/SeaProjectShell";
+import { SEA_PROJECT_CATEGORY_HEADING_LINES } from "@/lib/projects";
 
-import bimHeroWireframe from "@/assets/bim/bim-hero-wireframe.jpg";
-import bimMepCutaway from "@/assets/bim/bim-mep-cutaway.jpg";
-import archResidential from "@/assets/Rega-prime-one.png";
+import bimBannerImg from "@/assets/bim/bim-hero-wireframe.jpg";
 import dim3dImg from "@/assets/3D Intelligent Modeling.png";
 import dim4dImg from "@/assets/4D.png";
 import dim5dImg from "@/assets/5D.png";
@@ -31,12 +32,20 @@ import autocadLogo from "@/assets/Autocad.png";
 import navisworksLogo from "@/assets/Navisworks.png";
 import dynamoLogo from "@/assets/Dynamo.png";
 import twinmotionLogo from "@/assets/Twinmotion.png";
+import whyChooseOneImg from "@/assets/why-choose-one.png";
+import whyChooseTwoImg from "@/assets/whychoose-two.png";
+import whyChooseThreeImg from "@/assets/whychoose-three.png";
+import whyChooseFourImg from "@/assets/whychoose-four.png";
 
-const ABOUT_PILLARS = [
-  { label: "Better Coordination", icon: Layers },
-  { label: "Reduced Design Conflicts", icon: ShieldCheck },
-  { label: "Less Rework", icon: Clock },
-  { label: "Efficient Project Delivery", icon: Users },
+const KEY_BENEFITS = [
+  "3D intelligent building models",
+  "Clash detection and coordination",
+  "Accurate quantity take-offs and BOQs",
+  "Reduced construction errors and rework",
+  "Improved collaboration among project teams",
+  "Enhanced project planning and scheduling",
+  "Cost and time optimization",
+  "Construction-ready documentation",
 ];
 
 const BIM_SERVICES = [
@@ -126,22 +135,137 @@ const SOFTWARE_TOOLS = [
   { name: "Twinmotion", image: twinmotionLogo },
 ];
 
-const WHY_CHOOSE_POINTS = [
-  "Integrated Architecture, Structural & MEP BIM services",
-  "Quality-focused BIM deliverables",
-  "Experienced coordination team",
-  "Cost-effective and timely project execution",
-  "Client-centric approach with scalable solutions",
+const WHY_CHOOSE_ITEMS = [
+  {
+    label: "Integrated Architecture, Structural & MEP BIM services",
+    icon: Layers,
+    image: whyChooseOneImg,
+    alt: "Integrated Architecture, Structural, and MEP BIM building cutaway",
+  },
+  {
+    label: "Quality-focused BIM deliverables",
+    icon: Award,
+    image: whyChooseTwoImg,
+    alt: "Quality-focused BIM construction documentation and deliverables",
+  },
+  {
+    label: "Experienced coordination team",
+    icon: Users,
+    image: clashDetectionImg,
+    alt: "Multidisciplinary BIM coordination and clash detection model",
+  },
+  {
+    label: "Cost-effective and timely project execution",
+    icon: Calendar,
+    image: whyChooseThreeImg,
+    alt: "4D construction scheduling for cost-effective and timely project execution",
+  },
+  {
+    label: "Client-centric approach with scalable BIM solutions",
+    icon: Handshake,
+    image: whyChooseFourImg,
+    alt: "Client-centric scalable 3D architectural BIM model",
+  },
 ];
 
 export default function SeaBimCopy() {
+  const mainRef = useRef<HTMLElement>(null);
   const servicesRailRef = useRef<HTMLDivElement>(null);
   const [activeServiceIndex, setActiveServiceIndex] = useState<number | null>(null);
+  const [activeWhyIndex, setActiveWhyIndex] = useState(0);
+  const activeWhy = WHY_CHOOSE_ITEMS[activeWhyIndex] ?? WHY_CHOOSE_ITEMS[0];
 
-  const scrollToSection = (id: string) => {
-    if (typeof document === "undefined") return;
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  useEffect(() => {
+    const page = mainRef.current;
+    if (!page || typeof window === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    let started = false;
+
+    const start = () => {
+      if (started || document.documentElement.classList.contains("sea-pre-lock")) return;
+      started = true;
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const reveal = (
+          targets: Element | Element[] | NodeListOf<Element>,
+          trigger: Element | null,
+          stagger = 0.09,
+          startPos = "top 84%",
+        ) => {
+          if (!trigger) return;
+          gsap.from(targets, {
+            y: 32,
+            opacity: 0,
+            duration: 0.85,
+            stagger,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger,
+              start: startPos,
+              once: true,
+            },
+          });
+        };
+
+        const intro = page.querySelector("#bim2-intro");
+        if (intro) {
+          reveal(intro.querySelectorAll(".sea-bim2-intro-lead"), intro, 0, "top 88%");
+        }
+
+        const about = page.querySelector("#bim2-about");
+        if (about) {
+          reveal(about.querySelectorAll(".sea-bim2-why-bim-copy-col, .sea-bim2-benefits-card"), about, 0.12);
+          reveal(about.querySelectorAll(".sea-bim2-benefits-list li"), about, 0.045);
+        }
+
+        const services = page.querySelector("#bim2-services");
+        if (services) {
+          reveal(services.querySelectorAll(".sea-bim2-services-header"), services, 0);
+          reveal(services.querySelectorAll(".sea-bim2-service-card"), services, 0.065);
+        }
+
+        const dimensions = page.querySelector("#bim2-dimensions");
+        if (dimensions) {
+          reveal(dimensions.querySelectorAll(".sea-bim2-dimensions-intro"), dimensions, 0);
+          reveal(dimensions.querySelectorAll(".sea-bim2-dim-card"), dimensions, 0.09);
+        }
+
+        const software = page.querySelector("#bim2-software");
+        if (software) {
+          reveal(software.querySelectorAll(".sea-bim2-software-intro"), software, 0);
+          reveal(software.querySelectorAll(".sea-bim2-software-item"), software, 0.07);
+        }
+
+        const why = page.querySelector("#bim2-why");
+        if (why) {
+          reveal(why.querySelectorAll(".sea-bim2-why-media, .sea-bim2-why-content"), why, 0.14);
+        }
+
+        const cta = page.querySelector("#bim2-cta");
+        if (cta) {
+          reveal(cta.querySelectorAll(".sea-bim2-cta-row > *"), cta, 0.1, "top 90%");
+        }
+
+        ScrollTrigger.refresh();
+      });
+    };
+
+    start();
+    const observer = new MutationObserver(start);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", onLoad);
+      mm.revert();
+    };
+  }, []);
 
   const stepServices = (direction: -1 | 1) => {
     setActiveServiceIndex((prev) => {
@@ -154,99 +278,73 @@ export default function SeaBimCopy() {
     }
   };
 
+  const [bannerLine1, bannerLine2] = SEA_PROJECT_CATEGORY_HEADING_LINES.bim;
+
   return (
-    <SeaProjectShell footerHeading={<>Precision models<br />behind every build.</>}>
-      <main className="sea-bim2">
-        {/* 1. HERO BAND */}
-        <section className="sea-bim2-hero" aria-labelledby="bim2-hero-title">
-          <div className="sea-bim2-hero-slash" aria-hidden="true" />
-          <div className="sea-bim2-container sea-bim2-hero-grid">
-            <div className="sea-bim2-hero-copy">
-              <div className="sea-bim2-eyebrow-row">
-                <span className="sea-bim2-eyebrow">BIM SERVICES</span>
-                <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-              </div>
-
-              <h1 id="bim2-hero-title" className="sea-bim2-hero-title">
-                <span>BUILDING</span>
-                <span>THE FUTURE.</span>
-                <span className="sea-bim2-accent">DIGITALLY.</span>
-              </h1>
-
-              <p className="sea-bim2-hero-sub">
-                Intelligent BIM solutions integrating architecture, structure and MEP for
-                precision-driven project delivery.
-              </p>
-
-              <div className="sea-bim2-hero-actions">
-                <Link to="/contact" className="sea-bim2-pill-btn">
-                  <span>Discuss Your BIM Services</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <button
-                  type="button"
-                  className="sea-bim2-ghost-btn"
-                  onClick={() => scrollToSection("bim2-about")}
-                >
-                  <span className="sea-bim2-play-ring" aria-hidden="true">
-                    <Play size={12} fill="currentColor" />
-                  </span>
-                  <span>Watch Overview</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="sea-bim2-hero-media">
-              <img
-                src={bimHeroWireframe}
-                alt="Modern glass and concrete building transitioning into a glowing cyan 3D BIM wireframe model"
-                loading="eager"
-              />
-            </div>
+    <SeaProjectShell heroHeader footerHeading={<>Precision models<br />behind every build.</>}>
+      <main ref={mainRef} className="sea-bim2">
+        {/* 1. SUBPAGE HERO BANNER */}
+        <section className="sea-projects-hero-banner" aria-labelledby="projects-heading">
+          <div className="sea-projects-hero-banner-media">
+            <img
+              src={bimBannerImg}
+              alt="BIM Portfolio — Modern building transitioning into a glowing cyan 3D BIM wireframe model"
+              className="sea-projects-hero-banner-img"
+              loading="eager"
+            />
+            <div className="sea-projects-hero-banner-overlay" aria-hidden="true" />
+          </div>
+          <div className="sea-projects-hero-banner-content">
+            <h1 id="projects-heading" className="sea-projects-hero-banner-title">
+              <span className="sea-projects-heading-line">{bannerLine1}</span>
+              <span className="sea-projects-heading-line">
+                {bannerLine2}<span className="sea-projects-dot">.</span>
+              </span>
+            </h1>
           </div>
         </section>
 
-        {/* 2. ABOUT BIM BAND */}
+        {/* 2. BIM OVERVIEW PARAGRAPH BAND */}
+        <section id="bim2-intro" className="sea-bim2-intro" aria-label="BIM Services Overview">
+          <div className="sea-bim2-container sea-bim2-intro-inner">
+            <p className="sea-bim2-intro-lead">
+              At Studio for Eclectic Architecture India Pvt. Ltd., we provide Building Information
+              Modeling (BIM) services that integrate architecture, structural and MEP disciplines
+              into intelligent digital models. Our BIM workflow improves collaboration, minimizes
+              design conflicts, reduces rework, and enables efficient project delivery from concept
+              to construction.
+            </p>
+          </div>
+        </section>
+
+        {/* 2. WHY BIM & KEY BENEFITS BAND */}
         <section id="bim2-about" className="sea-bim2-about" aria-labelledby="bim2-about-title">
           <div className="sea-bim2-container sea-bim2-about-grid">
-            <div className="sea-bim2-about-copy">
-              <div className="sea-bim2-eyebrow-row">
-                <span className="sea-bim2-eyebrow">ABOUT BIM</span>
-                <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-              </div>
-
-              <h2 id="bim2-about-title" className="sea-bim2-heading">
-                BEYOND DRAWINGS.
-                <br />
-                INTO <span className="sea-bim2-accent">INTELLIGENCE.</span>
+            <div className="sea-bim2-why-bim-copy-col">
+              <h2 id="bim2-about-title" className="sea-bim2-section-title">
+                Why BIM<span className="sea-bim2-accent">?</span>
               </h2>
 
-              <p className="sea-bim2-body">
-                BIM transforms architectural, structural and MEP information into intelligent
-                digital building models.
+              <p className="sea-bim2-why-bim-body">
+                BIM is an intelligent digital process that creates and manages accurate building
+                information throughout the project lifecycle. It enables better visualization,
+                coordination, planning, estimation, and decision-making for all stakeholders.
               </p>
-
-              <ul className="sea-bim2-pillars" aria-label="BIM core advantages">
-                {ABOUT_PILLARS.map((pillar) => {
-                  const Icon = pillar.icon;
-                  return (
-                    <li key={pillar.label} className="sea-bim2-pillar">
-                      <Icon size={24} strokeWidth={1.6} className="sea-bim2-pillar-icon" aria-hidden="true" />
-                      <span>{pillar.label}</span>
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
 
-            <div className="sea-bim2-about-media">
-              <div className="sea-bim2-about-cutaway">
-                <img
-                  src={bimMepCutaway}
-                  alt="BIM cutaway showing coordinated structural frame and color-coded MEP systems"
-                  loading="lazy"
-                />
-              </div>
+            <div className="sea-bim2-benefits-card" aria-labelledby="bim2-benefits-title">
+              <h3 id="bim2-benefits-title" className="sea-bim2-section-title">
+                Key Benefits
+              </h3>
+
+              <ul className="sea-bim2-benefits-list">
+                {KEY_BENEFITS.map((benefit) => (
+                  <li key={benefit}>
+                    <CheckCircle2 size={18} className="sea-bim2-benefit-icon" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -255,7 +353,7 @@ export default function SeaBimCopy() {
         <section id="bim2-services" className="sea-bim2-services" aria-labelledby="bim2-services-title">
           <div className="sea-bim2-container sea-bim2-services-layout">
             <div className="sea-bim2-services-header">
-              <h2 id="bim2-services-title" className="sea-bim2-heading sea-bim2-services-title">
+              <h2 id="bim2-services-title" className="sea-bim2-section-title sea-bim2-services-title">
                 BIM Services
               </h2>
 
@@ -304,7 +402,7 @@ export default function SeaBimCopy() {
         <section id="bim2-dimensions" className="sea-bim2-dimensions" aria-labelledby="bim2-dimensions-title">
           <div className="sea-bim2-container sea-bim2-dimensions-layout">
             <div className="sea-bim2-dimensions-intro">
-              <h2 id="bim2-dimensions-title" className="sea-bim2-heading sea-bim2-heading--compact">
+              <h2 id="bim2-dimensions-title" className="sea-bim2-section-title">
                 BIM
                 <br />
                 DIMENSIONS
@@ -328,10 +426,10 @@ export default function SeaBimCopy() {
         </section>
 
         {/* 5. SOFTWARE EXPERTISE BAND */}
-        <section className="sea-bim2-software" aria-labelledby="bim2-software-title">
+        <section id="bim2-software" className="sea-bim2-software" aria-labelledby="bim2-software-title">
           <div className="sea-bim2-container sea-bim2-software-layout">
             <div className="sea-bim2-software-intro">
-              <h2 id="bim2-software-title" className="sea-bim2-heading sea-bim2-heading--compact">
+              <h2 id="bim2-software-title" className="sea-bim2-section-title">
                 SOFTWARE
                 <br />
                 EXPERTISE
@@ -351,45 +449,56 @@ export default function SeaBimCopy() {
           </div>
         </section>
 
-        {/* 6. WHY CHOOSE SEA BAND */}
+        {/* 6. WHY CHOOSE STUDIO FOR ECLECTIC ARCHITECTURE BAND */}
         <section id="bim2-why" className="sea-bim2-why" aria-labelledby="bim2-why-title">
-          <div className="sea-bim2-why-grid">
+          <div className="sea-bim2-container sea-bim2-why-grid">
             <div className="sea-bim2-why-media">
-              <img
-                src={archResidential}
-                alt="Architectural development engineered with integrated BIM workflows"
-                loading="lazy"
-              />
+              <div className="sea-bim2-why-frame">
+                {activeWhy && (
+                  <img
+                    key={activeWhy.label}
+                    src={activeWhy.image}
+                    alt={activeWhy.alt}
+                    loading="lazy"
+                  />
+                )}
+              </div>
             </div>
 
             <div className="sea-bim2-why-content">
-              <div className="sea-bim2-why-heading-col">
-                <div className="sea-bim2-eyebrow-row">
-                  <span className="sea-bim2-eyebrow">WHY CHOOSE SEA</span>
-                  <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-                </div>
+              <h2 id="bim2-why-title" className="sea-bim2-section-title">
+                Why Choose Studio for
+                <br />
+                <span className="sea-bim2-accent">Eclectic Architecture?</span>
+              </h2>
 
-                <h2 id="bim2-why-title" className="sea-bim2-heading sea-bim2-heading--compact">
-                  PRECISION IN EVERY MODEL.
-                  <br />
-                  <span className="sea-bim2-accent">CONFIDENCE</span> IN EVERY PROJECT.
-                </h2>
-              </div>
-
-              <ul className="sea-bim2-why-list">
-                {WHY_CHOOSE_POINTS.map((point) => (
-                  <li key={point}>
-                    <CheckCircle2 size={18} className="sea-bim2-why-check" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
+              <ul className="sea-bim2-why-list" aria-label="Reasons to choose Studio for Eclectic Architecture">
+                {WHY_CHOOSE_ITEMS.map((item, index) => {
+                  const Icon = item.icon;
+                  const isActive = index === activeWhyIndex;
+                  return (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        className={`sea-bim2-why-item-btn${isActive ? " is-active" : ""}`}
+                        aria-pressed={isActive}
+                        onClick={() => setActiveWhyIndex(index)}
+                        onMouseEnter={() => setActiveWhyIndex(index)}
+                        onFocus={() => setActiveWhyIndex(index)}
+                      >
+                        <Icon size={24} strokeWidth={1.65} className="sea-bim2-why-icon" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
         </section>
 
         {/* 7. LET'S BUILD DIGITALLY CTA BAND */}
-        <section className="sea-bim2-cta" aria-labelledby="bim2-cta-title">
+        <section id="bim2-cta" className="sea-bim2-cta" aria-labelledby="bim2-cta-title">
           <div className="sea-bim2-container sea-bim2-cta-row">
             <h2 id="bim2-cta-title" className="sea-bim2-cta-title">
               LET&apos;S BUILD <span className="sea-bim2-cta-accent">DIGITALLY.</span>

@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches /projects/bim and /projects/bim-copy to their swapped route definitions", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const bimMatches = router.matchRoutes("/projects/bim");
+    const bimCopyMatches = router.matchRoutes("/projects/bim-copy");
+
+    expect(bimMatches.at(-1)?.routeId).toBe("/projects_/$slug");
+    expect(bimCopyMatches.at(-1)?.routeId).toBe("/projects_/bim-copy");
+  });
 });
