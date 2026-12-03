@@ -306,7 +306,7 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(7);
   });
 
-  it("shows five distinct Laiton Crafts gallery images under landscape category", () => {
+  it("shows nine distinct Laiton Crafts gallery images under landscape category", () => {
     const project = getProject("laiton-crafts");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
@@ -315,11 +315,11 @@ describe("Project details", () => {
     });
 
     const gallery = getProjectGallery(project!);
-    expect(gallery).toHaveLength(5);
+    expect(gallery).toHaveLength(9);
     expect(gallery[0]?.image).toBe(project?.image);
     expect(gallery.every((slot) => slot.image !== null)).toBe(true);
-    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(5);
-    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(5);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(9);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(9);
   });
 
   it("shows nine distinct Kishore Jain Duplex gallery images under interior category", () => {
