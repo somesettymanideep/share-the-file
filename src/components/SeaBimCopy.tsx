@@ -1,5 +1,7 @@
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Clock,
@@ -12,12 +14,23 @@ import SeaProjectShell from "@/components/SeaProjectShell";
 
 import bimHeroWireframe from "@/assets/bim/bim-hero-wireframe.jpg";
 import bimMepCutaway from "@/assets/bim/bim-mep-cutaway.jpg";
-import bimStructuralModel from "@/assets/bim/bim-structural-model.jpg";
-import bim5dBoq from "@/assets/bim/bim-5d-boq.jpg";
-import bimScanModel from "@/assets/bim/bim-scan-model.jpg";
-import bim4dConstruction from "@/assets/bim/bim-4d-construction.jpg";
 import archResidential from "@/assets/Rega-prime-one.png";
-import sustainableFacade from "@/assets/infra-three.webp";
+import dim3dImg from "@/assets/3D Intelligent Modeling.png";
+import dim4dImg from "@/assets/4D.png";
+import dim5dImg from "@/assets/5D.png";
+import dim6dImg from "@/assets/6D.png";
+import architecturalBimImg from "@/assets/architectural-bim-modeling.png";
+import structuralBimImg from "@/assets/structural-bim-modeling.png";
+import mepBimImg from "@/assets/mep-bim-modeling.png";
+import clashDetectionImg from "@/assets/clash-detection.png";
+import quantityTakeOffImg from "@/assets/quantity-take-off.png";
+import scanToBimImg from "@/assets/scan-to-bim.png";
+import constructionDocumentationImg from "@/assets/construction-documentation.png";
+import revitLogo from "@/assets/auto-desk.png";
+import autocadLogo from "@/assets/Autocad.png";
+import navisworksLogo from "@/assets/Navisworks.png";
+import dynamoLogo from "@/assets/Dynamo.png";
+import twinmotionLogo from "@/assets/Twinmotion.png";
 
 const ABOUT_PILLARS = [
   { label: "Better Coordination", icon: Layers },
@@ -31,49 +44,49 @@ const BIM_SERVICES = [
     number: "01",
     title: "Architectural BIM Modeling",
     detail: "LOD 100–400 architectural models, construction documentation, and as-built models.",
-    image: archResidential,
+    image: architecturalBimImg,
     alt: "Architectural BIM building model visualization",
   },
   {
     number: "02",
     title: "Structural BIM Modeling",
     detail: "RCC and steel structural modeling, reinforcement coordination, and shop drawings.",
-    image: bimStructuralModel,
+    image: structuralBimImg,
     alt: "3D structural steel and concrete framing BIM model",
   },
   {
     number: "03",
     title: "MEP BIM Modeling",
     detail: "HVAC, electrical, plumbing and fire protection modeling with multidisciplinary coordination.",
-    image: bimMepCutaway,
+    image: mepBimImg,
     alt: "Color-coded MEP systems BIM coordination model",
   },
   {
     number: "04",
     title: "BIM Coordination & Clash Detection",
     detail: "Identification and resolution of clashes before construction.",
-    image: bimHeroWireframe,
+    image: clashDetectionImg,
     alt: "Multidisciplinary BIM coordination and clash detection model",
   },
   {
     number: "05",
     title: "Quantity Take-Off (5D BIM)",
     detail: "Accurate quantities and BOQs extracted directly from BIM models.",
-    image: bim5dBoq,
-    alt: "Rolled blueprints, calculator, and coins representing 5D BIM quantity take-off",
+    image: quantityTakeOffImg,
+    alt: "Blueprints and calculator representing 5D BIM quantity take-off",
   },
   {
     number: "06",
     title: "Scan to BIM",
     detail: "Conversion of point cloud and survey data into intelligent BIM models.",
-    image: bimScanModel,
+    image: scanToBimImg,
     alt: "Point-cloud scan to intelligent BIM model",
   },
   {
     number: "07",
     title: "Construction Documentation",
     detail: "Plans, elevations, sections, schedules and detailed drawings generated from BIM models.",
-    isBlueprintSvg: true,
+    image: constructionDocumentationImg,
     alt: "Technical architectural CAD and Revit construction documentation sheet",
   },
 ];
@@ -82,35 +95,35 @@ const BIM_DIMENSIONS = [
   {
     code: "3D",
     title: "Intelligent Modeling",
-    image: bimHeroWireframe,
+    image: dim3dImg,
     alt: "3D intelligent architectural and wireframe BIM model",
   },
   {
     code: "4D",
     title: "Time & Construction Sequencing",
-    image: bim4dConstruction,
+    image: dim4dImg,
     alt: "4D construction sequencing with tower crane and structural frame",
   },
   {
     code: "5D",
     title: "Cost Estimation & Quantity Management",
-    image: bim5dBoq,
-    alt: "5D BIM cost estimation and BOQ management",
+    image: dim5dImg,
+    alt: "5D BIM cost estimation and quantity management",
   },
   {
     code: "6D",
     title: "Sustainability & Facility Management",
-    image: sustainableFacade,
+    image: dim6dImg,
     alt: "6D sustainable biophilic building facade and facility lifecycle",
   },
 ];
 
 const SOFTWARE_TOOLS = [
-  { name: "Autodesk Revit", badge: "R", tone: "#2563eb" },
-  { name: "Autodesk Navisworks", badge: "N", tone: "#0284c7" },
-  { name: "AutoCAD", badge: "A", tone: "#dc2626" },
-  { name: "Dynamo", badge: "D", tone: "#ea580c", isPrism: true },
-  { name: "Twinmotion", badge: "T", tone: "#0ea5e9" },
+  { name: "Autodesk Revit", image: revitLogo },
+  { name: "AutoCAD", image: autocadLogo },
+  { name: "Autodesk Navisworks", image: navisworksLogo },
+  { name: "Dynamo", image: dynamoLogo },
+  { name: "Twinmotion", image: twinmotionLogo },
 ];
 
 const WHY_CHOOSE_POINTS = [
@@ -121,46 +134,24 @@ const WHY_CHOOSE_POINTS = [
   "Client-centric approach with scalable solutions",
 ];
 
-function CadDocumentationIllustration() {
-  return (
-    <svg
-      viewBox="0 0 260 150"
-      className="sea-bim2-cad-svg"
-      role="img"
-      aria-label="Technical architectural CAD and Revit construction documentation sheet"
-    >
-      <rect x="0" y="0" width="260" height="150" fill="#f7fbfc" />
-      <g stroke="#cbdce0" strokeWidth="0.7">
-        <line x1="0" y1="30" x2="260" y2="30" />
-        <line x1="0" y1="60" x2="260" y2="60" />
-        <line x1="0" y1="90" x2="260" y2="90" />
-        <line x1="0" y1="120" x2="260" y2="120" />
-        <line x1="40" y1="0" x2="40" y2="150" />
-        <line x1="80" y1="0" x2="80" y2="150" />
-        <line x1="120" y1="0" x2="120" y2="150" />
-        <line x1="160" y1="0" x2="160" y2="150" />
-        <line x1="200" y1="0" x2="200" y2="150" />
-      </g>
-      <rect x="14" y="14" width="232" height="122" fill="none" stroke="#183842" strokeWidth="1.4" />
-      <rect x="26" y="24" width="136" height="96" fill="none" stroke="#0b2831" strokeWidth="1.6" />
-      <line x1="26" y1="70" x2="162" y2="70" stroke="#006b80" strokeWidth="1.2" />
-      <line x1="92" y1="24" x2="92" y2="120" stroke="#0b2831" strokeWidth="1.2" />
-      <path d="M92 48 A16 16 0 0 1 108 64" fill="none" stroke="#006b80" strokeWidth="1" strokeDasharray="2 2" />
-      <rect x="174" y="24" width="60" height="44" fill="none" stroke="#0b2831" strokeWidth="1.2" />
-      <line x1="174" y1="38" x2="234" y2="38" stroke="#50737e" strokeWidth="0.9" />
-      <line x1="174" y1="52" x2="234" y2="52" stroke="#50737e" strokeWidth="0.9" />
-      <rect x="174" y="78" width="60" height="42" fill="none" stroke="#006b80" strokeWidth="1.1" />
-      <line x1="184" y1="90" x2="224" y2="90" stroke="#0b2831" strokeWidth="1" />
-      <line x1="184" y1="100" x2="220" y2="100" stroke="#50737e" strokeWidth="0.9" />
-      <line x1="184" y1="110" x2="212" y2="110" stroke="#50737e" strokeWidth="0.9" />
-    </svg>
-  );
-}
-
 export default function SeaBimCopy() {
+  const servicesRailRef = useRef<HTMLDivElement>(null);
+  const [activeServiceIndex, setActiveServiceIndex] = useState<number | null>(null);
+
   const scrollToSection = (id: string) => {
     if (typeof document === "undefined") return;
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const stepServices = (direction: -1 | 1) => {
+    setActiveServiceIndex((prev) => {
+      if (prev === null) return direction === 1 ? 0 : BIM_SERVICES.length - 1;
+      return (prev + direction + BIM_SERVICES.length) % BIM_SERVICES.length;
+    });
+    const rail = servicesRailRef.current;
+    if (rail && typeof rail.scrollBy === "function") {
+      rail.scrollBy({ left: direction * 240, behavior: "smooth" });
+    }
   };
 
   return (
@@ -263,46 +254,45 @@ export default function SeaBimCopy() {
         {/* 3. OUR BIM SERVICES BAND */}
         <section id="bim2-services" className="sea-bim2-services" aria-labelledby="bim2-services-title">
           <div className="sea-bim2-container sea-bim2-services-layout">
-            <div className="sea-bim2-services-intro">
-              <div className="sea-bim2-eyebrow-row">
-                <span className="sea-bim2-eyebrow">OUR BIM SERVICES</span>
-                <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-              </div>
-
-              <h2 id="bim2-services-title" className="sea-bim2-heading sea-bim2-heading--compact">
-                EVERY DISCIPLINE.
-                <br />
-                ONE DIGITAL MODEL.
+            <div className="sea-bim2-services-header">
+              <h2 id="bim2-services-title" className="sea-bim2-heading sea-bim2-services-title">
+                BIM Services
               </h2>
 
-              <button
-                type="button"
-                className="sea-bim2-pill-btn"
-                onClick={() => scrollToSection("bim2-dimensions")}
-              >
-                <span>Explore All Services</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </button>
+              <div className="sea-bim2-services-nav">
+                <button
+                  type="button"
+                  className="sea-bim2-circle-btn"
+                  aria-label="Previous BIM service"
+                  onClick={() => stepServices(-1)}
+                >
+                  <ArrowLeft size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="sea-bim2-circle-btn"
+                  aria-label="Next BIM service"
+                  onClick={() => stepServices(1)}
+                >
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="sea-bim2-services-rail">
-              {BIM_SERVICES.map((service) => (
+            <div className="sea-bim2-services-rail" ref={servicesRailRef}>
+              {BIM_SERVICES.map((service, index) => (
                 <article
                   key={service.number}
-                  className="sea-bim2-service-card"
+                  className={`sea-bim2-service-card${activeServiceIndex === index ? " is-active" : ""}`}
                   title={service.detail}
+                  onClick={() => setActiveServiceIndex(index)}
                 >
                   <div className="sea-bim2-service-head">
                     <span className="sea-bim2-service-num">{service.number}</span>
                     <h3>{service.title}</h3>
                   </div>
-                  <p className="sea-bim2-service-desc">{service.detail}</p>
                   <div className="sea-bim2-service-thumb">
-                    {service.isBlueprintSvg ? (
-                      <CadDocumentationIllustration />
-                    ) : (
-                      <img src={service.image} alt={service.alt} loading="lazy" />
-                    )}
+                    <img src={service.image} alt={service.alt} loading="lazy" />
                   </div>
                 </article>
               ))}
@@ -314,27 +304,11 @@ export default function SeaBimCopy() {
         <section id="bim2-dimensions" className="sea-bim2-dimensions" aria-labelledby="bim2-dimensions-title">
           <div className="sea-bim2-container sea-bim2-dimensions-layout">
             <div className="sea-bim2-dimensions-intro">
-              <div className="sea-bim2-eyebrow-row">
-                <span className="sea-bim2-eyebrow">BIM DIMENSIONS</span>
-                <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-              </div>
-
               <h2 id="bim2-dimensions-title" className="sea-bim2-heading sea-bim2-heading--compact">
-                FROM 3D MODELS
+                BIM
                 <br />
-                TO PROJECT
-                <br />
-                INTELLIGENCE.
+                DIMENSIONS
               </h2>
-
-              <p className="sea-bim2-body">
-                Unlock greater value with advanced BIM dimensions.
-              </p>
-
-              <Link to="/projects/$slug" params={{ slug: "bim" }} className="sea-bim2-pill-btn">
-                <span>Learn More</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
             </div>
 
             <div className="sea-bim2-dimensions-strip">
@@ -357,29 +331,18 @@ export default function SeaBimCopy() {
         <section className="sea-bim2-software" aria-labelledby="bim2-software-title">
           <div className="sea-bim2-container sea-bim2-software-layout">
             <div className="sea-bim2-software-intro">
-              <div className="sea-bim2-eyebrow-row">
-                <span className="sea-bim2-eyebrow">SOFTWARE EXPERTISE</span>
-                <span className="sea-bim2-eyebrow-line" aria-hidden="true" />
-              </div>
-
               <h2 id="bim2-software-title" className="sea-bim2-heading sea-bim2-heading--compact">
-                POWERED BY
+                SOFTWARE
                 <br />
-                INDUSTRY-LEADING
-                <br />
-                TECHNOLOGY.
+                EXPERTISE
               </h2>
             </div>
 
             <ul className="sea-bim2-software-grid" aria-label="BIM software expertise">
               {SOFTWARE_TOOLS.map((tool) => (
                 <li key={tool.name} className="sea-bim2-software-item">
-                  <div
-                    className={`sea-bim2-software-badge${tool.isPrism ? " is-prism" : ""}`}
-                    style={{ "--tool-color": tool.tone } as React.CSSProperties}
-                    aria-hidden="true"
-                  >
-                    <span>{tool.badge}</span>
+                  <div className="sea-bim2-software-logo">
+                    <img src={tool.image} alt={`${tool.name} logo`} loading="lazy" />
                   </div>
                   <span className="sea-bim2-software-name">{tool.name}</span>
                 </li>
