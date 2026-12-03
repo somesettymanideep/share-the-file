@@ -53,7 +53,17 @@ function ProjectDetailsPage() {
     <section className="project-information" aria-labelledby="project-information-heading">
       <div><h2 id="project-information-heading">Project Details</h2><p>{project.description}</p></div>
       <dl>{[
-        ["Location", project.location], ["Plot Size", project.plotSize], ["Status", project.status], ["Architecture Style", project.architectureStyle],
+        ["Location", project.location],
+        ...(project.category === "interior"
+          ? [["Area", project.plotSize]]
+          : project.category === "landscape"
+            ? [["Landscape Area", project.plotSize]]
+            : [
+                ["Plot Size", project.plotSize],
+                ...(project.builtUpArea ? [["Built-up Area", project.builtUpArea]] : []),
+              ]),
+        ["Status", project.status],
+        ["Architecture Style", project.architectureStyle],
       ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? "To be confirmed"}</dd></div>)}</dl>
     </section>
     <nav className="project-adjacent" aria-label="Project navigation">

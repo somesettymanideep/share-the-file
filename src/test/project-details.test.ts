@@ -19,8 +19,10 @@ import {
 describe("Project details", () => {
   it("uses the supplied Gangadhar Estate project details", () => {
     expect(getProject("gangadhar-estate")).toMatchObject({
-      location: "Vijayawada, Andhra Pradesh",
-      plotSize: "2,110 Sq. Yds.",
+      caption: "An Unconventional Form. An Iconic Presence",
+      location: "Vijayawada",
+      plotSize: "18,990 sqft",
+      builtUpArea: "120000 sqft",
       status: "Completed",
       architectureStyle: "Parametric",
     });
@@ -28,31 +30,39 @@ describe("Project details", () => {
 
   it("uses the supplied Kishore Jain KMS Infra project details", () => {
     expect(getProject("kishore-jain-kms-infra")).toMatchObject({
-      location: "Vijayawada, AP.",
-      plotSize: "13682 sft",
-      status: "Completed",
+      title: "Kishore Jain KMS Infra — Siddhashila",
+      caption: "Nature in Every Layer, Architecture in Every Curve",
+      location: "Vijayawada",
+      plotSize: "144064 sqft",
+      builtUpArea: "845907 sqft",
+      status: "Ongoing",
       architectureStyle: "Modern",
     });
     expect(getProject("kms-infra")).toMatchObject({
-      title: "Kishore Jain KMS Infra",
-      location: "Vijayawada, AP.",
-      plotSize: "13682 sft",
-      status: "Completed",
+      title: "Kishore Jain KMS Infra — Siddhashila",
+      location: "Vijayawada",
+      plotSize: "144064 sqft",
+      builtUpArea: "845907 sqft",
+      status: "Ongoing",
       architectureStyle: "Modern",
+    });
+    expect(getProject("siddhashila")).toMatchObject({
+      title: "Kishore Jain KMS Infra — Siddhashila",
     });
   });
 
   it("uses the supplied Krishna Sindhura Hospital project details", () => {
     expect(getProject("krishna-sindhura-hospital")).toMatchObject({
-      location: "Hyderabad, TG.",
-      plotSize: "12500 Sq.ft.",
+      caption: "Exploring the beauty of form and colour through a play of light",
+      location: "Hyderabad",
+      plotSize: "12500 sft",
       status: "Completed",
       architectureStyle: "Modern",
     });
     expect(getProject("sindhura-hospital")).toMatchObject({
       title: "Krishna Sindhura Hospital",
-      location: "Hyderabad, TG.",
-      plotSize: "12500 Sq.ft.",
+      location: "Hyderabad",
+      plotSize: "12500 sft",
       status: "Completed",
       architectureStyle: "Modern",
     });
@@ -60,26 +70,37 @@ describe("Project details", () => {
 
   it("uses the supplied Chandramouli project details", () => {
     expect(getProject("chandramouli")).toMatchObject({
-      location: "Chimakurthy,AP.",
-      plotSize: "12500 Sq.ft.",
+      caption: "Designed for Life, Defined by Luxury",
+      location: "Ongole, Andhra Pradesh",
+      plotSize: "12,500 sqft",
       status: "Completed",
-      architectureStyle: "Modern",
+      architectureStyle: "Contemporary Luxury",
     });
   });
 
   it("uses the supplied Nakshatravanam project details", () => {
     expect(getProject("naksthravnam")).toMatchObject({
-      location: "Amaravathi,AP",
+      caption: "Rooted in heritage, designed for tranquillity",
+      location: "Vijayawada",
       plotSize: "2 Acres.",
       status: "Completed",
-      architectureStyle: "Modern",
+      architectureStyle: "Cosmological Order",
     });
     expect(getProject("nakshatravanam")).toMatchObject({
-      location: "Amaravathi,AP",
+      location: "Vijayawada",
       plotSize: "2 Acres.",
       status: "Completed",
-      architectureStyle: "Modern",
+      architectureStyle: "Cosmological Order",
     });
+  });
+
+  it("excludes Srinidhi Weekend Homes and ensures every published project has a caption", () => {
+    expect(getProject("srinidhi-weekend-homes")).toBeUndefined();
+    for (const project of SEA_PROJECTS) {
+      if (project.slug === "sarika-estate") continue;
+      expect(project.caption?.trim().length).toBeGreaterThan(0);
+      expect(project.title.toLowerCase()).not.toContain("srinidhi");
+    }
   });
 
   it("gives every project a unique slug and cover image", () => {
@@ -166,9 +187,11 @@ describe("Project details", () => {
 
     const project = getProject("mantralayam");
     expect(project).toMatchObject({
-      title: "Mantralayam",
+      title: "UVB Conventions",
+      caption: "Where Architectural Character Meets the Energy of Urban Life",
       category: "architecture",
     });
+    expect(getProject("uvb-conventions")).toBe(project);
 
     const gallery = getProjectGallery(project!);
 
@@ -182,7 +205,7 @@ describe("Project details", () => {
     const project = getProject("kishore-jain-kms-infra");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
-      title: "Kishore Jain KMS Infra",
+      title: "Kishore Jain KMS Infra — Siddhashila",
       category: "architecture",
     });
 
@@ -305,7 +328,7 @@ describe("Project details", () => {
     expect(project).toMatchObject({
       title: "Kishore Jain Duplex",
       category: "interior",
-      location: "Vijayawada, AP.",
+      location: "Vijayawada",
     });
 
     const gallery = getProjectGallery(project!);

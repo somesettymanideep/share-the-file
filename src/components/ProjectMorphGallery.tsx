@@ -35,8 +35,10 @@ export default function ProjectMorphGallery({ project }: { project: SeaProject }
     const caption = captionRef.current;
     if (!caption || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
-      gsap.fromTo(caption.querySelector("h1"), { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power3.out" });
-      gsap.fromTo(caption.querySelector("p"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: "power3.out" });
+      const heading = caption.querySelector("h1");
+      if (heading) {
+        gsap.fromTo(heading, { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power3.out" });
+      }
     }, caption);
     return () => context.revert();
   }, [project.slug]);
@@ -122,8 +124,7 @@ export default function ProjectMorphGallery({ project }: { project: SeaProject }
             transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
           }}
         >
-          <h1>{project.title}<span className="sea-projects-dot">.</span></h1>
-          {project.location && <p>{project.location}</p>}
+          <h1>{project.caption ?? <>{project.title}<span className="sea-projects-dot">.</span></>}</h1>
         </div>
       </div>
       {count > 1 && <div className="project-gallery-controls">

@@ -115,6 +115,7 @@ export const SEA_PROJECT_CATEGORY_HEADING_LINES: Record<SeaProjectCategory, [str
 export interface SeaProject {
   slug: string;
   title: string;
+  caption?: string;
   category: SeaProjectCategory;
   categories?: SeaProjectCategory[];
   description: string;
@@ -122,6 +123,7 @@ export interface SeaProject {
   alt: string;
   location?: string;
   plotSize?: string;
+  builtUpArea?: string;
   status?: string;
   architectureStyle?: string;
   gallery?: { image: string; alt: string }[];
@@ -129,18 +131,25 @@ export interface SeaProject {
 
 export const SEA_PROJECTS: SeaProject[] = [
   {
-  slug: "rega-prime",
-  title: "Rega Prime",
-  category: "architecture",
-  description: "Explore Rega Prime through three architectural views.",
-  image: regaPrimeOne,
-  alt: "Rega Prime architectural view 1",
-  gallery: [
-    { image: regaPrimeOne, alt: "Rega Prime architectural view 1" },
-    { image: regaPrimeTwo, alt: "Rega Prime architectural view 2" },
-    { image: regaPrimeThree, alt: "Rega Prime architectural view 3" },
-  ],
-},
+    slug: "rega-prime",
+    title: "Rega Prime",
+    caption: "Shaped by Bold Frames, Crafted for Modern Living",
+    category: "architecture",
+    location: "Vijayawada",
+    plotSize: "31,675.6 sqft",
+    builtUpArea: "62187 sqft",
+    status: "Ongoing",
+    architectureStyle: "Modern",
+    description:
+      "A contemporary multi-storey residential apartment project featuring modern architectural design, elegant façade elements, spacious balconies, and integrated greenery. Designed to provide comfortable urban living with a perfect blend of aesthetics, functionality, and nature.",
+    image: regaPrimeOne,
+    alt: "Rega Prime architectural view 1",
+    gallery: [
+      { image: regaPrimeOne, alt: "Rega Prime architectural view 1" },
+      { image: regaPrimeTwo, alt: "Rega Prime architectural view 2" },
+      { image: regaPrimeThree, alt: "Rega Prime architectural view 3" },
+    ],
+  },
   {
     slug: "sarika-estate",
     title: "Sarika Estate",
@@ -153,10 +162,16 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "mantralayam",
-    title: "Mantralayam",
+    title: "UVB Conventions",
+    caption: "Where Architectural Character Meets the Energy of Urban Life",
     category: "architecture",
+    location: "Mantralayam, Andhra Pradesh",
+    plotSize: "5850 sqft",
+    builtUpArea: "21519 sqft",
+    status: "Ongoing",
+    architectureStyle: "Warm Urban Modern",
     description:
-      "A multi-level conventions and service apartments development with a vibrant commercial streetscape and refined stone-clad facade.",
+      "Textured stone piers and warm brown recessed bays frame this mixed-use facade, balancing glazed street-level storefronts with glass-railed balconies, perforated screens, and a planted rooftop terrace.",
     image: mantralayam1,
     alt: "Mantralayam conventions and service apartments building front elevation",
     gallery: [
@@ -168,44 +183,47 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "krishna-sindhura-hospital",
     title: "Krishna Sindhura Hospital",
+    caption: "Exploring the beauty of form and colour through a play of light",
     category: "architecture",
-    location: "Hyderabad, TG.",
+    location: "Hyderabad",
     architectureStyle: "Modern",
-    plotSize: "12500 Sq.ft.",
+    plotSize: "12500 sft",
     status: "Completed",
     description:
-      "A multi-block hospital campus with a landscaped podium and a stained-glass dome above the central atrium.",
-  image: sindhuraHospitalFront,
-  alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
-  gallery: [
-    {
-      image: sindhuraHospitalFront,
-      alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
-    },
-    {
-      image: sindhuraHospitalDome,
-      alt: "Exterior view of the stained-glass dome beneath a curved white canopy",
-    },
-    {
-      image: sindhuraHospitalAerial,
-      alt: "Top-down view of the stained-glass dome and surrounding terrace planters",
-    },
-    {
-      image: sindhuraHospitalAtrium,
-      alt: "View looking up at the stained-glass ceiling between glass-railed balconies",
-    },
-  ],
-},
+      "A healthcare campus pairing disciplined twin towers and planted podium terraces with a sunlit stained-glass atrium dome beneath a sculptural white shell.",
+    image: sindhuraHospitalFront,
+    alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
+    gallery: [
+      {
+        image: sindhuraHospitalFront,
+        alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
+      },
+      {
+        image: sindhuraHospitalDome,
+        alt: "Exterior view of the stained-glass dome beneath a curved white canopy",
+      },
+      {
+        image: sindhuraHospitalAerial,
+        alt: "Top-down view of the stained-glass dome and surrounding terrace planters",
+      },
+      {
+        image: sindhuraHospitalAtrium,
+        alt: "View looking up at the stained-glass ceiling between glass-railed balconies",
+      },
+    ],
+  },
   {
     slug: "gangadhar-estate",
     title: "Gangadhar Estate",
+    caption: "An Unconventional Form. An Iconic Presence",
     category: "architecture",
-    location: "Vijayawada, Andhra Pradesh",
-    plotSize: "2,110 Sq. Yds.",
+    location: "Vijayawada",
+    plotSize: "18,990 sqft",
+    builtUpArea: "120000 sqft",
     status: "Completed",
     architectureStyle: "Parametric",
     description:
-      "A slender tower whose sculpted slab edges sweep across the façade, glowing warm against the evening sky.",
+      "A commercial development defined by expressive geometric forms, sweeping façade elements and expansive glazing, its layered composition and refined detailing giving it a distinctive and enduring architectural presence.",
     image: gangadhar,
     alt: "Gangadhar Estate tower with sculpted slab edges at dusk",
     gallery: [
@@ -216,14 +234,16 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "kishore-jain-kms-infra",
-    title: "Kishore Jain KMS Infra",
+    title: "Kishore Jain KMS Infra — Siddhashila",
+    caption: "Nature in Every Layer, Architecture in Every Curve",
     category: "architecture",
-    location: "Vijayawada, AP.",
+    location: "Vijayawada",
     architectureStyle: "Modern",
-    plotSize: "13682 sft",
-    status: "Completed",
+    plotSize: "144064 sqft",
+    builtUpArea: "845907 sqft",
+    status: "Ongoing",
     description:
-      "Stepped residential terraces with continuous planted balconies, biophilic facade curves, and wind-harnessed skybridges.",
+      "Wrapped in planted balconies and crowned with sculptural rounded frames, this residential facade pairs pale plaster and dark vertical accents with cascading greenery for a soft, layered street presence.",
     image: kishoreJain1,
     alt: "Kishore Jain KMS Infra full front facade elevation with planted terraces",
     gallery: [
@@ -236,11 +256,15 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "sravya-residence",
     title: "Sravya Residence",
+    caption: "Defining contemporary living through warmth and natural elegance",
     category: "architecture",
+    location: "Hyderabad",
+    plotSize: "2200 sqft",
+    builtUpArea: "4972 sqft",
     status: "Completed",
-    architectureStyle: "Contemporary Modern",
+    architectureStyle: "Contemporary",
     description:
-      "A multi-tiered contemporary villa featuring an iconic circular oculus window, warm terracotta brickwork, perforated brick jali screens, and lush cascading terrace planters.",
+      "A modern residential project that blends elegant architecture with natural elements. Featuring exposed brick detail, spacious balconies, large windows and lush greenery, the design creates a perfect balance of beauty, comfort, and functionality.",
     image: sravyaResidence1,
     alt: "Sravya Residence front elevation with terracotta brick facade, circular oculus window, and landscaped balconies",
     gallery: [
@@ -257,11 +281,15 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "mallikarjun-reddy-residence",
     title: "Mallikarjun Reddy Residence",
+    caption: "Where Classical elegance meets a Contemporary Expression",
     category: "architecture",
+    location: "Hyderabad",
+    plotSize: "1820 sqft",
+    builtUpArea: "5446.42 sqft",
     status: "Completed",
-    architectureStyle: "Classical Neoclassical",
+    architectureStyle: "Neo Classical",
     description:
-      "A stately neoclassical multi-story residence defined by fluted classical pilasters, arched French balconies with bespoke wrought-iron railings, intricate entablature cornices, and layered facade illumination.",
+      "This residential facade pairs fluted pilasters, subtle cornices, and recessed balconies with dark-framed windows and wrought-iron railings for a quiet, composed street presence.",
     image: mallikarjunReddy1,
     alt: "Mallikarjun Reddy Residence daytime corner perspective showcasing neoclassical facade and wrought iron balconies",
     gallery: [
@@ -278,13 +306,15 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "chandramouli-architecture",
     title: "Chandramouli",
+    caption: "An interplay of brick, light and geometry, crafted to inspire",
     category: "architecture",
-    location: "Chimakurthy,AP.",
+    location: "Ongole, Andhra Pradesh",
     architectureStyle: "Modern",
-    plotSize: "12500 Sq.ft.",
+    plotSize: "12,500 sqft",
+    builtUpArea: "10116 sqft",
     status: "Completed",
     description:
-      "A contemporary exposed-brick residence defined by a double-height perforated brick jali screen, recessed entry court, geometric facade apertures, and landscaped perimeter planters.",
+      "Designed around climate, craft, and privacy, this brick-and-concrete residence balances open living with shaded refuge. A full-height jaali screen, deep overhangs, and recessed balconies temper the harsh sun while drawing natural light and breeze deep into the home.",
     image: chandramouliArchMain,
     alt: "Chandramouli residence corner elevation featuring exposed terracotta brickwork, a full-height perforated brick jali screen, and diamond facade cutout",
     gallery: [
@@ -305,11 +335,15 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "matysa-villa-architecture",
     title: "Matysa Villa",
+    caption: "A refined composition of bold silhouettes and earthy finishes",
     category: "architecture",
-    status: "Completed",
-    architectureStyle: "Biophilic Tropical Modern",
+    location: "Gadwal, Telangana",
+    plotSize: "4380 sqft",
+    builtUpArea: "2680 sqft",
+    status: "Ongoing",
+    architectureStyle: "Modern",
     description:
-      "A contemporary two-story tropical residence featuring a cantilevered concrete roof with timber soffits, a terracotta cantilevered entrance volume, an exposed brick feature wall, double-height glazing, and illuminated landscaped plinths.",
+      "Defined by crisp architectural lines, expansive glass openings and a striking terracotta volume, this home brings together thoughtful design, natural light and lush green surroundings.",
     image: matysaVillaArch1,
     alt: "Matysa Villa corner exterior elevation with cantilevered concrete roof, timber soffit, terracotta volume, double-height glazing, and tropical perimeter landscaping",
     gallery: [
@@ -326,9 +360,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "evergreen-nunna",
     title: "Evergreen Nunna",
+    caption: "Grounded in brick, framed in concrete.",
     category: "architecture",
+    location: "Vijayawada",
+    plotSize: "138345 sqft",
+    status: "Completed",
+    architectureStyle: "Warm Earthy Modern",
     description:
-      "An integrated residential villa community and sculptural clubhouse defined by arched brick porticos, curving perforated brick jali walls, planted concrete terraces, flaring column colonnades, and pitched-roof brick homes.",
+      "A gated residential community featuring brick façades, sloping rooflines, stone finishes, and lush landscaping, brought together through cohesive architecture, warm lighting, and thoughtfully designed outdoor spaces.",
     image: evergreenNunna1,
     alt: "Evergreen Nunna clubhouse front elevation with curved concrete terraces, terracotta brick jali walls, planted balconies, and an arched brick drop-off portico",
     gallery: [
@@ -357,13 +396,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "naksthravnam",
     title: "Naksthravnam",
+    caption: "Rooted in heritage, designed for tranquillity",
     category: "landscape",
-    location: "Amaravathi,AP",
-    architectureStyle: "Modern",
+    location: "Vijayawada",
+    architectureStyle: "Cosmological Order",
     plotSize: "2 Acres.",
     status: "Completed",
     description:
-      "An expansive ecological landscape sanctuary harmonizing sacred planetary groves, sculpted water bodies, walking paths, and immersive native flora.",
+      "Inspired by the cosmic principles of 9 Grahas, 12 Rashi and 27 Nakshatras. This project translates the richness of Indian astronomical heritage into a thoughtfully curated landscape. The design brings together geometric patterns, radial pathways and interconnected green spaces, creating a harmonious composition that reflects the relationship between the cosmos, nature and human experience.",
     image: naksthravnam1,
     alt: "Naksthravnam landscape sanctuary with expansive green lawns and pathways",
     gallery: [
@@ -379,9 +419,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "laiton-crafts",
     title: "Laiton Crafts",
+    caption: "A harmonious gateway framed by nature",
     category: "landscape",
+    location: "Vijayawada",
+    plotSize: "114370 sqft",
+    status: "Ongoing",
+    architectureStyle: "Sculptural Campus Landscape",
     description:
-      "An artisan industrial landscape combining a signature arrival canopy, curated outdoor sculpture promenades, raised bamboo courtyards, and secluded timber pergola retreats.",
+      "This project blends lush greenery, elegant pergolas and thoughtfully designed outdoor spaces. Creative garden courts offer designers an inspiring setting to develop ideas, while dedicated relaxation zones provide employees with spaces to unwind and rejuvenate.",
     image: laitonCrafts1,
     alt: "Laiton Crafts grand entrance gate and signature marquee canopy",
     gallery: [
@@ -390,7 +435,7 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: laitonCrafts3, alt: "Laiton Crafts industrial frontage with golden sculptural art installations — view 03" },
       { image: laitonCrafts4, alt: "Laiton Crafts driveway promenade with circular seating pods and blooming trees — view 04" },
       { image: laitonCrafts5, alt: "Laiton Crafts courtyard garden with timber pergola and manicured hedges — view 05" },
-       { image: laitonCrafts6, alt: "Laiton Crafts facility facade with raised bamboo planter beds and paved promenade — view 02" },
+      { image: laitonCrafts6, alt: "Laiton Crafts facility facade with raised bamboo planter beds and paved promenade — view 02" },
       { image: laitonCrafts7, alt: "Laiton Crafts industrial frontage with golden sculptural art installations — view 03" },
       { image: laitonCrafts8, alt: "Laiton Crafts driveway promenade with circular seating pods and blooming trees — view 04" },
       { image: laitonCrafts9, alt: "Laiton Crafts courtyard garden with timber pergola and manicured hedges — view 05" },
@@ -399,11 +444,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "mallikarjun-reddy-landscape",
     title: "Mallikarjun Reddy Residence",
+    caption: "The Poetry of Space and Nature",
     category: "landscape",
+    location: "Hyderabad",
+    plotSize: "1820 sqft",
     status: "Completed",
-    architectureStyle: "Classical Neoclassical",
+    architectureStyle: "Tropical Mediterranean",
     description:
-      "An open-air neoclassical courtyard landscape featuring warm illuminated wall alcoves with a central marble sculpture, vibrant flowerbeds, circular stone mosaic paving, an alfresco garden bar, and a sunlit cinema pavilion.",
+      "A semi-covered courtyard lounge pairing patterned stone paving, arched niches, and built-in greenery with a green stone bar, cane swing, and open views into surrounding trees. Designed for easy gatherings and quiet downtime under warm, layered lighting.",
     image: mallikarjunLandscape1,
     alt: "Mallikarjun Reddy Residence courtyard landscape with illuminated neoclassical arches, marble sculpture, and mosaic stone terrace",
     gallery: [
@@ -424,11 +472,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "matysa-villa-landscape",
     title: "Matysa Villa",
+    caption: "The Allure of Outdoor Living",
     category: "landscape",
-    status: "Completed",
-    architectureStyle: "Biophilic Tropical Modern",
+    location: "Gadwal, Telangana",
+    plotSize: "4380 sqft",
+    status: "Ongoing",
+    architectureStyle: "Contemporary Lush Villa Garden",
     description:
-      "A lush tropical courtyard landscape featuring stepping-stone lawn walkways, a perforated terracotta brick jali garden promenade, an open-air cinema terrace, and a flagstone fire-pit lounge.",
+      "Stepping stones set into green lawn wind through layered tropical planting to connect quiet outdoor seating with a sculpted timber feature wall. Soft evening lighting warms the grey stone and foliage, creating a calm retreat after dusk.",
     image: matysaLandscape1,
     alt: "Matysa Villa stepping-stone tropical lawn garden leading to an outdoor cinema deck and fire-pit seating at dusk",
     gallery: [
@@ -449,9 +500,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "evergreen-nunna-landscape",
     title: "Evergreen Nunna",
+    caption: "A journey through pergolas, bridges, and quiet sanctuaries.",
     category: "landscape",
+    location: "Vijayawada",
+    plotSize: "138345 sqft",
+    status: "Completed",
+    architectureStyle: "Sensory Garden",
     description:
-      "A community waterfront landscape anchored by a circular Buddha meditation court, canal-side stepped ghats, tiled island gazebos, sculpted leaf promenades, a children's adventure park, and bougainvillea-draped trellis walks.",
+      "Waterfront walks, shaded pavilions, and layered gardens wind through calm waterways, lawns, and quiet seating across a gated community landscape. Warm evening light turns the paths and water edges into an easy place to unwind outdoors.",
     image: evergreenNunnaLandscape9,
     alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset",
     gallery: [
@@ -500,13 +556,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "chandramouli",
     title: "Chandramouli",
+    caption: "Designed for Life, Defined by Luxury",
     category: "interior",
-    location: "Chimakurthy,AP.",
-    architectureStyle: "Modern",
-    plotSize: "12500 Sq.ft.",
+    location: "Ongole, Andhra Pradesh",
+    architectureStyle: "Contemporary Luxury",
+    plotSize: "12,500 sqft",
     status: "Completed",
     description:
-      "A bespoke luxury residence featuring bookmatched Italian marble, custom timber slatted media joinery, layered architectural lighting, and an integrated dining lounge.",
+      "A beautiful home with elegant marble, warm wooden finishes, and carefully chosen details, creating a cosy and welcoming space with a touch of luxury.",
     image: chandramouli1,
     alt: "Chandramouli master bedroom with bookmatched marble accent wall and custom lighting",
     gallery: [
@@ -521,10 +578,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "kishore-jain-duplex",
     title: "Kishore Jain Duplex",
+    caption: "Where Design, Texture and Warmth Come Together",
     category: "interior",
-    location: "Vijayawada, AP.",
+    location: "Vijayawada",
+    plotSize: "2950 sqft",
+    status: "Ongoing",
+    architectureStyle: "Contemporary Luxury",
     description:
-      "A duplex residence organised around a planted courtyard, with fluted timber walls, curved cove lighting, marble floors and custom joinery carried through the living rooms, bedrooms, study and kitchen.",
+      "A beautifully curated home featuring rich wooden textures, elegant neutral tones, and bespoke detailing. Subtle warmth, understated luxury, and timeless elegance come together to create a welcoming living experience.",
     image: kishoreDuplex1,
     alt: "Kishore Jain Duplex planted courtyard with stone paving, built-in bench seating and a low water basin",
     gallery: [
@@ -542,11 +603,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "mallikarjun-reddy-interior",
     title: "Mallikarjun Reddy Residence",
+    caption: "A Classic Blend of Contemporary Design and Classic Details",
     category: "interior",
+    location: "Hyderabad",
+    plotSize: "1520 sqft",
     status: "Completed",
-    architectureStyle: "Contemporary Luxury",
+    architectureStyle: "Modern Classic",
     description:
-      "A bespoke luxury residence featuring a nature-inspired living lounge with botanical palm murals, calacatta marble media wall, sage green shaker kitchen cabinetry, a whimsical safari-themed children's bedroom, and an elegant fluted dressing suite.",
+      "A sophisticated contemporary interior blending elegant classic detailing with modern functionality. The project features a refined muted colour palette, luxurious finishes, and thoughtfully designed spaces that balance comfort, aesthetics, and practicality.",
     image: mallikarjunInterior1,
     alt: "Mallikarjun Reddy Residence living lounge with botanical palm mural, olive velvet sofa, and timber screen divider",
     gallery: [
@@ -575,11 +639,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "matysa-villa",
     title: "Matysa Villa",
+    caption: "Spaces shaped by textures, lighting, and detail",
     category: "interior",
-    status: "Completed",
-    architectureStyle: "Biophilic Tropical Modern",
+    location: "Gadwal, Telangana",
+    plotSize: "2680 sqft",
+    status: "Ongoing",
+    architectureStyle: "Contemporary Biophilic",
     description:
-      "A biophilic luxury sanctuary integrating brick jali facades, double-height lightwells with sculptural floating staircases, undulating organic cove lighting, an open-air tropical courtyard shower, and bespoke timber media lounges.",
+      "A calm, modern, nature-led home where sunlit double-height living areas, indoor gardens, and warm wood textures ease the boundary between inside and out.",
     image: matysaVilla1,
     alt: "Matysa Villa double-height atrium with sculptural floating timber staircase, organic wave lighting, and perforated brick jali screen",
     gallery: [
@@ -616,6 +683,8 @@ export function getProject(slug: string) {
       (slug === "lation-crafts" && project.slug === "laiton-crafts") ||
       (slug === "kms-infra" && project.slug === "kishore-jain-kms-infra") ||
       (slug === "kishore-jain" && project.slug === "kishore-jain-kms-infra") ||
+      (slug === "siddhashila" && project.slug === "kishore-jain-kms-infra") ||
+      (slug === "uvb-conventions" && project.slug === "mantralayam") ||
       (slug === "sravya" && project.slug === "sravya-residence") ||
       (slug === "mallikarjun-reddy" && project.slug === "mallikarjun-reddy-residence") ||
       (slug === "mallikarjun" && project.slug === "mallikarjun-reddy-residence") ||

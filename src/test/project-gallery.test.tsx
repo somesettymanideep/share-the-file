@@ -27,8 +27,11 @@ describe("Project details gallery fade transition", () => {
     expect(slides[0]?.classList.contains("is-active")).toBe(true);
     expect(slides[1]?.classList.contains("is-active")).toBe(false);
 
-    // First slide is visible, hero caption is displayed
-    expect(screen.getByText("Gangadhar Estate")).toBeInTheDocument();
+    // First slide is visible: caption is displayed at heading size without project title or location
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent("An Unconventional Form. An Iconic Presence");
+    expect(screen.queryByText("Gangadhar Estate")).not.toBeInTheDocument();
+    expect(screen.queryByText("Vijayawada")).not.toBeInTheDocument();
   });
 
   it("updates active slide when a gallery dot is clicked", () => {
