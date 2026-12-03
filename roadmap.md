@@ -37,3 +37,10 @@
 - [x] Replace the About team grid with the interactive lanyard rail (spring physics, flip, autoplay, keyboard, carousel on mobile).
 - [x] Remove the "Boundaries: India Maps Data" credit under the map and the "State / Union territory" dropdown from the contact presence section.
 - [x] Remove the state/capital details block and its office reference card from the contact presence section.
+
+# Admin panel
+- [ ] Build secure staff login, role-based admin shell, dashboard, contact enquiries, careers applications, user management, and audit history from the supplied SRS.
+- [ ] Connect public contact and careers submissions to Lovable Cloud with server-side validation and private applicant-file storage.
+- [ ] Provision the first Super Admin for manideep723@gmail.com after secure account setup is available.
+- [ ] Align Careers intake fields and validation to the missing Form Guidelines PDF when supplied; use only the existing public form's current rules until then.
+- [ ] Test protected access, role permissions, form persistence, private file access, and desktop/mobile admin screens.
