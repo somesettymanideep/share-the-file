@@ -2634,6 +2634,585 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* BIM Copy Page (/projects/bim-copy) scoped under .sea-projects */
+.sea-projects .sea-bim2 {
+  background: #f4f8f9;
+  color: #0b242c;
+  font-family: "DM Sans", sans-serif;
+  overflow-x: clip;
+}
+.sea-projects .sea-bim2-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.5vw, 64px);
+}
+.sea-projects .sea-bim2-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.sea-projects .sea-bim2-eyebrow {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #006b80;
+  white-space: nowrap;
+}
+.sea-projects .sea-bim2-eyebrow-line {
+  width: 68px;
+  height: 1px;
+  background: rgba(11, 36, 44, 0.25);
+}
+.sea-projects .sea-bim2-accent {
+  color: #006b80;
+}
+.sea-projects .sea-bim2-heading {
+  font-family: "Archivo", "Oswald", sans-serif;
+  font-size: clamp(1.9rem, 3.3vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #092028;
+  margin: 0 0 16px;
+}
+.sea-projects .sea-bim2-heading--compact {
+  font-size: clamp(1.5rem, 2.35vw, 2.1rem);
+  line-height: 1.08;
+}
+.sea-projects .sea-bim2-body {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #36505a;
+  margin: 0 0 24px;
+  max-width: 48ch;
+}
+.sea-projects .sea-bim2-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #064b5c;
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.sea-projects .sea-bim2-pill-btn:hover,
+.sea-projects .sea-bim2-pill-btn:focus-visible {
+  background: #006b80;
+  transform: translateY(-1px);
+}
+.sea-projects .sea-bim2-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  color: #0b242c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  cursor: pointer;
+}
+.sea-projects .sea-bim2-play-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(6, 75, 92, 0.45);
+  color: #064b5c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.sea-projects .sea-bim2-ghost-btn:hover .sea-bim2-play-ring {
+  background: #064b5c;
+  color: #ffffff;
+}
+
+/* 1. Hero */
+.sea-projects .sea-bim2-hero {
+  position: relative;
+  padding-top: calc(var(--sea-header-height) + clamp(32px, 5vw, 64px));
+  padding-bottom: clamp(40px, 5vw, 72px);
+  background: linear-gradient(135deg, #e7f0f2 0%, #f5f9fa 58%, #dfecee 100%);
+  overflow: hidden;
+}
+.sea-projects .sea-bim2-hero-slash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(160deg, rgba(0, 107, 128, 0.14) 0%, rgba(0, 107, 128, 0.28) 100%);
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 4% 100%);
+  pointer-events: none;
+}
+.sea-projects .sea-bim2-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.sea-projects .sea-bim2-hero-title {
+  font-family: "Archivo", "Oswald", sans-serif;
+  font-size: clamp(2.5rem, 4.9vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #092028;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+.sea-projects .sea-bim2-hero-sub {
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  line-height: 1.6;
+  color: #36505a;
+  margin: 0 0 28px;
+  max-width: 44ch;
+}
+.sea-projects .sea-bim2-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.sea-projects .sea-bim2-hero-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 26px 56px -26px rgba(6, 42, 54, 0.42);
+}
+.sea-projects .sea-bim2-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* 2. About BIM */
+.sea-projects .sea-bim2-about {
+  background: #ffffff;
+  border-top: 1px solid rgba(11, 36, 44, 0.08);
+  border-bottom: 1px solid rgba(11, 36, 44, 0.08);
+}
+.sea-projects .sea-bim2-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: stretch;
+  padding-top: clamp(40px, 5vw, 64px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+.sea-projects .sea-bim2-pillars {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(11, 36, 44, 0.12);
+}
+.sea-projects .sea-bim2-pillar {
+  padding: 18px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #163641;
+}
+.sea-projects .sea-bim2-pillar + .sea-bim2-pillar {
+  border-left: 1px solid rgba(11, 36, 44, 0.12);
+}
+.sea-projects .sea-bim2-pillar-icon {
+  color: #064b5c;
+}
+.sea-projects .sea-bim2-about-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sea-projects .sea-bim2-about-cutaway {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #065a6e;
+  padding-left: 22px;
+  box-shadow: 0 22px 44px -26px rgba(6, 42, 54, 0.45);
+}
+.sea-projects .sea-bim2-about-cutaway img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 3. Our BIM Services */
+.sea-projects .sea-bim2-services {
+  padding: clamp(48px, 6vw, 80px) 0;
+  background: linear-gradient(180deg, #eef4f5 0%, #f7fafb 100%);
+}
+.sea-projects .sea-bim2-services-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+.sea-projects .sea-bim2-services-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.sea-projects .sea-bim2-service-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 36, 44, 0.11);
+  border-radius: 10px;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 10px 24px -18px rgba(6, 42, 54, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.sea-projects .sea-bim2-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 107, 128, 0.45);
+  box-shadow: 0 18px 34px -20px rgba(6, 42, 54, 0.42);
+}
+.sea-projects .sea-bim2-service-num {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #064b5c;
+  margin-bottom: 6px;
+}
+.sea-projects .sea-bim2-service-head h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #092028;
+  margin: 0;
+}
+.sea-projects .sea-bim2-service-desc {
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #4c6670;
+  margin: 0;
+}
+.sea-projects .sea-bim2-service-thumb {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 36, 44, 0.08);
+  aspect-ratio: 4 / 3;
+  background: #eef4f5;
+}
+.sea-projects .sea-bim2-service-thumb img,
+.sea-projects .sea-bim2-cad-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. BIM Dimensions */
+.sea-projects .sea-bim2-dimensions {
+  padding: clamp(44px, 5.5vw, 76px) 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(11, 36, 44, 0.08);
+}
+.sea-projects .sea-bim2-dimensions-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+}
+.sea-projects .sea-bim2-dimensions-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.sea-projects .sea-bim2-dim-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #0b5d70 0%, #05323f 62%, #031e26 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 290px;
+  box-shadow: 0 18px 34px -22px rgba(4, 30, 38, 0.65);
+}
+.sea-projects .sea-bim2-dim-copy {
+  padding: 20px 18px 16px;
+}
+.sea-projects .sea-bim2-dim-code {
+  display: block;
+  font-family: "Archivo", "Oswald", sans-serif;
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.sea-projects .sea-bim2-dim-copy p {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #d6edf1;
+  margin: 0;
+}
+.sea-projects .sea-bim2-dim-media {
+  height: 138px;
+  overflow: hidden;
+  clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+}
+.sea-projects .sea-bim2-dim-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 5. Software Expertise */
+.sea-projects .sea-bim2-software {
+  padding: clamp(44px, 5vw, 68px) 0;
+  background: linear-gradient(90deg, #eff5f6 0%, #f8fbfb 100%);
+  border-top: 1px solid rgba(11, 36, 44, 0.08);
+  border-bottom: 1px solid rgba(11, 36, 44, 0.08);
+}
+.sea-projects .sea-bim2-software-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+}
+.sea-projects .sea-bim2-software-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.sea-projects .sea-bim2-software-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 16px 12px;
+}
+.sea-projects .sea-bim2-software-item + .sea-bim2-software-item {
+  border-left: 1px solid rgba(11, 36, 44, 0.12);
+}
+.sea-projects .sea-bim2-software-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--tool-color, #006b80);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Archivo", "Oswald", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.45);
+}
+.sea-projects .sea-bim2-software-badge.is-prism {
+  background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 52%, #f97316 100%);
+  transform: rotate(45deg) scale(0.86);
+}
+.sea-projects .sea-bim2-software-badge.is-prism span {
+  transform: rotate(-45deg);
+}
+.sea-projects .sea-bim2-software-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #13303a;
+  line-height: 1.3;
+}
+
+/* 6. Why Choose SEA */
+.sea-projects .sea-bim2-why {
+  background: #ffffff;
+}
+.sea-projects .sea-bim2-why-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.55fr);
+  align-items: stretch;
+}
+.sea-projects .sea-bim2-why-media {
+  position: relative;
+  min-height: 280px;
+  background: #042832;
+  overflow: hidden;
+}
+.sea-projects .sea-bim2-why-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+}
+.sea-projects .sea-bim2-why-content {
+  padding: clamp(32px, 4.5vw, 56px) clamp(20px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+}
+.sea-projects .sea-bim2-why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.sea-projects .sea-bim2-why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #13303a;
+}
+.sea-projects .sea-bim2-why-check {
+  color: #064b5c;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 7. Let's Build Digitally CTA */
+.sea-projects .sea-bim2-cta {
+  background: linear-gradient(90deg, #03222b 0%, #053845 55%, #075769 100%);
+  color: #ffffff;
+  padding: clamp(28px, 3.6vw, 44px) 0;
+}
+.sea-projects .sea-bim2-cta-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 44px);
+}
+.sea-projects .sea-bim2-cta-title {
+  font-family: "Archivo", "Oswald", sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0;
+  color: #ffffff;
+}
+.sea-projects .sea-bim2-cta-accent {
+  color: #4cc9db;
+}
+.sea-projects .sea-bim2-cta-copy {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #d3ebef;
+  margin: 0;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+.sea-projects .sea-bim2-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #042933;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.sea-projects .sea-bim2-cta-btn:hover,
+.sea-projects .sea-bim2-cta-btn:focus-visible {
+  background: #dff4f7;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1180px) {
+  .sea-projects .sea-bim2-services-layout,
+  .sea-projects .sea-bim2-dimensions-layout,
+  .sea-projects .sea-bim2-software-layout {
+    grid-template-columns: 1fr;
+  }
+  .sea-projects .sea-bim2-services-rail {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sea-projects .sea-bim2-hero-grid,
+  .sea-projects .sea-bim2-about-grid,
+  .sea-projects .sea-bim2-why-grid,
+  .sea-projects .sea-bim2-why-content,
+  .sea-projects .sea-bim2-cta-row {
+    grid-template-columns: 1fr;
+  }
+  .sea-projects .sea-bim2-dimensions-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sea-projects .sea-bim2-software-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sea-projects .sea-bim2-software-item + .sea-bim2-software-item {
+    border-left: 0;
+  }
+  .sea-projects .sea-bim2-cta-copy {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .sea-projects .sea-bim2-cta-btn {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .sea-projects .sea-bim2-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sea-projects .sea-bim2-pillar:nth-child(3) {
+    border-left: 0;
+  }
+  .sea-projects .sea-bim2-dimensions-strip,
+  .sea-projects .sea-bim2-software-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Slug-based project detail pages; no changes to the imported homepage. */
 .sea-projects-gallery, .sea-projects-gallery > * { pointer-events: none; }
 .sea-projects-tile { display: block; text-decoration: none; border-radius: 8px; pointer-events: auto; }

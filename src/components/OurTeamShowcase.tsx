@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X, Sparkles, Compass } from "lucide-react";
 
+import harikaImg from "@/assets/harika.png";
+import venkatramanaImg from "@/assets/Ventakaramana.png";
 import gundaPadmaImg from "@/assets/gunda Padma.png";
 import deepuDivakaranImg from "@/assets/deepu divakaran.png";
-import harikaImg from "@/assets/harika.png";
+import bopannaImg from "@/assets/bopanna.jpg";
 import vedaKuchipudiImg from "@/assets/Veda kuchipudi.png";
-import venkatramanaImg from "@/assets/Ventakaramana.png";
 import sudhaParameshImg from "@/assets/Sudha Paramesh Sr. Architect.png";
 
 const AUTOPLAY_INTERVAL_MS = 5000;
@@ -22,49 +23,58 @@ export interface TeamMemberCard {
 
 export const OUR_TEAM_MEMBERS: TeamMemberCard[] = [
   {
-    id: "gunda-padma",
-    name: "Gunda Padma",
-    role: "TEAM MEMBER",
-    image: gundaPadmaImg,
-    alt: "Gunda Padma portrait",
-    bio: "Contributing to SEA's architectural design development, visual detailing, and collaborative project delivery.",
-    specialization: "Architecture & Design",
-  },
-  {
-    id: "deepu-divakaran",
-    name: "Deepu Divakaran",
-    role: "TEAM MEMBER",
-    image: deepuDivakaranImg,
-    alt: "Deepu Divakaran portrait",
-    bio: "Collaborating across spatial concepts, technical documentation, and multidisciplinary studio execution.",
-    specialization: "Architecture & Design",
-  },
-  {
     id: "harika",
     name: "Harika",
-    role: "TEAM MEMBER",
+    role: "CUSTOMER RELATIONSHIP MANAGER",
     image: harikaImg,
-    alt: "Harika portrait",
-    bio: "Supporting thoughtful architectural planning, materiality exploration, and design coordination.",
-    specialization: "Architecture & Design",
-  },
-  {
-    id: "veda-kuchipudi",
-    name: "Veda Kuchipudi",
-    role: "TEAM MEMBER",
-    image: vedaKuchipudiImg,
-    alt: "Veda Kuchipudi portrait",
-    bio: "Advancing studio research, spatial design workflows, and detail-oriented project delivery.",
-    specialization: "Architecture & Design",
+    alt: "Harika, Customer Relationship Manager portrait",
+    bio: "Leading client communication, project onboarding, and long-term relationship management across SEA's studio engagements.",
+    specialization: "Client Relations & Coordination",
   },
   {
     id: "venkatramana",
     name: "Venkatramana",
-    role: "TEAM MEMBER",
+    role: "SR. ACCOUNTANT",
     image: venkatramanaImg,
-    alt: "Venkatramana portrait",
-    bio: "Driving technical precision, coordination, and design execution across active studio commissions.",
-    specialization: "Architecture & Design",
+    alt: "Venkatramana, Sr. Accountant portrait",
+    bio: "Overseeing financial planning, project accounting, billing, and statutory compliance across studio operations.",
+    specialization: "Finance & Accounting",
+  },
+  {
+    id: "gunda-padma",
+    name: "Gunda Padma",
+    role: "MANAGER - OPERATIONS",
+    image: gundaPadmaImg,
+    alt: "Gunda Padma, Manager - Operations portrait",
+    bio: "Coordinating studio workflows, resource planning, and day-to-day operational execution across multidisciplinary teams.",
+    specialization: "Studio Operations & Management",
+  },
+  {
+    id: "deepu-divakaran",
+    name: "Deepu Divakaran",
+    role: "SR. ARCHITECT",
+    image: deepuDivakaranImg,
+    alt: "Deepu Divakaran, Sr. Architect portrait",
+    bio: "Leading spatial concepts, technical documentation, and multidisciplinary architectural execution across complex commissions.",
+    specialization: "Senior Architectural Leadership",
+  },
+  {
+    id: "bopanna",
+    name: "Bopanna",
+    role: "3D VISUALISER",
+    image: bopannaImg,
+    alt: "Bopanna, 3D Visualiser portrait",
+    bio: "Crafting photorealistic architectural visualisations, lighting studies, and spatial renders that bring design concepts to life.",
+    specialization: "3D Visualisation & Rendering",
+  },
+  {
+    id: "veda-kuchipudi",
+    name: "Veda Kuchipudi",
+    role: "JR. ARCHITECT",
+    image: vedaKuchipudiImg,
+    alt: "Veda Kuchipudi, Jr. Architect portrait",
+    bio: "Supporting architectural design development, drafting, spatial research, and detail-oriented project delivery.",
+    specialization: "Architectural Design & Drafting",
   },
   {
     id: "sudha-paramesh",

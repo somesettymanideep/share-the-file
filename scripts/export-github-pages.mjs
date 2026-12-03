@@ -122,6 +122,7 @@ async function runFullBuildAndExport() {
     { route: '/projects/interior', outDir: 'projects/interior' },
     { route: '/projects/landscape', outDir: 'projects/landscape' },
     { route: '/projects/bim', outDir: 'projects/bim' },
+    { route: '/projects/bim-copy', outDir: 'projects/bim-copy' },
     ...projectSlugs.map((slug) => ({
       route: `/projects/${slug}`,
       outDir: `projects/${slug}`,
@@ -156,6 +157,7 @@ async function runFullBuildAndExport() {
       .replaceAll('href="/projects/interior"', 'href="/share-the-file/projects/interior/"')
       .replaceAll('href="/projects/landscape"', 'href="/share-the-file/projects/landscape/"')
       .replaceAll('href="/projects/bim"', 'href="/share-the-file/projects/bim/"')
+      .replaceAll('href="/projects/bim-copy"', 'href="/share-the-file/projects/bim-copy/"')
       .replaceAll('href="/"', 'href="/share-the-file/"');
 
     fs.mkdirSync(outDir, { recursive: true });
@@ -213,6 +215,7 @@ async function runFullBuildAndExport() {
           "/projects/interior",
           "/projects/landscape",
           "/projects/bim",
+          "/projects/bim-copy",
           "/projects/rega-prime",
           "/projects/sarika-estate",
           "/projects/mantralayam",

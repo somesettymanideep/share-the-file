@@ -31,23 +31,29 @@ describe("OurTeamShowcase", () => {
     expect(heading).toHaveTextContent("THE MINDS THAT MAKE SEAIPL");
   });
 
-  it("renders all 6 team member cards in the carousel track without blazer placeholder cards", () => {
+  it("renders all 7 team member cards in the carousel track without blazer placeholder cards", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const grid = container.querySelector(".sea-ourteam-grid");
     expect(grid).toBeInTheDocument();
 
     const cards = container.querySelectorAll(".sea-ourteam-card");
-    expect(cards.length).toBe(6);
+    expect(cards.length).toBe(7);
 
-    expect(OUR_TEAM_MEMBERS).toHaveLength(6);
-    expect(screen.getByText("Gunda Padma")).toBeInTheDocument();
-    expect(screen.getByText("Deepu Divakaran")).toBeInTheDocument();
+    expect(OUR_TEAM_MEMBERS).toHaveLength(7);
     expect(screen.getByText("Harika")).toBeInTheDocument();
-    expect(screen.getByText("Veda Kuchipudi")).toBeInTheDocument();
+    expect(screen.getByText("CUSTOMER RELATIONSHIP MANAGER")).toBeInTheDocument();
     expect(screen.getByText("Venkatramana")).toBeInTheDocument();
+    expect(screen.getByText("SR. ACCOUNTANT")).toBeInTheDocument();
+    expect(screen.getByText("Gunda Padma")).toBeInTheDocument();
+    expect(screen.getByText("MANAGER - OPERATIONS")).toBeInTheDocument();
+    expect(screen.getByText("Deepu Divakaran")).toBeInTheDocument();
+    expect(screen.getByText("Bopanna")).toBeInTheDocument();
+    expect(screen.getByText("3D VISUALISER")).toBeInTheDocument();
+    expect(screen.getByText("Veda Kuchipudi")).toBeInTheDocument();
+    expect(screen.getByText("JR. ARCHITECT")).toBeInTheDocument();
     expect(screen.getByText("Sudha Paramesh")).toBeInTheDocument();
-    expect(screen.getByText("SR. ARCHITECT")).toBeInTheDocument();
+    expect(screen.getAllByText("SR. ARCHITECT")).toHaveLength(2);
     expect(screen.queryByText("Team Member Name")).toBeNull();
   });
 
@@ -55,7 +61,7 @@ describe("OurTeamShowcase", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const watermarks = container.querySelectorAll(".sea-ourteam-watermark");
-    expect(watermarks.length).toBe(6);
+    expect(watermarks.length).toBe(7);
     watermarks.forEach((wm) => {
       expect(wm).toHaveTextContent("SEA");
     });
@@ -85,8 +91,8 @@ describe("OurTeamShowcase", () => {
     });
     expect(screen.getByRole("button", { name: "Show team slide 2" })).toHaveAttribute("aria-pressed", "true");
 
-    // Advance through the remaining desktop positions (3 total positions: 0..2) and loop back to 1
-    for (let step = 0; step < 2; step++) {
+    // Advance through the remaining desktop positions (4 total positions: 0..3) and loop back to 1
+    for (let step = 0; step < 3; step++) {
       act(() => {
         vi.advanceTimersByTime(5000);
       });
