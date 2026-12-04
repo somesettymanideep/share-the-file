@@ -99,14 +99,14 @@ export const SEA_PROJECT_CATEGORY_LABELS: Record<SeaProjectCategory, string> = {
 };
 
 export const SEA_PROJECT_CATEGORY_HEADINGS: Record<SeaProjectCategory, string> = {
-  architecture: "Architectures that inspires, design that endures",
+  architecture: "Architecture that inspires, design that endures",
   interior: "Crafted from the Inside Out",
   landscape: "Outdoor Spaces, Shaped by Design",
   bim: "The Models Behind the Build",
 };
 
 export const SEA_PROJECT_CATEGORY_HEADING_LINES: Record<SeaProjectCategory, [string, string]> = {
-  architecture: ["Architectures that inspires,", "design that endures"],
+  architecture: ["Architecture that inspires,", "design that endures"],
   interior: ["Crafted from", "the Inside Out"],
   landscape: ["Outdoor Spaces,", "Shaped by Design"],
   bim: ["The Models", "Behind the Build"],
@@ -334,7 +334,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "matysa-villa-architecture",
-    title: "Matysa Villa",
+    title: "Verdant House",
     caption: "A refined composition of bold silhouettes and earthy finishes",
     category: "architecture",
     location: "Gadwal, Telangana",
