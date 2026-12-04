@@ -30,7 +30,7 @@ describe("Project details", () => {
 
   it("uses the supplied Kishore Jain KMS Infra project details", () => {
     expect(getProject("kishore-jain-kms-infra")).toMatchObject({
-      title: "Kishore Jain KMS Infra — Siddhashila",
+      title: "Siddhashila",
       caption: "Nature in Every Layer, Architecture in Every Curve",
       location: "Vijayawada",
       plotSize: "144064 sqft",
@@ -39,7 +39,7 @@ describe("Project details", () => {
       architectureStyle: "Modern",
     });
     expect(getProject("kms-infra")).toMatchObject({
-      title: "Kishore Jain KMS Infra — Siddhashila",
+      title: "Siddhashila",
       location: "Vijayawada",
       plotSize: "144064 sqft",
       builtUpArea: "845907 sqft",
@@ -47,7 +47,7 @@ describe("Project details", () => {
       architectureStyle: "Modern",
     });
     expect(getProject("siddhashila")).toMatchObject({
-      title: "Kishore Jain KMS Infra — Siddhashila",
+      title: "Siddhashila",
     });
   });
 
@@ -205,7 +205,7 @@ describe("Project details", () => {
     const project = getProject("kishore-jain-kms-infra");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
-      title: "Kishore Jain KMS Infra — Siddhashila",
+      title: "Siddhashila",
       category: "architecture",
     });
 
@@ -287,7 +287,11 @@ describe("Project details", () => {
     expect(getAdjacentProjects("laiton-crafts").previous?.slug).toBe(
       "naksthravnam",
     );
-    expect(getAdjacentProjects("rega-prime").next?.slug).toBe("sarika-estate");
+    expect(getAdjacentProjects("rega-prime").next?.slug).toBe("mantralayam");
+    expect(getAdjacentProjects("mantralayam").previous?.slug).toBe(
+      "rega-prime",
+    );
+    expect(getProject("mantralayam")?.architectureStyle).toBe("Modern");
   });
 
   it("shows seven distinct Naksthravnam gallery images under landscape category", () => {
@@ -343,7 +347,7 @@ describe("Project details", () => {
     const project = getProject("chandramouli-architecture");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
-      title: "Chandramouli",
+      title: "Chandramouli Residence",
       category: "architecture",
     });
 

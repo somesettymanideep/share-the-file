@@ -169,7 +169,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     plotSize: "5850 sqft",
     builtUpArea: "21519 sqft",
     status: "Ongoing",
-    architectureStyle: "Warm Urban Modern",
+    architectureStyle: "Modern",
     description:
       "Textured stone piers and warm brown recessed bays frame this mixed-use facade, balancing glazed street-level storefronts with glass-railed balconies, perforated screens, and a planted rooftop terrace.",
     image: mantralayam1,
@@ -234,7 +234,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "kishore-jain-kms-infra",
-    title: "Kishore Jain KMS Infra — Siddhashila",
+    title: "Siddhashila",
     caption: "Nature in Every Layer, Architecture in Every Curve",
     category: "architecture",
     location: "Vijayawada",
@@ -305,7 +305,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "chandramouli-architecture",
-    title: "Chandramouli",
+    title: "Chandramouli Residence",
     caption: "An interplay of brick, light and geometry, crafted to inspire",
     category: "architecture",
     location: "Ongole, Andhra Pradesh",
@@ -725,10 +725,14 @@ export function getProjectGallery(project: SeaProject) {
 }
 
 export function getAdjacentProjects(slug: string) {
-  const index = SEA_PROJECTS.findIndex((project) => project.slug === slug);
+  const visibleProjects = SEA_PROJECTS.filter((project) =>
+    project.categories ? project.categories.length > 0 : true,
+  );
+  const index = visibleProjects.findIndex((project) => project.slug === slug);
   if (index < 0) return { previous: undefined, next: undefined };
   return {
-    previous: SEA_PROJECTS[(index - 1 + SEA_PROJECTS.length) % SEA_PROJECTS.length],
-    next: SEA_PROJECTS[(index + 1) % SEA_PROJECTS.length],
+    previous:
+      visibleProjects[(index - 1 + visibleProjects.length) % visibleProjects.length],
+    next: visibleProjects[(index + 1) % visibleProjects.length],
   };
 }

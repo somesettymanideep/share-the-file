@@ -90,7 +90,7 @@ describe("SeaProjects image reveal", () => {
     const cases = [
       { category: "architecture" as const, expected: "Architecture,approached differently" },
       { category: "interior" as const, expected: "Next interesting spacecould start here" },
-      { category: "landscape" as const, expected: "Outdoor spaces designedto grow with you." },
+      { category: "landscape" as const, expected: "Next interesting spacecould start here" },
       { category: "bim" as const, expected: "Precision modelsbehind every build." },
     ];
     for (const { category, expected } of cases) {

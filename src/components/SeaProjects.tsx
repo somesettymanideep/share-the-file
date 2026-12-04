@@ -30,7 +30,7 @@ const SEA_PROJECT_CATEGORY_BANNERS: Partial<Record<SeaProjectCategory, { image: 
 const SEA_PROJECT_FOOTER_HEADINGS: Record<SeaProjectCategory, ReactNode> = {
   architecture: <>Architecture,<br />approached differently</>,
   interior: <>Next interesting space<br />could start here</>,
-  landscape: <>Outdoor spaces designed<br />to grow with you.</>,
+  landscape: <>Next interesting space<br />could start here</>,
   bim: <>Precision models<br />behind every build.</>,
 };
 
