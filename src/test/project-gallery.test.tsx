@@ -34,19 +34,23 @@ describe("Project details gallery fade transition", () => {
     expect(screen.queryByText("Vijayawada")).not.toBeInTheDocument();
   });
 
-  it("updates active slide when a gallery dot is clicked", () => {
+  it("renders centered left/right arrows without dots and clicks Next image to scroll", () => {
     const project = getProject("gangadhar-estate");
     if (!project) throw new Error("gangadhar-estate project missing");
 
     const { container } = render(<ProjectMorphGallery project={project} />);
-    const dots = screen.getAllByRole("button", { name: /Show image \d/ });
-    expect(dots.length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByRole("button", { name: /Show image \d/ })).not.toBeInTheDocument();
+    expect(container.querySelector(".project-gallery-dots")).toBeNull();
 
-    // Clicking image 2 dot triggers scrollToSlide
+    const prevButton = screen.getByRole("button", { name: "Previous image" });
+    const nextButton = screen.getByRole("button", { name: "Next image" });
+    expect(prevButton.classList.contains("project-gallery-arrow-prev")).toBe(true);
+    expect(nextButton.classList.contains("project-gallery-arrow-next")).toBe(true);
+    expect(prevButton).toBeDisabled();
+    expect(nextButton).toBeEnabled();
+
     const scrollSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    const secondDot = dots[1];
-    if (!secondDot) throw new Error("second gallery dot missing");
-    fireEvent.click(secondDot);
+    fireEvent.click(nextButton);
     expect(scrollSpy).toHaveBeenCalled();
     scrollSpy.mockRestore();
   });
@@ -73,34 +77,41 @@ describe("Project gallery photo-count rules", () => {
     const { container } = render(<ProjectMorphGallery project={{ ...source, gallery: source.gallery.slice(0, count) }} />);
     const section = container.querySelector(".project-morph");
     if (!section) throw new Error("gallery section missing");
+    expect(container.querySelector(".project-carousel")).toBeNull();
+    expect(screen.getByText("Scroll to explore")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous image" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next image" })).toBeInTheDocument();
+
     Object.defineProperty(section, "offsetHeight", { configurable: true, value: count * 1000 });
     vi.spyOn(section, "getBoundingClientRect").mockReturnValue({ top: -count * 1000 } as DOMRect);
     fireEvent.scroll(window);
-    expect(screen.queryByRole("button", { name: "Next image" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: `Show image ${count}` })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(`${count} / ${count}`)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next image" })).toBeDisabled();
   });
 
   it("uses a non-scroll-driven, looping carousel for five photos", () => {
     const source = getProject("kishore-jain-duplex");
     if (!source?.gallery) throw new Error("gallery missing");
     const { container } = render(<ProjectMorphGallery project={{ ...source, gallery: source.gallery.slice(0, 5) }} />);
+    expect(container.querySelector(".project-gallery-dots")).toBeNull();
     const scrollSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     fireEvent.click(screen.getByRole("button", { name: "Next image" }));
-    expect(screen.getByRole("button", { name: "Show image 2" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("2 / 5")).toBeInTheDocument();
     fireEvent.scroll(window);
-    expect(screen.getByRole("button", { name: "Show image 2" })).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Show image 5" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next image" }));
-    expect(screen.getByRole("button", { name: "Show image 1" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("2 / 5")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
-    expect(screen.getByRole("button", { name: "Show image 5" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("1 / 5")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
+    expect(screen.getByText("5 / 5")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next image" }));
+    expect(screen.getByText("1 / 5")).toBeInTheDocument();
     const section = container.querySelector(".project-morph");
     if (!section) throw new Error("gallery section missing");
     fireEvent.keyDown(section, { key: "ArrowRight" });
-    expect(screen.getByRole("button", { name: "Show image 1" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("2 / 5")).toBeInTheDocument();
     fireEvent.touchStart(section, { touches: [{ clientX: 300, clientY: 200 }] });
     fireEvent.touchEnd(section, { changedTouches: [{ clientX: 100, clientY: 210 }] });
-    expect(screen.getByRole("button", { name: "Show image 2" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("3 / 5")).toBeInTheDocument();
     expect(scrollSpy).not.toHaveBeenCalled();
     scrollSpy.mockRestore();
   });

@@ -127,14 +127,46 @@ export default function ProjectMorphGallery({ project }: { project: SeaProject }
           <h1>{project.caption ?? <>{project.title}<span className="sea-projects-dot">.</span></>}</h1>
         </div>
       </div>
-      {count > 1 && <div className="project-gallery-controls">
-        {isCarousel ? <div className="project-carousel-navigation">
-          <Button variant="ghost" size="icon" aria-label="Previous image" title="Previous image" onClick={() => scrollToSlide(index - 1)}><ArrowLeft /></Button>
-          <span aria-live="polite" aria-atomic="true">{index + 1} / {count}</span>
-          <Button variant="ghost" size="icon" aria-label="Next image" title="Next image" onClick={() => scrollToSlide(index + 1)}><ArrowRight /></Button>
-        </div> : <p className="project-morph-hint">Scroll to explore</p>}
-        <div className="project-gallery-dots">{slides.map((slide, slot) => <Button key={slide.id} variant="ghost" size="icon" className={"project-gallery-dot" + (index === slot ? " is-active" : "")} aria-label={`Show image ${slot + 1}`} aria-pressed={index === slot} onClick={() => scrollToSlide(slot)}><span /></Button>)}</div>
-      </div>}
+      {count > 1 && (
+        <>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="project-gallery-arrow project-gallery-arrow-prev"
+            aria-label="Previous image"
+            title="Previous image"
+            disabled={!isCarousel && index === 0}
+            onClick={() => scrollToSlide(isCarousel ? index - 1 : Math.max(0, index - 1))}
+          >
+            <ArrowLeft />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="project-gallery-arrow project-gallery-arrow-next"
+            aria-label="Next image"
+            title="Next image"
+            disabled={!isCarousel && index === count - 1}
+            onClick={() => scrollToSlide(isCarousel ? index + 1 : Math.min(count - 1, index + 1))}
+          >
+            <ArrowRight />
+          </Button>
+          <div className="project-gallery-controls">
+            {isCarousel ? (
+              <span className="project-carousel-counter" aria-live="polite" aria-atomic="true">
+                {index + 1} / {count}
+              </span>
+            ) : (
+              <>
+                <p className="project-morph-hint">Scroll to explore</p>
+                <span className="project-carousel-counter" aria-live="polite" aria-atomic="true">
+                  {index + 1} / {count}
+                </span>
+              </>
+            )}
+          </div>
+        </>
+      )}
     </div>
   </section>;
 }

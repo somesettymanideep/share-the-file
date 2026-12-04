@@ -58,4 +58,22 @@ describe("Project details metadata list", () => {
     expect(values[0]).toBe(expectedTitle);
     expect(terms[1]).toBe("Location");
   });
+
+  it("uses 'Architecture, approached differently' as footer tagline on architecture project detail pages", () => {
+    const Page = Route.options.component;
+    if (!Page) throw new Error("Route component missing");
+
+    mocks.slug = "mantralayam";
+    const archRender = render(<Page />);
+    expect(archRender.container.querySelector(".sea-footer-top h2")?.textContent).toBe(
+      "Architecture,approached differently",
+    );
+    archRender.unmount();
+
+    mocks.slug = "kishore-jain-duplex";
+    const interiorRender = render(<Page />);
+    expect(interiorRender.container.querySelector(".sea-footer-top h2")?.textContent).toBe(
+      "Have a site in mind?Let's shape your space.",
+    );
+  });
 });
