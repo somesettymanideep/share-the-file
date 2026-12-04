@@ -32,6 +32,10 @@ import chandramouli3 from "@/assets/sea-project-chandramouli-03.jpg";
 import chandramouli4 from "@/assets/sea-project-chandramouli-04.jpg";
 import chandramouli5 from "@/assets/sea-project-chandramouli-05.jpg";
 import chandramouli6 from "@/assets/sea-project-chandramouli-06.jpg";
+import chandramouli7 from "@/assets/chandramouli-interiors.png";
+import chandramouli8 from "@/assets/chnadramouli-interiors-ten.png";
+import chandramouli9 from "@/assets/chandramouli-interiors-eleven.png";
+import chandramouli10 from "@/assets/candramouli-interior-nine.png";
 import laitonCrafts1 from "@/assets/lation-crafts-05.png";
 import laitonCrafts2 from "@/assets/sea-project-laiton-crafts-02.jpg";
 import laitonCrafts3 from "@/assets/sea-project-laiton-crafts-03.jpg";
@@ -573,6 +577,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: chandramouli4, alt: "Chandramouli kitchen with fluted splashback and built-in appliances — view 04" },
       { image: chandramouli5, alt: "Chandramouli private home cinema with stepped luxury recliner seating and acoustic lighting — view 05" },
       { image: chandramouli6, alt: "Chandramouli kitchen island with bookmatched marble breakfast bar and integrated ovens — view 06" },
+      { image: chandramouli7, alt: "Chandramouli covered courtyard gym and meditation terrace with exposed red brick walls, diamond wall cutout, and lawn — view 07" },
+      { image: chandramouli8, alt: "Chandramouli double-height family living hall with bookmatched marble feature wall, fluted timber panels, and sculptural brass ring chandeliers — view 08" },
+      { image: chandramouli9, alt: "Chandramouli U-shaped kitchen with charcoal upper cabinets, glossy taupe base cabinetry, backlit glass shelving, and veined marble splashback — view 09" },
+      { image: chandramouli10, alt: "Chandramouli living lounge with terracotta channel-tufted sectional, fluted walnut and black marble accent wall, and brass ring pendants — view 10" },
     ],
   },
   {

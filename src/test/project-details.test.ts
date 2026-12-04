@@ -360,7 +360,8 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(3);
   });
 
-  it("shows six distinct Chandramouli gallery images under interior category", () => {    const project = getProject("chandramouli");
+  it("shows ten distinct Chandramouli gallery images under interior category", () => {
+    const project = getProject("chandramouli");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
       title: "Chandramouli",
@@ -368,11 +369,11 @@ describe("Project details", () => {
     });
 
     const gallery = getProjectGallery(project!);
-    expect(gallery).toHaveLength(6);
+    expect(gallery).toHaveLength(10);
     expect(gallery[0]?.image).toBe(project?.image);
     expect(gallery.every((slot) => slot.image !== null)).toBe(true);
-    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(6);
-    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(6);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(10);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(10);
   });
 
   it("shows two distinct Sravya Residence gallery images under architecture category", () => {
