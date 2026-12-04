@@ -365,7 +365,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     location: "Vijayawada",
     plotSize: "138345 sqft",
     status: "Completed",
-    architectureStyle: "Warm Earthy Modern",
+    architectureStyle: "Modern",
     description:
       "A gated residential community featuring brick façades, sloping rooflines, stone finishes, and lush landscaping, brought together through cohesive architecture, warm lighting, and thoughtfully designed outdoor spaces.",
     image: evergreenNunna1,

@@ -45,6 +45,10 @@ async function runFullBuildAndExport() {
     fs.cpSync('public/videos', 'videos', { recursive: true });
     console.log('Copied public/videos -> ./videos');
   }
+  if (fs.existsSync('public/fonts')) {
+    fs.cpSync('public/fonts', 'fonts', { recursive: true });
+    console.log('Copied public/fonts -> ./fonts');
+  }
   if (fs.existsSync('public/favicon.svg')) {
     fs.copyFileSync('public/favicon.svg', 'favicon.svg');
     console.log('Copied public/favicon.svg -> ./favicon.svg');
@@ -75,6 +79,7 @@ async function runFullBuildAndExport() {
     .replaceAll("'/videos/", "'/share-the-file/videos/")
     .replaceAll('poster="videos/', 'poster="/share-the-file/videos/')
     .replaceAll('src="videos/', 'src="/share-the-file/videos/')
+    .replaceAll('url("fonts/', 'url("/share-the-file/fonts/')
     .replaceAll('["/projects/architecture"]', '["/share-the-file/projects/architecture/"]')
     .replaceAll('["/projects/interior"]', '["/share-the-file/projects/interior/"]')
     .replaceAll('["/projects/landscape"]', '["/share-the-file/projects/landscape/"]')

@@ -292,6 +292,7 @@ describe("Project details", () => {
       "rega-prime",
     );
     expect(getProject("mantralayam")?.architectureStyle).toBe("Modern");
+    expect(getProject("evergreen-nunna")?.architectureStyle).toBe("Modern");
   });
 
   it("shows seven distinct Naksthravnam gallery images under landscape category", () => {

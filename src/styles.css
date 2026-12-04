@@ -3636,9 +3636,16 @@ html.sea-pre-lock body {
   mix-blend-mode: screen;
   pointer-events: none;
 }
+@font-face {
+  font-family: "Saved By Zero";
+  src: url("./assets/fonts/saved-by-zero.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 .sea-pre-tag {
   margin-top: clamp(20px, 3vw, 42px);
-  font-family: "Good Times", "GoodTimes", "Oxanium", "DM Sans", system-ui, sans-serif;
+  font-family: "Saved By Zero", "Good Times", "GoodTimes", "Oxanium", "DM Sans", system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(0.95rem, 2.5vw, 2.25rem);
   white-space: nowrap;

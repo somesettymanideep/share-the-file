@@ -53,7 +53,7 @@ export default function SeaPreloader() {
     let tl: gsap.core.Timeline | undefined;
     let cancelled = false;
     const fonts = document.fonts?.load
-      ? Promise.race([document.fonts.load("500 20px Oxanium"), new Promise((r) => setTimeout(r, 1500))])
+      ? Promise.race([document.fonts.load('400 20px "Saved By Zero"'), new Promise((r) => setTimeout(r, 1500))])
       : Promise.resolve();
     fonts.then(() => {
       if (cancelled) return;
