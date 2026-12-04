@@ -59,6 +59,7 @@ function ProjectDetailsPage() {
     <section className="project-information" aria-labelledby="project-information-heading">
       <div><h2 id="project-information-heading">Project Details</h2><p>{project.description}</p></div>
       <dl>{[
+        ["Project", project.title],
         ["Location", project.location],
         ...(project.category === "interior"
           ? [["Area", project.plotSize]]
