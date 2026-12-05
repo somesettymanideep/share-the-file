@@ -117,6 +117,7 @@ async function runFullBuildAndExport() {
     'kishore-jain-duplex',
     'mallikarjun-reddy-interior',
     'matysa-villa',
+    'srinidhi-weekend-homes',
   ];
 
   const routes = [
@@ -242,7 +243,8 @@ async function runFullBuildAndExport() {
           "/projects/chandramouli",
           "/projects/kishore-jain-duplex",
           "/projects/mallikarjun-reddy-interior",
-          "/projects/matysa-villa"
+          "/projects/matysa-villa",
+          "/projects/srinidhi-weekend-homes"
         ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {

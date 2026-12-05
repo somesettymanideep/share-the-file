@@ -101,6 +101,28 @@ import avaniTerracedCourtyard from "@/assets/Terraced Courtyard.png";
 import avaniTropicalDriveway from "@/assets/Tropical Driveway.png";
 import avaniLuxuryDriveway from "@/assets/Luxury Driveway.png";
 import avaniRoyalDriveway from "@/assets/Tropical Luxury Driveway.png";
+import srinidhi1 from "@/assets/avani-interior-fourteen.png";
+import srinidhi2 from "@/assets/avani-interior-eleven.png";
+import srinidhi3 from "@/assets/avani-interior-tweleve.png";
+import srinidhi4 from "@/assets/avani-interior-thirteen.png";
+import srinidhi5 from "@/assets/avani-interior-sixteen.png";
+import srinidhi6 from "@/assets/avani-interior-ten.png";
+import srinidhi7 from "@/assets/avani-interior-fifteen.png";
+import srinidhi8 from "@/assets/avani-interior-one.png";
+import srinidhi9 from "@/assets/avani-interior-two.png";
+import srinidhi10 from "@/assets/avani-interior-nine.png";
+import srinidhi11 from "@/assets/avani-interior-three.jpg";
+import srinidhi12 from "@/assets/avani-interior-six.png";
+import srinidhi13 from "@/assets/avani-interior-seven.png";
+import srinidhi14 from "@/assets/avani-interior-eight.png";
+import srinidhi15 from "@/assets/avani-interior-four.png";
+import srinidhi16 from "@/assets/avani-interior-five.png";
+import srinidhi17 from "@/assets/avani-interior-seventeen.png";
+import srinidhi18 from "@/assets/avani-interior-nineteen.png";
+import srinidhi19 from "@/assets/avani-interior-onne.png";
+import srinidhi20 from "@/assets/avani-interior-dee.png";
+import srinidhi21 from "@/assets/avani-interior-righteen.png";
+import srinidhi22 from "@/assets/avani-interior-twenty.png";
 
 export const SEA_PROJECT_CATEGORIES = ["architecture", "interior", "landscape", "bim"] as const;
 export type SeaProjectCategory = (typeof SEA_PROJECT_CATEGORIES)[number];
@@ -740,6 +762,110 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: matysaVilla5,
         alt: "Matysa Villa entertainment lounge with fluted dark walnut slats, illuminated marble console, and bay window daybed — view 05",
+      },
+    ],
+  },
+  {
+    slug: "srinidhi-weekend-homes",
+    title: "Srinidhi Weekend Homes",
+    caption: "Warm Cane, Timber and Light Crafted for Weekend Living",
+    category: "interior",
+    location: "Vijayawada",
+    plotSize: "7532 sqft",
+    status: "Ongoing",
+    architectureStyle: "Contemporary Luxury",
+    description:
+      "Designed for serene weekend living, this contemporary residence pairs natural woven cane and fluted glass screens with warm timber joinery, a sculptural spiral staircase, sunlit skylights, indoor planted baths, and a terracotta-clad terrace bar lounge.",
+    image: srinidhi1,
+    alt: "Srinidhi Weekend Homes split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase",
+    gallery: [
+      {
+        image: srinidhi1,
+        alt: "Srinidhi Weekend Homes split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase — view 01",
+      },
+      {
+        image: srinidhi2,
+        alt: "Srinidhi Weekend Homes dining room with live-edge teak table, woven rattan pendants, and brick-screened courtyard doors — view 02",
+      },
+      {
+        image: srinidhi3,
+        alt: "Srinidhi Weekend Homes open dining hall and sweeping curved wooden staircase beneath a circular planted skylight — view 03",
+      },
+      {
+        image: srinidhi4,
+        alt: "Srinidhi Weekend Homes oak kitchen with central stone-topped island, rattan coffered ceiling, and bamboo lantern pendants — view 04",
+      },
+      {
+        image: srinidhi5,
+        alt: "Srinidhi Weekend Homes bedroom suite with triple arched cane wall panels, rattan coffered ceiling, and woven pendant lights — view 05",
+      },
+      {
+        image: srinidhi6,
+        alt: "Srinidhi Weekend Homes balcony-facing rattan bedroom opening onto lush green canopy with wicker terrace seating — view 06",
+      },
+      {
+        image: srinidhi7,
+        alt: "Srinidhi Weekend Homes twin-bed suite beneath a rectangular sky-lit ceiling with warm oak wardrobes and terrace balcony — view 07",
+      },
+      {
+        image: srinidhi8,
+        alt: "Srinidhi Weekend Homes skylight twin bedroom with backlit marble display shelves, warm beige cabinetry, and timber media unit — view 08",
+      },
+      {
+        image: srinidhi9,
+        alt: "Srinidhi Weekend Homes textured plaster media wall with backlit stone niche accent and fluted oak credenza — view 09",
+      },
+      {
+        image: srinidhi10,
+        alt: "Srinidhi Weekend Homes twin suite elevation with triptych wave artwork, backlit marble shelves, and woven rattan pendant lamps — view 10",
+      },
+      {
+        image: srinidhi11,
+        alt: "Srinidhi Weekend Homes timber-panelled twin bedroom with sheer linen drapes opening to a landscaped balcony — view 11",
+      },
+      {
+        image: srinidhi12,
+        alt: "Srinidhi Weekend Homes master bedroom with warm backlit wall panels, fluted wood accents, and floor-to-ceiling sheer curtains — view 12",
+      },
+      {
+        image: srinidhi13,
+        alt: "Srinidhi Weekend Homes master suite featuring symmetrical headboard wall, brass-lit ginkgo relief art, and balcony daylight — view 13",
+      },
+      {
+        image: srinidhi14,
+        alt: "Srinidhi Weekend Homes evening master suite perspective with woven rattan table lamp, dark fluted panelling, and garden balcony — view 14",
+      },
+      {
+        image: srinidhi15,
+        alt: "Srinidhi Weekend Homes sunlit bathroom with glass-block light wall, indoor tropical planter bed, pedestal basin, and backlit mirror — view 15",
+      },
+      {
+        image: srinidhi16,
+        alt: "Srinidhi Weekend Homes walk-in rain shower beside glass-block facade and vibrant indoor heliconia and bird-of-paradise planter — view 16",
+      },
+      {
+        image: srinidhi17,
+        alt: "Srinidhi Weekend Homes vanity bath with circular oak-framed mirror, floating timber vanity, glass enclosure, and indoor garden bed — view 17",
+      },
+      {
+        image: srinidhi18,
+        alt: "Srinidhi Weekend Homes rain shower enclosure illuminated through frosted glass blocks with lush indoor foliage and stone vanity — view 18",
+      },
+      {
+        image: srinidhi19,
+        alt: "Srinidhi Weekend Homes rooftop terrace lounge overlooking tree canopy with tan leather armchairs, candlelit tables, and vertical timber screen — view 19",
+      },
+      {
+        image: srinidhi20,
+        alt: "Srinidhi Weekend Homes outdoor terrace bar clad in terracotta tiles beneath a backlit timber-louver pergola and slat backdrop — view 20",
+      },
+      {
+        image: srinidhi21,
+        alt: "Srinidhi Weekend Homes terrace bar seating and carved geometric double doors opening from the outdoor lounge — view 21",
+      },
+      {
+        image: srinidhi22,
+        alt: "Srinidhi Weekend Homes stepped concrete and lush lawn terraces descending beside a stucco courtyard wall and palms — view 22",
       },
     ],
   },

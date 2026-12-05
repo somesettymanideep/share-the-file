@@ -94,12 +94,21 @@ describe("Project details", () => {
     });
   });
 
-  it("excludes Srinidhi Weekend Homes and ensures every published project has a caption", () => {
-    expect(getProject("srinidhi-weekend-homes")).toBeUndefined();
+  it("uses the supplied Srinidhi Weekend Homes project details", () => {
+    expect(getProject("srinidhi-weekend-homes")).toMatchObject({
+      title: "Srinidhi Weekend Homes",
+      category: "interior",
+      location: "Vijayawada",
+      plotSize: "7532 sqft",
+      status: "Ongoing",
+      architectureStyle: "Contemporary Luxury",
+    });
+  });
+
+  it("ensures every published project has a caption", () => {
     for (const project of SEA_PROJECTS) {
       if (project.slug === "sarika-estate") continue;
       expect(project.caption?.trim().length).toBeGreaterThan(0);
-      expect(project.title.toLowerCase()).not.toContain("srinidhi");
     }
   });
 
@@ -248,8 +257,12 @@ describe("Project details", () => {
     expect(getAdjacentProjects("chandramouli").next?.slug).toBe("kishore-jain-duplex");
     expect(getAdjacentProjects("kishore-jain-duplex").next?.slug).toBe("mallikarjun-reddy-interior");
     expect(getAdjacentProjects("mallikarjun-reddy-interior").next?.slug).toBe("matysa-villa");
-    expect(getAdjacentProjects("matysa-villa").next?.slug).toBe("rega-prime");
+    expect(getAdjacentProjects("matysa-villa").next?.slug).toBe("srinidhi-weekend-homes");
+    expect(getAdjacentProjects("srinidhi-weekend-homes").next?.slug).toBe("rega-prime");
     expect(getAdjacentProjects("rega-prime").previous?.slug).toBe(
+      "srinidhi-weekend-homes",
+    );
+    expect(getAdjacentProjects("srinidhi-weekend-homes").previous?.slug).toBe(
       "matysa-villa",
     );
     expect(getAdjacentProjects("matysa-villa").previous?.slug).toBe(
@@ -541,6 +554,22 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(10);
   });
 
+  it("shows twenty-two distinct Srinidhi Weekend Homes gallery images under interior category", () => {
+    const project = getProject("srinidhi-weekend-homes");
+    expect(project).toBeDefined();
+    expect(project).toMatchObject({
+      title: "Srinidhi Weekend Homes",
+      category: "interior",
+    });
+
+    const gallery = getProjectGallery(project!);
+    expect(gallery).toHaveLength(22);
+    expect(gallery[0]?.image).toBe(project?.image);
+    expect(gallery.every((slot) => slot.image !== null)).toBe(true);
+    expect(new Set(gallery.map((slot) => slot.image)).size).toBe(22);
+    expect(new Set(gallery.map((slot) => slot.id)).size).toBe(22);
+  });
+
   it("returns undefined for an unknown project", () => {
     expect(getProject("unknown")).toBeUndefined();
   });
@@ -556,10 +585,10 @@ describe("Project details", () => {
     expect(archProjects.map((p) => p.slug)).toContain("sravya-residence");
     expect(archProjects.map((p) => p.slug)).toContain("mallikarjun-reddy-residence");
     expect(archProjects.map((p) => p.slug)).not.toContain("sarika-estate");
-    expect(getProjectsByCategory()).toHaveLength(21);
+    expect(getProjectsByCategory()).toHaveLength(22);
   });
 
-  it("lists Naksthravnam, Laiton Crafts, Mallikarjun Reddy Landscape, Matysa Villa Landscape, Evergreen Nunna Landscape and AVANI under landscape, Chandramouli under interior, and returns empty list for BIM", () => {
+  it("lists Naksthravnam, Laiton Crafts, Mallikarjun Reddy Landscape, Matysa Villa Landscape, Evergreen Nunna Landscape and AVANI under landscape, Chandramouli and Srinidhi Weekend Homes under interior, and returns empty list for BIM", () => {
     const landscapeProjects = getProjectsByCategory("landscape");
     expect(landscapeProjects).toHaveLength(6);
     expect(landscapeProjects.map((p) => p.slug)).toEqual([
@@ -571,11 +600,12 @@ describe("Project details", () => {
       "avani",
     ]);
     expect(landscapeProjects.map((p) => p.slug)).not.toContain("matysa-villa");
-    expect(getProjectsByCategory("interior")).toHaveLength(4);
+    expect(getProjectsByCategory("interior")).toHaveLength(5);
     expect(getProjectsByCategory("interior")[0]?.slug).toBe("chandramouli");
     expect(getProjectsByCategory("interior")[1]?.slug).toBe("kishore-jain-duplex");
     expect(getProjectsByCategory("interior")[2]?.slug).toBe("mallikarjun-reddy-interior");
     expect(getProjectsByCategory("interior")[3]?.slug).toBe("matysa-villa");
+    expect(getProjectsByCategory("interior")[4]?.slug).toBe("srinidhi-weekend-homes");
     expect(getProjectsByCategory("bim")).toEqual([]);
   });
 
