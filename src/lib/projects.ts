@@ -91,6 +91,16 @@ import matysaVilla2 from "@/assets/matsya-villa-one.png";
 import matysaVilla3 from "@/assets/matysa-villa-four.png";
 import matysaVilla4 from "@/assets/matysa-villa-eight.png";
 import matysaVilla5 from "@/assets/matysa-villa-seven.png";
+import avaniPool from "@/assets/Poolside Garden Retreat.png";
+import avaniFountain from "@/assets/Tropical Garden Fountain.png";
+import avaniLawn from "@/assets/Tropical Garden Lawn.png";
+import avaniPavilion from "@/assets/Garden.png";
+import avaniCorridor from "@/assets/Garden Corridor.png";
+import avaniTerracedGarden from "@/assets/Terraced Garden.png";
+import avaniTerracedCourtyard from "@/assets/Terraced Courtyard.png";
+import avaniTropicalDriveway from "@/assets/Tropical Driveway.png";
+import avaniLuxuryDriveway from "@/assets/Luxury Driveway.png";
+import avaniRoyalDriveway from "@/assets/Tropical Luxury Driveway.png";
 
 export const SEA_PROJECT_CATEGORIES = ["architecture", "interior", "landscape", "bim"] as const;
 export type SeaProjectCategory = (typeof SEA_PROJECT_CATEGORIES)[number];
@@ -554,6 +564,59 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: evergreenNunnaLandscape8,
         alt: "Evergreen Nunna waterfront deck with twin timber pergolas, stone stepped ghats descending to the water, and central palm planter — view 10",
+      },
+    ],
+  },
+  {
+    slug: "avani",
+    title: "AVANI",
+    caption: "Tropical Calm, Structured in Stone and Canopy",
+    category: "landscape",
+    architectureStyle: "Tropical Estate Landscape",
+    description:
+      "Framed by flowering jacaranda and royal palms, layered lawns, stepped concrete terraces, an overflowing stone fountain court, and a timber-decked poolside retreat create a tranquil tropical estate garden.",
+    image: avaniPool,
+    alt: "AVANI poolside garden retreat with timber deck, flowering gulmohar tree, royal palms, and tropical border plantings",
+    gallery: [
+      {
+        image: avaniPool,
+        alt: "AVANI poolside garden retreat with timber deck, flowering gulmohar tree, royal palms, and tropical border plantings — view 01",
+      },
+      {
+        image: avaniFountain,
+        alt: "AVANI paved circular plaza centered on a granite overflowing jet fountain framed by jacaranda blossoms and royal palms — view 02",
+      },
+      {
+        image: avaniLawn,
+        alt: "AVANI expansive emerald garden lawn looking across palm columns and flowering canopy toward an illuminated bronze screen pavilion — view 03",
+      },
+      {
+        image: avaniPavilion,
+        alt: "AVANI timber-soffit outdoor pavilion flanked by purple jacaranda trees, lantern columns, and tropical lawn borders — view 04",
+      },
+      {
+        image: avaniCorridor,
+        alt: "AVANI twilight stepping-stone garden path lined with illuminated geometric lattice light pillars and tropical foliage — view 05",
+      },
+      {
+        image: avaniTerracedGarden,
+        alt: "AVANI stepped grey stone and grass garden terraces rising toward heliconia, foxtail palms, and stucco garden walls — view 06",
+      },
+      {
+        image: avaniTerracedCourtyard,
+        alt: "AVANI cantilevered stucco terrace overlooking stepped grass treads, perforated wood screen, and tropical beds — view 07",
+      },
+      {
+        image: avaniTropicalDriveway,
+        alt: "AVANI stone-paved motor court bordered by tall illuminated light towers, palm groves, and timber-lined portico — view 08",
+      },
+      {
+        image: avaniLuxuryDriveway,
+        alt: "AVANI cobblestone arrival court bordered by red ginger blooms, royal palms, and minimalist bollard lighting at sunset — view 09",
+      },
+      {
+        image: avaniRoyalDriveway,
+        alt: "AVANI cobblestone estate driveway looking through royal palms toward the timber-soffit entrance canopy and purple jacaranda trees — view 10",
       },
     ],
   },
