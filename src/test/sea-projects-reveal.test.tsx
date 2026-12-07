@@ -108,4 +108,38 @@ describe("SeaProjects image reveal", () => {
       unmount();
     }
   });
+
+  it("renders projects one per row in sequential order on mobile viewports for architecture, interior, and landscape", async () => {
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: query.includes("max-width: 767px"),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => {},
+      }),
+    });
+
+    try {
+      for (const category of ["architecture", "interior", "landscape"] as const) {
+        createdTimelines.length = 0;
+        const { container, unmount } = render(<SeaProjects category={category} />);
+        const gallery = container.querySelector(".sea-projects-gallery");
+        expect(gallery?.children).toHaveLength(1);
+        expect(createdTimelines.length).toBeGreaterThan(0);
+        expect(createdTimelines.every((tl) => tl.scrollTrigger?.start === "top 90%")).toBe(true);
+        unmount();
+      }
+    } finally {
+      Object.defineProperty(window, "matchMedia", {
+        writable: true,
+        value: originalMatchMedia,
+      });
+    }
+  });
 });

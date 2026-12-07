@@ -2341,20 +2341,20 @@ html.lenis, html.lenis body { height: auto; }
   .sea-projects-hero { padding-top: calc(var(--sea-header-height) + 24px); }
   .sea-projects-heading { font-size: clamp(26px, 7.5vw, 42px); line-height: 1.12; }
   .sea-projects-intro { padding-bottom: 36px; }
-  .sea-projects-scroll { min-height: 260vh; margin-top: 40px; margin-bottom: 56px; }
-  .sea-projects-sticky { padding: calc(var(--sea-header-height) + 16px) 3% 48px; }
-  .sea-projects-gallery { gap: 10px; }
-  .sea-projects-gallery > * { gap: 10px; }
-  .sea-projects-tile { border-radius: 9px; }
-  .sea-projects-tile figcaption { font-size: 12px; padding: 24px 10px 8px; letter-spacing: 0.03em; }
+  .sea-projects-scroll { min-height: auto; height: auto !important; margin-top: 28px; margin-bottom: 48px; }
+  .sea-projects-sticky { position: static; min-height: auto; padding: 0 4% 24px; overflow: visible !important; }
+  .sea-projects-gallery { grid-template-columns: 1fr; gap: 16px; }
+  .sea-projects-gallery > * { gap: 16px; }
+  .sea-projects-tile { border-radius: 12px; }
+  .sea-projects-tile figcaption { font-size: 15px; padding: 28px 14px 12px; letter-spacing: 0.04em; }
   .sea-projects-lede { font-size: 17px; margin-top: 20px; }
   .sea-projects-hero-banner {
-    min-height: 300px;
-    height: clamp(280px, 68vw, 360px);
-    padding: calc(var(--sea-header-height) + 24px) 16px 36px;
+    min-height: 150px;
+    height: 150px;
+    padding: calc(var(--sea-header-height) + 6px) 14px 10px;
   }
-  .sea-projects-hero-banner-content { padding: 0 12px; }
-  .sea-projects-hero-banner-title { font-size: clamp(1.5rem, 6.2vw, 2.4rem); line-height: 1.1; }
+  .sea-projects-hero-banner-content { padding: 0 8px; }
+  .sea-projects-hero-banner-title { font-size: clamp(1rem, 4.3vw, 1.4rem); line-height: 1.08; }
 }
 
 /* BIM Services page layout scoped under .sea-projects */
@@ -3244,6 +3244,35 @@ html.lenis, html.lenis body { height: auto; }
   }
   .sea-projects .sea-bim2-cta-btn {
     justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .sea-projects .sea-bim2-services-header {
+    gap: 12px;
+  }
+  .sea-projects .sea-bim2-services-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  .sea-projects .sea-bim2-service-card {
+    flex: initial;
+    min-width: 0;
+  }
+  .sea-projects .sea-bim2-service-head {
+    padding: 12px 10px 6px;
+  }
+  .sea-projects .sea-bim2-service-num {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .sea-projects .sea-bim2-service-head h3 {
+    font-size: 0.82rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -4944,6 +4973,15 @@ html.sea-pre-lock body {
 }
 
 @media (max-width: 768px) {
+  .careers-hero {
+    min-height: 150px;
+    height: 150px;
+    padding: calc(var(--sea-header-height) + 6px) 14px 10px;
+  }
+  .careers-hero-title {
+    font-size: clamp(1.1rem, 4.8vw, 1.5rem);
+    line-height: 1.08;
+  }
   .careers-field-grid {
     grid-template-columns: 1fr;
   }

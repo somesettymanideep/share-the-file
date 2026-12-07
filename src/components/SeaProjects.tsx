@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -36,7 +36,19 @@ const SEA_PROJECT_FOOTER_HEADINGS: Record<SeaProjectCategory, ReactNode> = {
 
 export default function SeaProjects({ category }: { category?: SeaProjectCategory }) {
   const projects = getProjectsByCategory(category);
-  const cols = [0, 1, 2].map((column) => projects.filter((_, index) => index % 3 === column));
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const cols = isMobile
+    ? [projects]
+    : [0, 1, 2].map((column) => projects.filter((_, index) => index % 3 === column));
   const [line1, line2] = category
     ? SEA_PROJECT_CATEGORY_HEADING_LINES[category]
     : ["The Art of", "Architecture"];
@@ -59,7 +71,7 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
           const img = figure.querySelector("img");
           const tl = gsap.timeline({
             defaults: { ease: "power3.out" },
-            delay: (index % 3) * 0.08,
+            delay: isMobile ? 0 : (index % 3) * 0.08,
             scrollTrigger: {
               trigger: figure,
               start: "top 90%",
@@ -97,7 +109,7 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
       window.removeEventListener("load", refresh);
       mm.revert();
     };
-  }, [category]);
+  }, [category, isMobile]);
 
   const footerHeading = category ? (
     SEA_PROJECT_FOOTER_HEADINGS[category]
@@ -184,8 +196,8 @@ export default function SeaProjects({ category }: { category?: SeaProjectCategor
               {cols.map((col, colIndex) => (
                 <GalleryCol
                   key={colIndex}
-                  yRange={COL_Y_RANGES[colIndex] ?? ["0%", "0%"]}
-                  className={colIndex === 1 ? "sea-projects-col-mid" : undefined}
+                  yRange={isMobile ? ["0%", "0%"] : (COL_Y_RANGES[colIndex] ?? ["0%", "0%"])}
+                  className={!isMobile && colIndex === 1 ? "sea-projects-col-mid" : undefined}
                 >
                   {col.map((project) => (
                     <Link className="sea-projects-tile" key={project.slug} to="/projects/$slug" params={{ slug: project.slug }} aria-label={`View ${project.title}`}><figure>

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import SeaBimCopy from "@/components/SeaBimCopy";
@@ -120,5 +122,13 @@ describe("Projects BIM Copy page", () => {
     expect(within(whyFrame).getByAltText("4D construction scheduling for cost-effective and timely project execution")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Client-centric approach with scalable BIM solutions" }));
     expect(within(whyFrame).getByAltText("Client-centric scalable 3D architectural BIM model")).toBeInTheDocument();
+  });
+
+  it("sets BIM Services to a two-column grid and subpage banners to 150px on mobile viewports", () => {
+    const stylesCss = fs.readFileSync(path.resolve("src/styles.css"), "utf-8");
+
+    expect(stylesCss).toMatch(/\.sea-projects-hero-banner\s*\{\s*min-height:\s*150px;\s*height:\s*150px;/);
+    expect(stylesCss).toMatch(/\.careers-hero\s*\{\s*min-height:\s*150px;\s*height:\s*150px;/);
+    expect(stylesCss).toMatch(/\.sea-projects \.sea-bim2-services-rail\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/);
   });
 });
