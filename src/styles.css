@@ -1129,18 +1129,34 @@ html.lenis, html.lenis body { height: auto; }
   .sea-people .people-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
 }
 @media (max-width: 767px) {
-  .sea-people .people-testimonials, .sea-people .people-team { padding: 64px 7%; }
+  .sea-people .people-testimonials, .sea-people .people-team { padding: 56px 5%; }
   .sea-people .people-heading h2 { font-size: 38px; }
-  .sea-people .people-testimonials-heading h2, .sea-people .people-team-heading h2 { font-size: 44px; }
-  .sea-people .people-heading { margin-bottom: 32px; }
+  .sea-people .people-testimonials-heading h2, .sea-people .people-team-heading h2 { font-size: clamp(32px, 9.5vw, 44px); }
+  .sea-people .people-heading { margin-bottom: 28px; }
   .sea-people .people-heading p { font-size: 14px; }
   .sea-people .people-testimonial-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .sea-people .people-testimonial-card { padding: 12px; gap: 14px; }
-  .sea-people .people-testimonial-portrait { min-height: 320px; }
-  .sea-people blockquote { font-size: 15px; }
+  .sea-people .people-testimonial-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 16px;
+  }
+  .sea-people .people-testimonial-portrait {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    max-height: 280px;
+  }
+  .sea-people .people-testimonial-portrait img { object-position: center 20%; }
+  .sea-people .people-quote-content { padding: 0; }
+  .sea-people .people-quote-mark { width: 34px; height: 34px; }
+  .sea-people blockquote { font-size: 15px; margin: 8px 0 16px; }
+  .sea-people .people-client::before { width: 56px; margin-bottom: 12px; }
   .sea-people .people-client h3 { font-size: 16px; }
-  .sea-people .people-client p { font-size: 12px; }
-  .sea-people .people-carousel-controls { gap: 10px; }
+  .sea-people .people-client p { font-size: 13px; }
+  .sea-people .people-carousel-controls { gap: 12px; margin-top: 28px; }
+  .sea-people .people-arrow { width: 40px; height: 40px; }
+  .sea-people .people-pagination { gap: 4px; }
+  .sea-people .people-page-dot { width: 24px; height: 32px; }
+  .sea-people .people-page-dot span { width: 10px; height: 10px; }
   .sea-people .people-team-heading { flex-direction: column; align-items: flex-start; }
   .sea-people .people-team-grid { gap: 28px 16px; }
   .sea-people .people-member-info h3 { font-size: 15px; }

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SeaPeopleSections from "@/components/SeaPeopleSections";
@@ -45,5 +47,12 @@ describe("testimonial playback", () => {
     fireEvent.blur(next, { relatedTarget: document.body });
     advance();
     expect(screen.getByRole("button", { name: "Show testimonial 2" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("stacks testimonial card portrait above quote on mobile viewports", () => {
+    const stylesCss = fs.readFileSync(path.resolve("src/styles.css"), "utf-8");
+
+    expect(stylesCss).toMatch(/\.sea-people \.people-testimonial-card\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/);
+    expect(stylesCss).toMatch(/\.sea-people \.people-testimonial-portrait\s*\{\s*min-height:\s*0;\s*aspect-ratio:\s*4 \/ 3;/);
   });
 });

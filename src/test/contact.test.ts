@@ -22,6 +22,7 @@ describe("Contact enquiries", () => {
       "laiton-crafts",
       "evergreen-nunna-landscape",
       "kishore-jain-duplex",
+      "srinidhi-weekend-homes",
     ]);
   });
   it("shows the Vijayawada branch at the client-supplied address", () => {
