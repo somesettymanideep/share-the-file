@@ -132,7 +132,7 @@ describe("SeaProjects image reveal", () => {
         const gallery = container.querySelector(".sea-projects-gallery");
         expect(gallery?.children).toHaveLength(1);
         expect(createdTimelines.length).toBeGreaterThan(0);
-        expect(createdTimelines.every((tl) => tl.scrollTrigger?.start === "top 90%")).toBe(true);
+        expect(createdTimelines.every((tl) => tl.scrollTrigger?.["start"] === "top 90%")).toBe(true);
         unmount();
       }
     } finally {
