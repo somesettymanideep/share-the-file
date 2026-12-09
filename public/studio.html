@@ -219,7 +219,7 @@ tl.fromTo(word,{opacity:0,y:16},{opacity:1,y:0,duration:.8,ease:"power3.out"},0)
 <h2 id="about-h" class="rv">Who We Are</h2></div><div>
 <p class="lead rv" style="--d:.15s">We don't believe in a signature style. We believe in finding the right expression for every project. SEAIPL is a multidisciplinary design studio driven by curiosity, experimentation and the freedom to think beyond established conventions.</p>
 <p class="body rv" style="--d:.25s">We bring together architecture, interiors and visual thinking to create spaces with individuality, character and a strong sense of purpose. For us, eclecticism isn't a style. It's a way of seeing possibilities.</p>
-<div class="stats rv" style="--d:.35s"><div><b data-count="140">140</b><span>Projects completed</span></div><div><b data-count="22">22</b><span>Years of practice</span></div><div><b data-count="14">14</b><span>Countries served</span></div></div>
+<div class="stats rv" style="--d:.35s"><div><b data-count="140">140</b><span>Projects completed</span></div><div><b data-count="22">22</b><span>Years of practice</span></div><div><b data-count="4" data-pad="2">04</b><span>Countries served</span></div></div>
 </div></div></section>
 <section id="globe" aria-label="Architecture video showcase"><div class="stage2"><video muted loop playsinline preload="auto" aria-hidden="true" src="videos/portofilo.mp4"></video><div class="shadeg"></div><div class="track"><h2 class="txt"></h2></div></div></section>
 
@@ -322,9 +322,9 @@ function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href");if(id==="#"){e.preventDefault();l.scrollTo(0,{duration:1.4});return}var t=document.querySelector(id);if(!t)return;e.preventDefault();l.scrollTo(t,{duration:1.4})})})()</script>
 <script>(function(){var st=document.querySelector("#about .stats");if(!st)return;var els=[].slice.call(st.querySelectorAll("b"));
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-els.forEach(function(b){b.textContent="0"});
+els.forEach(function(b){b.textContent=b.dataset.pad?"0".repeat(+b.dataset.pad):"0"});
 new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now(),D=1800;
-function f(t){var p=Math.min(1,(t-t0)/D),k=1-Math.pow(1-p,3);els.forEach(function(b){b.textContent=Math.round(+b.dataset.count*k)});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.6}).observe(st)})()</script>
+function f(t){var p=Math.min(1,(t-t0)/D),k=1-Math.pow(1-p,3);els.forEach(function(b){var v=Math.round(+b.dataset.count*k);b.textContent=b.dataset.pad?String(v).padStart(+b.dataset.pad,"0"):v});if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.6}).observe(st)})()</script>
 <script>(function(){var g=document.getElementById("globe"),v=g.querySelector("video"),t=g.querySelector(".txt"),raf=0;
 function loop(){if(t)t.classList.toggle("vis",v.currentTime<5);raf=requestAnimationFrame(loop)}
 if(t)t.classList.add("vis");

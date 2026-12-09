@@ -10,43 +10,60 @@ afterEach(cleanup);
 const selectedStates = () => screen.getAllByRole("button").filter(element => element.hasAttribute("data-region-index") && element.getAttribute("aria-pressed") === "true").map(element => element.getAttribute("aria-label")).sort();
 
 describe("Contact presence map", () => {
-  it("defaults to Telangana without opening the head office tooltip", () => {
+  it("defaults to highlighting all three office states without opening a pin tooltip", () => {
     render(<ContactLocations />);
-    expect(selectedStates()).toEqual(["Telangana"]);
+    expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka", "Telangana"]);
     expect(screen.queryByRole("status")).toBeNull();
   });
-  it("highlights both branch states and clears any existing tooltip when switching tabs", () => {
+
+  it("shows Our Locations without Branches or Projects tabs and displays all three office addresses", () => {
     render(<ContactLocations />);
+    expect(screen.getByRole("tab", { name: "Our Locations" })).toBeTruthy();
+    expect(screen.queryByRole("tab", { name: "Head Office" })).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Branches" })).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Projects" })).toBeNull();
+
+    expect(screen.getByText(/Begumpet Main Road, Hyderabad/)).toBeTruthy();
+    expect(screen.getByText(/BENZ Circle, Vijayawada/)).toBeTruthy();
+    expect(screen.getByText(/Dummy Address — Bangalore, Karnataka/)).toBeTruthy();
+  });
+
+  it("highlights a pin when clicking its office card and restores all office states on Our Locations click without opening a tooltip", () => {
+    render(<ContactLocations />);
+    const vijayawadaCardButton = screen.getByRole("button", { name: /Vijayawada Branch.*BENZ Circle/ });
+    const vijayawadaPin = screen.getByRole("button", { name: "Vijayawada Branch, Vijayawada, Andhra Pradesh" });
+    fireEvent.click(vijayawadaCardButton);
+    expect(vijayawadaCardButton.getAttribute("aria-pressed")).toBe("true");
+    expect(vijayawadaPin.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.queryByRole("status")).toBeNull();
+
     fireEvent.mouseEnter(screen.getByRole("button", { name: "Corporate Office, Hyderabad, Telangana" }));
     expect(screen.getByRole("status").textContent).toContain("Hyderabad");
-    fireEvent.click(screen.getByRole("tab", { name: "Branches" }));
-    expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka"]);
+
+    fireEvent.click(screen.getByRole("tab", { name: "Our Locations" }));
+    expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka", "Telangana"]);
     expect(screen.queryByRole("status")).toBeNull();
   });
-  it("omits the projects tab and restores Telangana when switching back to Head Office", () => {
+
+  it.each([
+    ["Corporate Office, Hyderabad, Telangana", "Hyderabad"],
+    ["Vijayawada Branch, Vijayawada, Andhra Pradesh", "Vijayawada"],
+    ["Bangalore Branch, Bangalore, Karnataka", "Bangalore"],
+  ])("shows %s pin details only during hover or keyboard focus", (pinLabel, expectedCity) => {
     render(<ContactLocations />);
-    expect(screen.queryByRole("tab", { name: "Projects" })).toBeNull();
-    fireEvent.click(screen.getByRole("tab", { name: "Branches" }));
-    expect(selectedStates()).toEqual(["Andhra Pradesh", "Karnataka"]);
+    const pin = screen.getByRole("button", { name: pinLabel });
     expect(screen.queryByRole("status")).toBeNull();
-    fireEvent.click(screen.getByRole("tab", { name: "Head Office" }));
-    expect(selectedStates()).toEqual(["Telangana"]);
-    expect(screen.queryByRole("status")).toBeNull();
-  });
-  it.each(["Head Office", "Branches"])("shows %s pin details only during hover or keyboard focus", tab => {
-    render(<ContactLocations />);
-    fireEvent.click(screen.getByRole("tab", { name: tab }));
-    const pin = document.querySelector(".contact-pin");
-    if (!pin) throw new Error("Expected a confirmed location pin");
-    expect(screen.queryByRole("status")).toBeNull();
+
     fireEvent.mouseEnter(pin);
-    expect(screen.getByRole("status").textContent).toContain(tab === "Head Office" ? "Hyderabad" : "Vijayawada");
+    expect(screen.getByRole("status").textContent).toContain(expectedCity);
     fireEvent.mouseLeave(pin);
     expect(screen.queryByRole("status")).toBeNull();
+
     fireEvent.click(pin);
     expect(screen.queryByRole("status")).toBeNull();
+
     fireEvent.focus(pin);
-    expect(screen.getByRole("status")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain(expectedCity);
     fireEvent.blur(pin);
     expect(screen.queryByRole("status")).toBeNull();
   });

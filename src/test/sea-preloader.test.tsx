@@ -47,5 +47,6 @@ describe("SeaPreloader Saved By Zero font", () => {
     expect(studioHtml).toContain('#pre .pre-tag{margin-top:clamp(20px,3vw,42px);font-family:"Saved By Zero"');
     expect(stylesCss).toContain('font-family: "Saved By Zero";');
     expect(stylesCss).toContain('font-family: "Saved By Zero", "Good Times"');
+    expect(stylesCss).toMatch(/\.sea-about \.history-logo-caption\s*\{[^}]*font-family:\s*"Saved By Zero"/);
   });
 });

@@ -2,6 +2,9 @@ import sarika from "@/assets/sea-project-sarika-estate.jpg";
 import mantralayam1 from "@/assets/sea-project-mantralayam-01.webp";
 import mantralayam2 from "@/assets/sea-project-mantralayam-02.webp";
 import mantralayam3 from "@/assets/sea-project-mantralayam-03.webp";
+import mantralayam4 from "@/assets/uvb-conventions-siteone.jpeg";
+import mantralayam5 from "@/assets/uvb-conventions-sitetwo.jpeg";
+import mantralayam6 from "@/assets/uvb-conventions-sitethree.jpeg";
 import sindhuraHospitalFront from "@/assets/Sindhura-hospital-one.png";
 import sindhuraHospitalDome from "@/assets/Sindhura-hospital-two.png";
 import sindhuraHospitalAerial from "@/assets/sindhura-hospital-four.png";
@@ -13,6 +16,10 @@ import kishoreJain1 from "@/assets/sea-project-kishore-jain-kms-infra-01.png";
 import kishoreJain2 from "@/assets/sea-project-kishore-jain-kms-infra-02.png";
 import kishoreJain3 from "@/assets/sea-project-kishore-jain-kms-infra-03.png";
 import kishoreJain4 from "@/assets/sea-project-kishore-jain-kms-infra-04.png";
+import kishoreJain5 from "@/assets/Siddhashila-five.png";
+import kishoreJain6 from "@/assets/Siddhashila-six.png";
+import kishoreJain7 from "@/assets/Siddhashila-seven.png";
+import kishoreJain8 from "@/assets/Siddhashila-eight.png";
 import regaPrimeOne from "@/assets/Rega-prime-one.png";
 import regaPrimeTwo from "@/assets/Rega-prime-two.png";
 import regaPrimeThree from "@/assets/Rega-prime-three.png";
@@ -26,6 +33,9 @@ import naksthravnam7 from "@/assets/Naksthravnam-seven.webp";
 import chandramouliArchMain from "@/assets/chandramouli-arch-main.jpg";
 import chandramouliArchOne from "@/assets/chandramouli-arch-one.jpg";
 import chandramouliArchThree from "@/assets/chandramouli-arch-three.png";
+import chandramouliArchSiteOne from "@/assets/chnadramouli-siteone.JPG";
+import chandramouliArchSiteTwo from "@/assets/chnadramouli-sitetwo.JPG";
+import chandramouliArchSiteFive from "@/assets/chnadramouli-sitefive.png";
 import chandramouli1 from "@/assets/sea-project-chandramouli-01.jpg";
 import chandramouli2 from "@/assets/sea-project-chandramouli-02.jpg";
 import chandramouli3 from "@/assets/sea-project-chandramouli-03.jpg";
@@ -58,6 +68,7 @@ import sravyaResidence1 from "@/assets/sravya-three.png";
 import sravyaResidence2 from "@/assets/sravya-one.png";
 import mallikarjunReddy1 from "@/assets/malikarjun-reddy-one.png";
 import mallikarjunReddy2 from "@/assets/malikarjun-reddy-two.png";
+import mallikarjunReddy3 from "@/assets/Mallikarjun-reddy-site.png";
 import mallikarjunInterior1 from "@/assets/malikarjun-reddy-interior.png";
 import mallikarjunInterior2 from "@/assets/malikarjun-reddy-interior-two.png";
 import mallikarjunInterior3 from "@/assets/malikarjun-reddy-interior-three.png";
@@ -73,6 +84,7 @@ import evergreenNunna2 from "@/assets/Nunna-architecture-two.png";
 import evergreenNunna3 from "@/assets/Nunna-architecture-three.png";
 import evergreenNunna4 from "@/assets/Nunna-architecture-four.png";
 import evergreenNunna5 from "@/assets/Nunna-architecture-five.png";
+import evergreenNunna6 from "@/assets/evergreen-nunna-arch-last.png";
 import matysaLandscape1 from "@/assets/matysa-landscape-main.png";
 import matysaLandscape2 from "@/assets/matysa-landscape-two.png";
 import matysaLandscape3 from "@/assets/matysa-landscape-three.png";
@@ -123,6 +135,46 @@ import srinidhi19 from "@/assets/avani-interior-onne.png";
 import srinidhi20 from "@/assets/avani-interior-dee.png";
 import srinidhi21 from "@/assets/avani-interior-righteen.png";
 import srinidhi22 from "@/assets/avani-interior-twenty.png";
+import manjunathInt1 from "@/assets/manjunath-interiorstwo.png";
+import manjunathInt2 from "@/assets/manjunath-interiorsthree.png";
+import manjunathInt3 from "@/assets/manjunath-interiorsseven.png";
+import manjunathInt4 from "@/assets/manjunath-interiorsone (6).png";
+import manjunathInt5 from "@/assets/manjunath-interiorsone (5).png";
+import manjunathInt6 from "@/assets/manjunath-interiorsone (4).png";
+import manjunathInt7 from "@/assets/manjunath-interiorsone (3).png";
+import manjunathInt8 from "@/assets/manjunath-interiorsone (2).png";
+import manjunathInt9 from "@/assets/manjunath-interiorsone (1).png";
+import manjunathInt10 from "@/assets/manjunath-interiorsnine.png";
+import manjunathInt11 from "@/assets/manjunath-interiorsix.png";
+import manjunathInt12 from "@/assets/manjunath-interiorsgour.png";
+import manjunathInt13 from "@/assets/manjunath-interiorsfive.png";
+import manjunathInt14 from "@/assets/manjunath-interiorseight.png";
+import pavani1 from "@/assets/pavani-resisdance.png";
+import pavani2 from "@/assets/pavani-resisdancetwo.png";
+import pavani3 from "@/assets/pavani-resisdancethree.png";
+import pavani4 from "@/assets/pavani-resisdancefour.png";
+import pavani5 from "@/assets/pavani-resisdancefive.png";
+import pavani7 from "@/assets/pavani-resisdanceseven.png";
+import pavani8 from "@/assets/pavani-resisdanceeight.png";
+import pavani9 from "@/assets/pavani-resisdancenine.png";
+import pavani10 from "@/assets/pavani-resisdanceten.png";
+import pavani11 from "@/assets/pavani-resisdance-eleven.png";
+import pavani13 from "@/assets/pavani-residance-interiors-thirteen.png";
+import sweetStories1 from "@/assets/sweet-stories-interiors-one.png";
+import sweetStories2 from "@/assets/sweet-stories-interiors-two.png";
+import sweetStories3 from "@/assets/sweet-stories-interiors-three.png";
+import sweetStories4 from "@/assets/sweet-stories-interiors-four.png";
+import sweetStories6 from "@/assets/sweet-stories-interiors-six.png";
+import sweetStories7 from "@/assets/sweet-stories-interiors-seven.png";
+import sweetStories9 from "@/assets/sweet-stories-interiors-nine.png";
+import sweetStories10 from "@/assets/sweet-stories-interiors-ten.png";
+import sweetStories11 from "@/assets/sweet-stories-interiors-eleven.png";
+import sweetStories12 from "@/assets/sweet-stories-interiors-tweleve.png";
+import sweetStories13 from "@/assets/sweet-stories-interiors-thirteen.png";
+import sweetStories14 from "@/assets/sweet-stories-interiors-gourteen.png";
+import sweetStories15 from "@/assets/sweet-stories-interiors-fifteen.png";
+import sweetStories16 from "@/assets/sweet-stories-interiors-sixteen.png";
+import sweetStories17 from "@/assets/sweet-stories-interiors-seventeen.png";
 
 export const SEA_PROJECT_CATEGORIES = ["architecture", "interior", "landscape", "bim"] as const;
 export type SeaProjectCategory = (typeof SEA_PROJECT_CATEGORIES)[number];
@@ -214,6 +266,9 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: mantralayam1, alt: "Mantralayam building front elevation — day view 01" },
       { image: mantralayam2, alt: "Mantralayam building front elevation — night view 02" },
       { image: mantralayam3, alt: "Mantralayam corner perspective with streetscape — night view 03" },
+      { image: mantralayam4, alt: "UVB Conventions site front progress showing steel frame and lower-level masonry — view 04" },
+      { image: mantralayam5, alt: "UVB Conventions side construction progress with structural steel frame, masonry, and crane — view 05" },
+      { image: mantralayam6, alt: "UVB Conventions wide site perspective showing multi-storey structural steel erection — view 06" },
     ],
   },
   {
@@ -287,6 +342,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: kishoreJain2, alt: "Kishore Jain KMS Infra stepped balconies with cascading flora and bougainvillea — view 02" },
       { image: kishoreJain3, alt: "Kishore Jain KMS Infra twin residential towers with connecting skybridges and wind turbines — view 03" },
       { image: kishoreJain4, alt: "Kishore Jain KMS Infra corner upward perspective of biophilic undulating balconies — view 04" },
+      { image: kishoreJain5, alt: "Siddhashila curving planted concrete balconies with timber soffits and waterfront perspective — view 05" },
+      { image: kishoreJain6, alt: "Siddhashila illuminated evening facade with five rounded penthouse frames and cascading greenery — view 06" },
+      { image: kishoreJain7, alt: "Siddhashila landscaped jogging promenade with outdoor calisthenics rig, play zone, and boundary wall — view 07" },
+      { image: kishoreJain8, alt: "Siddhashila sculptural parametric undulating timber-slat water wall with cascading fountains — view 08" },
     ],
   },
   {
@@ -337,6 +396,10 @@ export const SEA_PROJECTS: SeaProject[] = [
         image: mallikarjunReddy2,
         alt: "Mallikarjun Reddy Residence dual daytime and night illumination architectural elevation — view 02",
       },
+      {
+        image: mallikarjunReddy3,
+        alt: "Mallikarjun Reddy Residence site progress showing plastered neoclassical facade with fluted pilasters and central arch — view 03",
+      },
     ],
   },
   {
@@ -365,6 +428,18 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: chandramouliArchThree,
         alt: "Chandramouli residence arrival perspective framed by palm trees, cobblestone driveway, and brick jali screen — view 03",
+      },
+      {
+        image: chandramouliArchSiteOne,
+        alt: "Chandramouli Residence site progress showing completed red brick facade, full-height perforated jali screen, and circular opening — view 04",
+      },
+      {
+        image: chandramouliArchSiteTwo,
+        alt: "Chandramouli Residence site entrance with sculptural concentric metal gate and brick piers framing the jali facade — view 05",
+      },
+      {
+        image: chandramouliArchSiteFive,
+        alt: "Chandramouli Residence three-panel site progress collage showing corridor, brick shaft with colored niches, and double-height jali foyer — view 06",
       },
     ],
   },
@@ -426,6 +501,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: evergreenNunna5,
         alt: "Evergreen Nunna side perspective showcasing curving cantilevered concrete wings on sculptural flaring columns and vertical louver fins — view 05",
+      },
+      {
+        image: evergreenNunna6,
+        alt: "Evergreen Nunna villa front elevation comparison showing day and dusk views of the gabled brick and concrete facade with planted balcony — view 06",
       },
     ],
   },
@@ -507,7 +586,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "matysa-villa-landscape",
-    title: "Matysa Villa",
+    title: "Verdant House",
     caption: "The Allure of Outdoor Living",
     category: "landscape",
     location: "Gadwal, Telangana",
@@ -731,7 +810,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "matysa-villa",
-    title: "Matysa Villa",
+    title: "Verdant House",
     caption: "Spaces shaped by textures, lighting, and detail",
     category: "interior",
     location: "Gadwal, Telangana",
@@ -767,7 +846,7 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "srinidhi-weekend-homes",
-    title: "Srinidhi Weekend Homes",
+    title: "AVANI",
     caption: "Warm Cane, Timber and Light Crafted for Weekend Living",
     category: "interior",
     location: "Vijayawada",
@@ -777,95 +856,291 @@ export const SEA_PROJECTS: SeaProject[] = [
     description:
       "Designed for serene weekend living, this contemporary residence pairs natural woven cane and fluted glass screens with warm timber joinery, a sculptural spiral staircase, sunlit skylights, indoor planted baths, and a terracotta-clad terrace bar lounge.",
     image: srinidhi1,
-    alt: "Srinidhi Weekend Homes split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase",
+    alt: "AVANI split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase",
     gallery: [
       {
         image: srinidhi1,
-        alt: "Srinidhi Weekend Homes split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase — view 01",
+        alt: "AVANI split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase — view 01",
       },
       {
         image: srinidhi2,
-        alt: "Srinidhi Weekend Homes dining room with live-edge teak table, woven rattan pendants, and brick-screened courtyard doors — view 02",
+        alt: "AVANI dining room with live-edge teak table, woven rattan pendants, and brick-screened courtyard doors — view 02",
       },
       {
         image: srinidhi3,
-        alt: "Srinidhi Weekend Homes open dining hall and sweeping curved wooden staircase beneath a circular planted skylight — view 03",
+        alt: "AVANI open dining hall and sweeping curved wooden staircase beneath a circular planted skylight — view 03",
       },
       {
         image: srinidhi4,
-        alt: "Srinidhi Weekend Homes oak kitchen with central stone-topped island, rattan coffered ceiling, and bamboo lantern pendants — view 04",
+        alt: "AVANI oak kitchen with central stone-topped island, rattan coffered ceiling, and bamboo lantern pendants — view 04",
       },
       {
         image: srinidhi5,
-        alt: "Srinidhi Weekend Homes bedroom suite with triple arched cane wall panels, rattan coffered ceiling, and woven pendant lights — view 05",
+        alt: "AVANI bedroom suite with triple arched cane wall panels, rattan coffered ceiling, and woven pendant lights — view 05",
       },
       {
         image: srinidhi6,
-        alt: "Srinidhi Weekend Homes balcony-facing rattan bedroom opening onto lush green canopy with wicker terrace seating — view 06",
+        alt: "AVANI balcony-facing rattan bedroom opening onto lush green canopy with wicker terrace seating — view 06",
       },
       {
         image: srinidhi7,
-        alt: "Srinidhi Weekend Homes twin-bed suite beneath a rectangular sky-lit ceiling with warm oak wardrobes and terrace balcony — view 07",
+        alt: "AVANI twin-bed suite beneath a rectangular sky-lit ceiling with warm oak wardrobes and terrace balcony — view 07",
       },
       {
         image: srinidhi8,
-        alt: "Srinidhi Weekend Homes skylight twin bedroom with backlit marble display shelves, warm beige cabinetry, and timber media unit — view 08",
+        alt: "AVANI skylight twin bedroom with backlit marble display shelves, warm beige cabinetry, and timber media unit — view 08",
       },
       {
         image: srinidhi9,
-        alt: "Srinidhi Weekend Homes textured plaster media wall with backlit stone niche accent and fluted oak credenza — view 09",
+        alt: "AVANI textured plaster media wall with backlit stone niche accent and fluted oak credenza — view 09",
       },
       {
         image: srinidhi10,
-        alt: "Srinidhi Weekend Homes twin suite elevation with triptych wave artwork, backlit marble shelves, and woven rattan pendant lamps — view 10",
+        alt: "AVANI twin suite elevation with triptych wave artwork, backlit marble shelves, and woven rattan pendant lamps — view 10",
       },
       {
         image: srinidhi11,
-        alt: "Srinidhi Weekend Homes timber-panelled twin bedroom with sheer linen drapes opening to a landscaped balcony — view 11",
+        alt: "AVANI timber-panelled twin bedroom with sheer linen drapes opening to a landscaped balcony — view 11",
       },
       {
         image: srinidhi12,
-        alt: "Srinidhi Weekend Homes master bedroom with warm backlit wall panels, fluted wood accents, and floor-to-ceiling sheer curtains — view 12",
+        alt: "AVANI master bedroom with warm backlit wall panels, fluted wood accents, and floor-to-ceiling sheer curtains — view 12",
       },
       {
         image: srinidhi13,
-        alt: "Srinidhi Weekend Homes master suite featuring symmetrical headboard wall, brass-lit ginkgo relief art, and balcony daylight — view 13",
+        alt: "AVANI master suite featuring symmetrical headboard wall, brass-lit ginkgo relief art, and balcony daylight — view 13",
       },
       {
         image: srinidhi14,
-        alt: "Srinidhi Weekend Homes evening master suite perspective with woven rattan table lamp, dark fluted panelling, and garden balcony — view 14",
+        alt: "AVANI evening master suite perspective with woven rattan table lamp, dark fluted panelling, and garden balcony — view 14",
       },
       {
         image: srinidhi15,
-        alt: "Srinidhi Weekend Homes sunlit bathroom with glass-block light wall, indoor tropical planter bed, pedestal basin, and backlit mirror — view 15",
+        alt: "AVANI sunlit bathroom with glass-block light wall, indoor tropical planter bed, pedestal basin, and backlit mirror — view 15",
       },
       {
         image: srinidhi16,
-        alt: "Srinidhi Weekend Homes walk-in rain shower beside glass-block facade and vibrant indoor heliconia and bird-of-paradise planter — view 16",
+        alt: "AVANI walk-in rain shower beside glass-block facade and vibrant indoor heliconia and bird-of-paradise planter — view 16",
       },
       {
         image: srinidhi17,
-        alt: "Srinidhi Weekend Homes vanity bath with circular oak-framed mirror, floating timber vanity, glass enclosure, and indoor garden bed — view 17",
+        alt: "AVANI vanity bath with circular oak-framed mirror, floating timber vanity, glass enclosure, and indoor garden bed — view 17",
       },
       {
         image: srinidhi18,
-        alt: "Srinidhi Weekend Homes rain shower enclosure illuminated through frosted glass blocks with lush indoor foliage and stone vanity — view 18",
+        alt: "AVANI rain shower enclosure illuminated through frosted glass blocks with lush indoor foliage and stone vanity — view 18",
       },
       {
         image: srinidhi19,
-        alt: "Srinidhi Weekend Homes rooftop terrace lounge overlooking tree canopy with tan leather armchairs, candlelit tables, and vertical timber screen — view 19",
+        alt: "AVANI rooftop terrace lounge overlooking tree canopy with tan leather armchairs, candlelit tables, and vertical timber screen — view 19",
       },
       {
         image: srinidhi20,
-        alt: "Srinidhi Weekend Homes outdoor terrace bar clad in terracotta tiles beneath a backlit timber-louver pergola and slat backdrop — view 20",
+        alt: "AVANI outdoor terrace bar clad in terracotta tiles beneath a backlit timber-louver pergola and slat backdrop — view 20",
       },
       {
         image: srinidhi21,
-        alt: "Srinidhi Weekend Homes terrace bar seating and carved geometric double doors opening from the outdoor lounge — view 21",
+        alt: "AVANI terrace bar seating and carved geometric double doors opening from the outdoor lounge — view 21",
       },
       {
         image: srinidhi22,
-        alt: "Srinidhi Weekend Homes stepped concrete and lush lawn terraces descending beside a stucco courtyard wall and palms — view 22",
+        alt: "AVANI stepped concrete and lush lawn terraces descending beside a stucco courtyard wall and palms — view 22",
+      },
+    ],
+  },
+  {
+    slug: "manjunath-interiors",
+    title: "Manjunath Interiors",
+    caption: "Refined Workspaces Shaped by Material Warmth and Precision",
+    category: "interior",
+    description:
+      "A contemporary corporate office interior designed for Manjunatha Constructions, pairing backlit stone and green marble feature walls, sculpted acoustic ceilings, warm timber cabinetry, recessed indoor greenery, and tailored executive cabins.",
+    image: manjunathInt1,
+    alt: "Manjunath Interiors reception and lounge featuring backlit contour feature wall, sage marble backdrop, fluted counter, and blue sofa",
+    gallery: [
+      {
+        image: manjunathInt1,
+        alt: "Manjunath Interiors reception and waiting lounge with sage green marble MC Manjunatha Constructions feature wall, fluted desk, and ring pendants — view 01",
+      },
+      {
+        image: manjunathInt2,
+        alt: "Manjunath Interiors main reception with backlit diagonal stone wall showcasing MC Manjunatha Constructions logo, trophy shelves, and hardwood slat door — view 02",
+      },
+      {
+        image: manjunathInt3,
+        alt: "Manjunath Interiors reception corridor with mustard lounge sofa, backlit wall relief, sage marble counter backdrop, and brochure display — view 03",
+      },
+      {
+        image: manjunathInt4,
+        alt: "Manjunath Interiors waiting area anchored by a mustard tufted sofa against layered backlit mountain-silhouette panelling and slatted wood door — view 04",
+      },
+      {
+        image: manjunathInt5,
+        alt: "Manjunath Interiors executive cabin with warm oak wall cabinetry, faceted ceiling cove lighting, chevron stone TV wall, and framed architectural prints — view 05",
+      },
+      {
+        image: manjunathInt6,
+        alt: "Manjunath Interiors cabin lounge nook featuring light-oak credenza, blue fabric loveseat under architectural art, and Venetian window blinds — view 06",
+      },
+      {
+        image: manjunathInt7,
+        alt: "Manjunath Interiors manager lounge pairing deep-toned teak cabinetry, sculpted ceiling, blue loveseat, and chevron stone feature wall — view 07",
+      },
+      {
+        image: manjunathInt8,
+        alt: "Manjunath Interiors sunlit office lounge with honey-oak overhead cabinets, warm under-cabinet lighting, blue loveseat, and marble floor — view 08",
+      },
+      {
+        image: manjunathInt9,
+        alt: "Manjunath Interiors director office featuring bookmatched grey marble wall, illuminated curio niches, vertical indoor planter feature, and navy sofa — view 09",
+      },
+      {
+        image: manjunathInt10,
+        alt: "Manjunath Interiors partner suite with veined marble MC Manjunatha Constructions backdrop framed by oak cabinetry and sculpted ceiling — view 10",
+      },
+      {
+        image: manjunathInt11,
+        alt: "Manjunath Interiors lounge angle looking toward mustard sofa, recessed linear ceiling lights, fluted reception desk, and sage marble logo wall — view 11",
+      },
+      {
+        image: manjunathInt12,
+        alt: "Manjunath Interiors reception foyer with warm backlit relief wall, triple circular pendant lights, mustard seating, and backlit project frames — view 12",
+      },
+      {
+        image: manjunathInt13,
+        alt: "Manjunath Interiors entry hall perspective highlighting backlit sage marble signage, illuminated wall contours, and vertical timber door framing — view 13",
+      },
+      {
+        image: manjunathInt14,
+        alt: "Manjunath Interiors studio cabin with diagonal teal and grey textured accent wall, six-frame portfolio grid, rich wood cabinetry, and visitor lounge — view 14",
+      },
+    ],
+  },
+  {
+    slug: "pavani-residence",
+    title: "Pavani Residence",
+    caption: "Warm Teakwood Craft and Calm Residential Elegance",
+    category: "interior",
+    description:
+      "A bespoke residential interior blending warm teakwood joinery, traditional Indian art, fluted and chevron-grooved cabinetry, serene four-poster and twin bedrooms, a sunlit study nook, and a backlit fluted-glass pooja pavilion.",
+    image: pavani1,
+    alt: "Pavani Residence living room featuring a large traditional procession painting above a linen sofa, solid teak coffee table, and open wooden shelf divider",
+    gallery: [
+      {
+        image: pavani1,
+        alt: "Pavani Residence living room featuring framed mythological painting, linen sofa, solid teak coffee table, and open shelf divider — view 01",
+      },
+      {
+        image: pavani2,
+        alt: "Pavani Residence dressing lounge with smart TV, fluted plaster and teak panelling, cushioned window seat, and chevron-grooved cabinetry — view 02",
+      },
+      {
+        image: pavani3,
+        alt: "Pavani Residence living media wall clad in vertical walnut slats with backlit curio niches, fluted-glass upper cabinets, and wooden daybed — view 03",
+      },
+      {
+        image: pavani4,
+        alt: "Pavani Residence living lounge reverse view showing traditional wall art, ladder display shelf, pegboard accent, and slatted TV console — view 04",
+      },
+      {
+        image: pavani5,
+        alt: "Pavani Residence family hall pairing cream wall panels and geometric 3D relief artwork with teak seating and slatted TV cabinetry — view 05",
+      },
+      {
+        image: pavani7,
+        alt: "Pavani Residence twin bedroom with botanical Roman blinds, teak twin and trundle beds, bedside chest, and chevron-grooved wardrobe partition — view 06",
+      },
+      {
+        image: pavani8,
+        alt: "Pavani Residence bedroom corner featuring teak single daybed, botanical artwork, bedside globe lamp, patterned rug, and timber doors — view 07",
+      },
+      {
+        image: pavani9,
+        alt: "Pavani Residence master bedroom with draped four-poster teak canopy bed, cushioned bench, family portrait, herringbone wardrobe, and window seat — view 08",
+      },
+      {
+        image: pavani10,
+        alt: "Pavani Residence bedroom elevation showcasing chevron-grooved teak wardrobe, full-height mirror, monochrome city photo grid, and twin beds — view 09",
+      },
+      {
+        image: pavani11,
+        alt: "Pavani Residence interior and balcony collage pairing a chevron-grooved wardrobe study with a Buddha wall relief and hanging balcony planters — view 10",
+      },
+      {
+        image: pavani13,
+        alt: "Pavani Residence study and dining collage featuring a teak rolling workstation and wall desk beside a dining corner and backlit fluted-glass pooja unit — view 11",
+      },
+    ],
+  },
+  {
+    slug: "sweet-stories",
+    title: "Sweet Stories",
+    caption: "Whimsical Patisserie Interiors Where Storytelling Meets Hospitality",
+    category: "interior",
+    description:
+      "Designed for The Sweet Stories Café, Patisserie & Desserts, this vibrant commercial interior blends gold-trimmed neoclassical counter arches, sage and pastel wainscoting, bespoke booth lounges framed by starry castle and hearth murals, and a pastel kids' play nook.",
+    image: sweetStories1,
+    alt: "Sweet Stories patisserie interior showcasing white-and-gold arched pastry and mocktail counters with central circular signage",
+    gallery: [
+      {
+        image: sweetStories1,
+        alt: "Sweet Stories arched Pastries and Mocktails counters flanking the illuminated The Sweet Stories emblem and vaulted corridor mural — view 01",
+      },
+      {
+        image: sweetStories2,
+        alt: "Sweet Stories illuminated Chats and Pastries counter bays with hanging dessert medallions and tiered cake showcase — view 02",
+      },
+      {
+        image: sweetStories3,
+        alt: "Sweet Stories sage-green moulded cafe storefront featuring backlit script signage, mullioned pastry window, brass lanterns, and arched iron-work doors — view 03",
+      },
+      {
+        image: sweetStories4,
+        alt: "Sweet Stories cafe bar corridor lined with timber wall counter stools under glowing botanical arches opposite pastry counters and fireplace — view 04",
+      },
+      {
+        image: sweetStories6,
+        alt: "Sweet Stories cozy teal banquette alcoves beneath curved wood ceiling canopies, rattan pendants, and chalkboard wall quote — view 05",
+      },
+      {
+        image: sweetStories7,
+        alt: "Sweet Stories teal-and-gold tiered dessert display column topped with Corinthian capital beside glass patisserie vitrines and lilac counter — view 06",
+      },
+      {
+        image: sweetStories9,
+        alt: "Sweet Stories patisserie island view with pink-trimmed glass dessert cases, turquoise-shuttered arch mirror, and lilac terrazzo counter — view 07",
+      },
+      {
+        image: sweetStories10,
+        alt: "Sweet Stories wide patisserie hall connecting the arched Chats and Pastries bays, central dessert island, lilac billing counter, and kids' play slide — view 08",
+      },
+      {
+        image: sweetStories11,
+        alt: "Sweet Stories lilac fluted reception counter with gold plinth angled in front of Chats and Pastries display arches and pastel play zone — view 09",
+      },
+      {
+        image: sweetStories12,
+        alt: "Sweet Stories pastel-striped kids' play corner with neon cloud arch, curved pink slide, ball pit, and starry castle lounge booth behind — view 10",
+      },
+      {
+        image: sweetStories13,
+        alt: "Sweet Stories kids' lofted playhouse and ball pit beside teal louvered arch window with planter box and glowing angel wings on peach wall — view 11",
+      },
+      {
+        image: sweetStories14,
+        alt: "Sweet Stories sage-green confection wall featuring backlit The Sweet Stories medallion flanked by twin circular illuminated shelf halos — view 12",
+      },
+      {
+        image: sweetStories15,
+        alt: "Sweet Stories arched patisserie frontage paired with Gothic cloister perspective mural and sage-green lounge seating behind lattice screens — view 13",
+      },
+      {
+        image: sweetStories16,
+        alt: "Sweet Stories U-shaped fluted sage-blue booth seating anchored beneath a backlit starry castle relief mural and botanical glass arch — view 14",
+      },
+      {
+        image: sweetStories17,
+        alt: "Sweet Stories panoramic lounge wall uniting glowing animal light arches, classical fresco fireplace niche, and castle-mural booth — view 15",
       },
     ],
   },

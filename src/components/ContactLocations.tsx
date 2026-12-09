@@ -3,13 +3,14 @@ import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 import { INDIA_REGIONS, indiaRegionPoint } from "@/lib/india-regions";
 import { STUDIO_BRANCHES, STUDIO_CONTACT, STUDIO_LOCATIONS, type StudioLocation } from "@/lib/contact";
 
-type PresenceTab = "office" | "branches";
-const PRESENCE_TABS: { id: PresenceTab; label: string; icon: typeof Building2 }[] = [
-  { id: "office", label: "Head Office", icon: Building2 },
-  { id: "branches", label: "Branches", icon: MapPin },
-];
-
 const HEAD_OFFICE = STUDIO_LOCATIONS.find(location => location.kind === "office");
+const OFFICE_LOCATIONS: StudioLocation[] = [
+  ...(HEAD_OFFICE ? [{ ...HEAD_OFFICE, address: STUDIO_CONTACT.address }] : []),
+  ...STUDIO_BRANCHES,
+];
+const OFFICE_REGIONS = INDIA_REGIONS.filter(region =>
+  OFFICE_LOCATIONS.some(location => location.city.endsWith(`, ${region.name}`)),
+).map(region => region.name);
 
 interface MapPinData {
   id: string;
@@ -34,9 +35,8 @@ function PinGlyph({ kind }: { kind: MapPinData["pinKind"] }) {
 
 export default function ContactLocations() {
   const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState<string[]>(["Telangana"]);
+  const [active, setActive] = useState<string[]>(OFFICE_REGIONS);
   const [focusedRegion, setFocusedRegion] = useState("Telangana");
-  const [tab, setTab] = useState<PresenceTab>("office");
   const [activePin, setActivePin] = useState<string | null>(HEAD_OFFICE?.id ?? null);
   const [hoveredPin, setHoveredPin] = useState<string | null>(null);
 
@@ -48,22 +48,19 @@ export default function ContactLocations() {
     return () => document.removeEventListener("keydown", dismiss);
   }, []);
 
-  function selectTab(next: PresenceTab) {
-    setTab(next);
+  function resetLocations() {
     setHoveredPin(null);
-    const locations = next === "office" ? (HEAD_OFFICE ? [HEAD_OFFICE] : []) : STUDIO_BRANCHES;
-    const regions = INDIA_REGIONS.filter(region => locations.some(location => location.city.endsWith(`, ${region.name}`))).map(region => region.name);
-    setActive(regions);
-    setFocusedRegion(regions[0] ?? "Telangana");
-    setActivePin(
-      next === "office" ? (HEAD_OFFICE?.id ?? null) : (STUDIO_BRANCHES[0]?.id ?? null),
-    );
+    setActive(OFFICE_REGIONS);
+    setFocusedRegion("Telangana");
+    setActivePin(HEAD_OFFICE?.id ?? null);
   }
 
-  const pins: MapPinData[] =
-    tab === "office"
-      ? HEAD_OFFICE ? [{ ...HEAD_OFFICE, pinKind: "office", count: 1, items: [HEAD_OFFICE] }] : []
-      : STUDIO_BRANCHES.map(branch => ({ ...branch, pinKind: "branch" as const, count: 1, items: [branch] }));
+  const pins: MapPinData[] = OFFICE_LOCATIONS.map(location => ({
+    ...location,
+    pinKind: location.kind === "office" ? "office" : "branch",
+    count: 1,
+    items: [location],
+  }));
   const tooltipPin = pins.find(pin => pin.id === hoveredPin);
 
   function selectRegion(name: string) {
@@ -95,7 +92,7 @@ export default function ContactLocations() {
               else moveRegion(index, event.key);
             }
           }}><title>{region.name}</title></path>)}
-          <g className="contact-pins" key={tab}>
+          <g className="contact-pins">
             {pins.map((pin, index) => {
               const point = indiaRegionPoint(pin.longitude, pin.latitude);
               const isActive = activePin === pin.id;
@@ -129,28 +126,52 @@ export default function ContactLocations() {
       </div>
       <div className="contact-presence">
         <div className="contact-presence-tabs" role="tablist" aria-label="SEA locations">
-          {PRESENCE_TABS.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={`contact-presence-tab${tab === id ? " is-active" : ""}`} onClick={() => selectTab(id)}><Icon size={16} aria-hidden="true" />{label}</button>)}
+          <button type="button" role="tab" aria-selected={true} className="contact-presence-tab is-active" onClick={resetLocations}>
+            <MapPin size={16} aria-hidden="true" />Our Locations
+          </button>
         </div>
-        <div className="contact-presence-panel" role="tabpanel" key={tab}>
-          {tab === "office" && HEAD_OFFICE && <article className="contact-office-card">
-            <h3><Building2 size={20} aria-hidden="true" />{HEAD_OFFICE.name}</h3>
-            <p className="contact-office-city">{HEAD_OFFICE.city}</p>
-            <p className="contact-office-address">{STUDIO_CONTACT.address}</p>
-            <a href={`tel:${STUDIO_CONTACT.phone.replace(/\s/g, "")}`}><Phone size={16} aria-hidden="true" />{STUDIO_CONTACT.phone}</a>
-            <a href={`mailto:${STUDIO_CONTACT.email}`}><Mail size={16} aria-hidden="true" />{STUDIO_CONTACT.email}</a>
-            <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(STUDIO_CONTACT.address)}`} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" />Get Directions<ArrowUpRight size={15} aria-hidden="true" /></a>
-          </article>}
-          {tab === "branches" && (STUDIO_BRANCHES.length > 0 ? <ul className="contact-branch-list">
-            {STUDIO_BRANCHES.map(branch => <li key={branch.id}>
-              <button type="button" className={`contact-branch-item${activePin === branch.id ? " is-active" : ""}`} onClick={() => setActivePin(branch.id)}>
-                <MapPin size={16} aria-hidden="true" /><span><strong>{branch.name}</strong><span>{branch.city}</span></span>
-              </button>
-              {branch.address && <div className="contact-branch-details">
-                <p className="contact-branch-address">{branch.address}</p>
-                <a className="contact-branch-link" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(branch.address)}`} target="_blank" rel="noopener noreferrer"><MapPin size={15} aria-hidden="true" />Get Directions<ArrowUpRight size={14} aria-hidden="true" /></a>
-              </div>}
-            </li>)}
-          </ul> : <p className="contact-presence-empty">No branch offices yet — our Hyderabad head office serves clients across India.</p>)}
+        <div className="contact-presence-panel" role="tabpanel">
+          <ul className="contact-location-list">
+            {OFFICE_LOCATIONS.map(office => {
+              const isHeadOffice = office.kind === "office";
+              const isActive = activePin === office.id;
+              const Icon = isHeadOffice ? Building2 : MapPin;
+              const displayAddress = office.address ?? office.placeholderAddress;
+              return <li key={office.id}>
+                <article className={`contact-office-card${isActive ? " is-active" : ""}`}>
+                  <button
+                    type="button"
+                    className="contact-office-select"
+                    aria-pressed={isActive}
+                    onClick={() => setActivePin(office.id)}
+                  >
+                    <h3><Icon size={20} aria-hidden="true" />{office.name}</h3>
+                    <p className="contact-office-city">{office.city}</p>
+                    {displayAddress && (
+                      <p className={`contact-office-address${!office.address ? " contact-office-address--placeholder" : ""}`}>
+                        {displayAddress}
+                      </p>
+                    )}
+                  </button>
+                  {(isHeadOffice || office.address) && (
+                    <div className="contact-office-links">
+                      {isHeadOffice && (
+                        <>
+                          <a href={`tel:${STUDIO_CONTACT.phone.replace(/\s/g, "")}`}><Phone size={15} aria-hidden="true" />{STUDIO_CONTACT.phone}</a>
+                          <a href={`mailto:${STUDIO_CONTACT.email}`}><Mail size={15} aria-hidden="true" />{STUDIO_CONTACT.email}</a>
+                        </>
+                      )}
+                      {office.address && (
+                        <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(office.address)}`} target="_blank" rel="noopener noreferrer">
+                          <MapPin size={15} aria-hidden="true" />Get Directions<ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </article>
+              </li>;
+            })}
+          </ul>
         </div>
       </div>
     </div>
