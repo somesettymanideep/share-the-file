@@ -20,9 +20,14 @@ async function runFullBuildAndExport() {
   }
 
   console.log('--- Step 2: Running Vite build ---');
-  execSync('node --max-old-space-size=8192 ./node_modules/vite/bin/vite.js build', {
+  execSync('node --max-old-space-size=2048 ./node_modules/vite/bin/vite.js build', {
     stdio: 'inherit',
-    env: { ...process.env, ROUTER_BASEPATH: '/share-the-file' },
+    env: {
+      ...process.env,
+      ROUTER_BASEPATH: '/share-the-file',
+      RAYON_NUM_THREADS: process.env.RAYON_NUM_THREADS || '1',
+      UV_THREADPOOL_SIZE: process.env.UV_THREADPOOL_SIZE || '1',
+    },
   });
 
   console.log('--- Step 3: Exporting GitHub Pages Static Site ---');
@@ -118,6 +123,9 @@ async function runFullBuildAndExport() {
     'mallikarjun-reddy-interior',
     'matysa-villa',
     'srinidhi-weekend-homes',
+    'manjunath-interiors',
+    'pavani-residence',
+    'sweet-stories',
   ];
 
   const routes = [
@@ -244,7 +252,10 @@ async function runFullBuildAndExport() {
           "/projects/kishore-jain-duplex",
           "/projects/mallikarjun-reddy-interior",
           "/projects/matysa-villa",
-          "/projects/srinidhi-weekend-homes"
+          "/projects/srinidhi-weekend-homes",
+          "/projects/manjunath-interiors",
+          "/projects/pavani-residence",
+          "/projects/sweet-stories"
         ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {
