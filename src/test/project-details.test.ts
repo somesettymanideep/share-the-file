@@ -672,6 +672,26 @@ describe("Project details", () => {
     expect(getProjectsByCategory("bim")).toEqual([]);
   });
 
+  it("attaches distinct floor plans to the five interior projects that have floor plan assets", () => {
+    const slugsWithFloorPlan = [
+      "chandramouli",
+      "kishore-jain-duplex",
+      "mallikarjun-reddy-interior",
+      "matysa-villa",
+      "pavani-residence",
+    ];
+    const floorPlans = slugsWithFloorPlan.map((slug) => {
+      const project = getProject(slug);
+      expect(project?.floorPlan?.image).toBeTruthy();
+      expect(project?.floorPlan?.alt.length).toBeGreaterThan(10);
+      return project?.floorPlan?.image;
+    });
+    expect(new Set(floorPlans).size).toBe(5);
+    expect(getProject("sweet-stories")?.floorPlan).toBeUndefined();
+    expect(getProject("manjunath-interiors")?.floorPlan).toBeUndefined();
+    expect(getProject("srinidhi-weekend-homes")?.floorPlan).toBeUndefined();
+  });
+
   it("defines the custom headings for all project category pages", () => {
     expect(SEA_PROJECT_CATEGORY_HEADINGS.architecture).toBe("Architecture that inspires, design that endures");
     expect(SEA_PROJECT_CATEGORY_HEADINGS.interior).toBe("Crafted from the Inside Out");

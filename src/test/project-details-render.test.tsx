@@ -76,4 +76,23 @@ describe("Project details metadata list", () => {
       "Have a site in mind?Let's shape your space.",
     );
   });
+
+  it("renders the floor plan section below Project Details for interior projects with floor plans and omits it otherwise", () => {
+    const Page = Route.options.component;
+    if (!Page) throw new Error("Route component missing");
+
+    mocks.slug = "pavani-residence";
+    const withFloorPlan = render(<Page />);
+    const floorPlanSection = withFloorPlan.container.querySelector(".project-floorplan");
+    expect(floorPlanSection).toBeTruthy();
+    expect(floorPlanSection?.querySelector("h2")?.textContent).toBe("Floor Plan");
+    const floorPlanImg = floorPlanSection?.querySelector("img");
+    expect(floorPlanImg).toBeTruthy();
+    expect(floorPlanImg?.getAttribute("alt")).toContain("Pavani Residence");
+    withFloorPlan.unmount();
+
+    mocks.slug = "sweet-stories";
+    const withoutFloorPlan = render(<Page />);
+    expect(withoutFloorPlan.container.querySelector(".project-floorplan")).toBeNull();
+  });
 });

@@ -77,6 +77,14 @@ function ProjectDetailsPage() {
         ["Architecture Style", project.architectureStyle],
       ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? "To be confirmed"}</dd></div>)}</dl>
     </section>
+    {project.floorPlan && (
+      <section className="project-floorplan" aria-labelledby="project-floorplan-heading">
+        <h2 id="project-floorplan-heading">Floor Plan</h2>
+        <figure className="project-floorplan-frame">
+          <img src={project.floorPlan.image} alt={project.floorPlan.alt} loading="lazy" />
+        </figure>
+      </section>
+    )}
     <nav className="project-adjacent" aria-label="Project navigation">
       {previous && <Link to="/projects/$slug" params={{ slug: previous.slug }}><small><ArrowLeft size={16} />Previous Project</small><span>{previous.title}</span></Link>}
       {next && <Link to="/projects/$slug" params={{ slug: next.slug }}><small>Next Project<ArrowRight size={16} /></small><span>{next.title}</span></Link>}

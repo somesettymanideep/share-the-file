@@ -175,6 +175,11 @@ import sweetStories14 from "@/assets/sweet-stories-interiors-gourteen.png";
 import sweetStories15 from "@/assets/sweet-stories-interiors-fifteen.png";
 import sweetStories16 from "@/assets/sweet-stories-interiors-sixteen.png";
 import sweetStories17 from "@/assets/sweet-stories-interiors-seventeen.png";
+import chandramouliFloorPlan from "@/assets/CHANDRAMOULI RESIDENCE  floor- plan.png";
+import kishoreJainFloorPlan from "@/assets/KISHORE JAIN  floor plan.png";
+import mallikarjunFloorPlan from "@/assets/MALLIKARJUN REDDY  floor plan.png";
+import pavaniFloorPlan from "@/assets/PAVANI RESIDENCE floor plan.png";
+import verdantHouseFloorPlan from "@/assets/VERDANT HOUSE floorplan.png";
 
 export const SEA_PROJECT_CATEGORIES = ["architecture", "interior", "landscape", "bim"] as const;
 export type SeaProjectCategory = (typeof SEA_PROJECT_CATEGORIES)[number];
@@ -215,6 +220,7 @@ export interface SeaProject {
   status?: string;
   architectureStyle?: string;
   gallery?: { image: string; alt: string }[];
+  floorPlan?: { image: string; alt: string };
 }
 
 export const SEA_PROJECTS: SeaProject[] = [
@@ -746,6 +752,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: chandramouli9, alt: "Chandramouli U-shaped kitchen with charcoal upper cabinets, glossy taupe base cabinetry, backlit glass shelving, and veined marble splashback — view 09" },
       { image: chandramouli10, alt: "Chandramouli living lounge with terracotta channel-tufted sectional, fluted walnut and black marble accent wall, and brass ring pendants — view 10" },
     ],
+    floorPlan: {
+      image: chandramouliFloorPlan,
+      alt: "Chandramouli Residence floor plan showing bedroom suites, dressing room, family living, home theater, swimming pool with deck, covered patio, and terrace landscape",
+    },
   },
   {
     slug: "kishore-jain-duplex",
@@ -771,6 +781,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: kishoreDuplex8, alt: "Kishore Jain Duplex entrance foyer with timber-slat ceiling, marble floor and built-in bench planter — view 08" },
       { image: kishoreDuplex9, alt: "Kishore Jain Duplex entryway, glass-partitioned bathroom and kitchen cabinetry shown together — view 09" },
     ],
+    floorPlan: {
+      image: kishoreJainFloorPlan,
+      alt: "Kishore Jain Duplex two-level floor plan depicting master bedroom, family and formal living, dining, kitchen, sit-out, water body, and open-to-sky landscaped terrace",
+    },
   },
   {
     slug: "mallikarjun-reddy-interior",
@@ -807,6 +821,10 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Mallikarjun Reddy Residence walk-in dressing suite with fluted slate-blue drawers, gold hardware, and illuminated arched vanity mirror — view 05",
       },
     ],
+    floorPlan: {
+      image: mallikarjunFloorPlan,
+      alt: "Mallikarjun Reddy Residence interior floor plan with living area, dining, kitchen, utility, puja niche, master bedroom, second bedroom, balconies, and lift lobby",
+    },
   },
   {
     slug: "matysa-villa",
@@ -843,6 +861,10 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Matysa Villa entertainment lounge with fluted dark walnut slats, illuminated marble console, and bay window daybed — view 05",
       },
     ],
+    floorPlan: {
+      image: verdantHouseFloorPlan,
+      alt: "Verdant House duplex floor plan showing living room, dining, kitchen, master suite with open shower and planted courts below, plus upper bedrooms and balconies",
+    },
   },
   {
     slug: "srinidhi-weekend-homes",
@@ -1071,6 +1093,10 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Pavani Residence study and dining collage featuring a teak rolling workstation and wall desk beside a dining corner and backlit fluted-glass pooja unit — view 11",
       },
     ],
+    floorPlan: {
+      image: pavaniFloorPlan,
+      alt: "Pavani Residence interior floor plan featuring living room, dining, kitchen, utility, balcony, master suite, and two additional bedrooms",
+    },
   },
   {
     slug: "sweet-stories",

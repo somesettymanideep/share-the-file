@@ -3418,6 +3418,10 @@ html.lenis, html.lenis body { height: auto; }
 .project-information dl > div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--input); }
 .project-information dt { font-size: clamp(18px, 1.5vw, 24px); color: var(--primary); }
 .project-information dd { margin: 0; font-size: clamp(21px, 1.8vw, 30px); font-weight: 500; }
+.project-floorplan { padding: 0 5% 76px; }
+.project-floorplan h2 { font-size: clamp(32px, 3vw, 48px); line-height: 1.1; text-transform: uppercase; margin: 0 0 28px; }
+.project-floorplan-frame { margin: 0; padding: clamp(14px, 2vw, 28px); border: 1px solid var(--input); border-radius: 12px; background: #ffffff; }
+.project-floorplan-frame img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: contain; margin: 0 auto; }
 .project-adjacent { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--input); margin: 0 5%; padding-top: 32px; }
 .project-adjacent a { color: inherit; text-decoration: none; min-width: 0; }
 .project-adjacent a:last-child { text-align: right; }
@@ -3440,6 +3444,9 @@ html.lenis, html.lenis body { height: auto; }
   .project-information p { font-size: 21px; }
   .project-information dt { font-size: 19px; }
   .project-information dd { font-size: 23px; }
+  .project-floorplan { padding: 0 6% 48px; }
+  .project-floorplan h2 { font-size: 32px; margin-bottom: 20px; }
+  .project-floorplan-frame { padding: 12px; }
   .project-adjacent { gap: 18px; }
   .project-adjacent span { font-size: 20px; }
   .sea-projects .sea-footer-top h2 { font-size: 44px; }
