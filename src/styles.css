@@ -1,6 +1,7 @@
 @import "tailwindcss" source("../src");
 @import "tw-animate-css";
 
+/* Keep Tailwind's source scan explicit for consistent client and SSR CSS output. */
 @custom-variant dark (&:is(.dark *));
 
 /*
