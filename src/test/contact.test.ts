@@ -18,11 +18,15 @@ describe("Contact enquiries", () => {
       "gangadhar-estate",
       "kishore-jain-kms-infra",
       "evergreen-nunna",
+      "avani-architecture",
       "naksthravnam",
       "laiton-crafts",
       "evergreen-nunna-landscape",
+      "avani",
       "kishore-jain-duplex",
       "srinidhi-weekend-homes",
+      "manjunath-interiors",
+      "kanakadurga-enterprises",
     ]);
   });
   it("shows the Vijayawada branch at the client-supplied address", () => {

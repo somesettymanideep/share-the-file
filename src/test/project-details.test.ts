@@ -21,9 +21,9 @@ describe("Project details", () => {
     expect(getProject("gangadhar-estate")).toMatchObject({
       caption: "An Unconventional Form. An Iconic Presence",
       location: "Vijayawada",
-      plotSize: "18,990 sqft",
+      plotSize: "2110 sqyd",
       builtUpArea: "120000 sqft",
-      status: "Completed",
+      status: "Approval Statutory",
       architectureStyle: "Parametric",
     });
   });
@@ -33,7 +33,7 @@ describe("Project details", () => {
       title: "Siddhashila",
       caption: "Nature in Every Layer, Architecture in Every Curve",
       location: "Vijayawada",
-      plotSize: "144064 sqft",
+      plotSize: "3.30 acre",
       builtUpArea: "845907 sqft",
       status: "Ongoing",
       architectureStyle: "Modern",
@@ -41,7 +41,7 @@ describe("Project details", () => {
     expect(getProject("kms-infra")).toMatchObject({
       title: "Siddhashila",
       location: "Vijayawada",
-      plotSize: "144064 sqft",
+      plotSize: "3.30 acre",
       builtUpArea: "845907 sqft",
       status: "Ongoing",
       architectureStyle: "Modern",
@@ -51,21 +51,21 @@ describe("Project details", () => {
     });
   });
 
-  it("uses the supplied Krishna Sindhura Hospital project details", () => {
+  it("uses the supplied KSH Central Skylight project details", () => {
     expect(getProject("krishna-sindhura-hospital")).toMatchObject({
+      title: "KSH Central Skylight",
       caption: "Exploring the beauty of form and colour through a play of light",
       location: "Hyderabad",
-      plotSize: "12500 sft",
-      status: "Completed",
+      status: "Conceptual",
       architectureStyle: "Modern",
     });
     expect(getProject("sindhura-hospital")).toMatchObject({
-      title: "Krishna Sindhura Hospital",
+      title: "KSH Central Skylight",
       location: "Hyderabad",
-      plotSize: "12500 sft",
-      status: "Completed",
+      status: "Conceptual",
       architectureStyle: "Modern",
     });
+    expect(getProject("ksh-central-skylight")?.title).toBe("KSH Central Skylight");
   });
 
   it("uses the supplied Chandramouli project details", () => {
@@ -82,14 +82,12 @@ describe("Project details", () => {
     expect(getProject("naksthravnam")).toMatchObject({
       caption: "Rooted in heritage, designed for tranquillity",
       location: "Vijayawada",
-      plotSize: "2 Acres.",
-      status: "Completed",
+      status: "Ongoing",
       architectureStyle: "Cosmological Order",
     });
     expect(getProject("nakshatravanam")).toMatchObject({
       location: "Vijayawada",
-      plotSize: "2 Acres.",
-      status: "Completed",
+      status: "Ongoing",
       architectureStyle: "Cosmological Order",
     });
   });
@@ -98,10 +96,73 @@ describe("Project details", () => {
     expect(getProject("srinidhi-weekend-homes")).toMatchObject({
       title: "AVANI",
       category: "interior",
+      caption: "An interior shaped by nature and craft.",
       location: "Vijayawada",
       plotSize: "7532 sqft",
       status: "Ongoing",
-      architectureStyle: "Contemporary Luxury",
+      architectureStyle: "Modern",
+    });
+  });
+
+  it("uses the supplied spreadsheet details for previously missing architecture, interior, and landscape projects", () => {
+    expect(getProject("usha-guru")).toMatchObject({
+      title: "Usha Guru",
+      caption: "Beyond the conventional urban façade.",
+      location: "Bangalore",
+      plotSize: "265 sqyd",
+      builtUpArea: "2403 sqft",
+      status: "Ongoing",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("avani-architecture")).toMatchObject({
+      title: "AVANI",
+      caption: "Defined by form, enriched by nature.",
+      location: "Vijayawada",
+      plotSize: "1632 sqyd",
+      builtUpArea: "7532 sqft",
+      status: "Ongoing",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("sweet-stories")).toMatchObject({
+      title: "Sweet Stories",
+      caption: "Timeless arches, playful interiors.",
+      location: "Hyderabad",
+      plotSize: "1730 sqft",
+      status: "Completed",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("pavani-residence")).toMatchObject({
+      title: "Pavani Residence",
+      caption: "Tradition woven into contemporary living.",
+      location: "Hyderabad",
+      plotSize: "1430 sqft",
+      status: "Completed",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("manjunath-interiors")).toMatchObject({
+      title: "Manjunath Interiors",
+      caption: "Designed for work, detailed for experience.",
+      location: "Vijayawada",
+      plotSize: "2200 sqft",
+      status: "Completed",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("kanakadurga-enterprises")).toMatchObject({
+      title: "Kanakadurga Enterprises",
+      caption: "Where work meets the tranquillity of nature.",
+      location: "Vijayawada",
+      plotSize: "2180 sqft",
+      status: "Completed",
+      architectureStyle: "Modern",
+    });
+    expect(getProject("avani")).toMatchObject({
+      title: "AVANI",
+      category: "landscape",
+      caption: "An expression of tropical tranquillity.",
+      location: "Vijayawada",
+      plotSize: "14686 sqft",
+      status: "Conceptual",
+      architectureStyle: "Contemporary Lush Villa Garden",
     });
   });
 
@@ -140,15 +201,16 @@ describe("Project details", () => {
     }
   });
 
-  it("replaces Manjunatha Constructions with Rega Prime and shows its three images in order", () => {
+  it("replaces Manjunatha Constructions with Brindavan Enclave and shows its three images in order", () => {
     expect(getProject("manjunatha-constructions")).toBeUndefined();
 
     const project = getProject("rega-prime");
     expect(project).toMatchObject({
-      title: "Rega Prime",
+      title: "Brindavan Enclave",
       category: "architecture",
       image: regaPrimeOne,
     });
+    expect(getProject("brindavan-enclave")).toBe(project);
 
     const gallery = getProjectGallery(project!);
 
@@ -501,13 +563,14 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(2);
   });
 
-  it("shows six distinct Evergreen Nunna gallery images under architecture category", () => {
+  it("shows six distinct Vanya Estates gallery images under architecture category", () => {
     const project = getProject("evergreen-nunna");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
-      title: "Evergreen Nunna",
+      title: "Vanya Estates",
       category: "architecture",
     });
+    expect(getProject("vanya-estates")).toBe(project);
 
     const gallery = getProjectGallery(project!);
     expect(gallery).toHaveLength(6);
@@ -533,13 +596,14 @@ describe("Project details", () => {
     expect(new Set(gallery.map((slot) => slot.id)).size).toBe(3);
   });
 
-  it("shows ten distinct Evergreen Nunna gallery images under landscape category", () => {
+  it("shows ten distinct Vanya Estates gallery images under landscape category", () => {
     const project = getProject("evergreen-nunna-landscape");
     expect(project).toBeDefined();
     expect(project).toMatchObject({
-      title: "Evergreen Nunna",
+      title: "Vanya Estates",
       category: "landscape",
     });
+    expect(getProject("vanya-estates-landscape")).toBe(project);
 
     const gallery = getProjectGallery(project!);
     expect(gallery).toHaveLength(10);

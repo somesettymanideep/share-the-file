@@ -240,22 +240,22 @@ export interface SeaProject {
 export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "rega-prime",
-    title: "Rega Prime",
+    title: "Brindavan Enclave",
     caption: "Shaped by Bold Frames, Crafted for Modern Living",
     category: "architecture",
     location: "Vijayawada",
-    plotSize: "31,675.6 sqft",
+    plotSize: "3520 sqyd",
     builtUpArea: "62187 sqft",
     status: "Ongoing",
     architectureStyle: "Modern",
     description:
-      "A contemporary multi-storey residential apartment project featuring modern architectural design, elegant façade elements, spacious balconies, and integrated greenery. Designed to provide comfortable urban living with a perfect blend of aesthetics, functionality, and nature.",
+      "A multi-storey residential development envisioned to redefine modern urban living through thoughtful architectural planning and refined design aesthetics. The project is distinguished by its thoughtfully articulated facade, contemporary design language, and well-proportioned balconies that enhance both the visual character and functionality of the building. The architectural approach integrates carefully considered forms, material expressions, and landscaped elements to establish a cohesive relationship between the built environment and nature. Emphasis on natural light, ventilation, and efficient spatial planning contributes to comfortable and well-balanced living environments. Through a considered interplay of aesthetics, functionality, and contextual design, this project aspires to create a distinctive residential identity that responds to the evolving aspirations of contemporary urban lifestyles.",
     image: regaPrimeOne,
-    alt: "Rega Prime architectural view 1",
+    alt: "Brindavan Enclave architectural view 1",
     gallery: [
-      { image: regaPrimeOne, alt: "Rega Prime architectural view 1" },
-      { image: regaPrimeTwo, alt: "Rega Prime architectural view 2" },
-      { image: regaPrimeThree, alt: "Rega Prime architectural view 3" },
+      { image: regaPrimeOne, alt: "Brindavan Enclave architectural view 1" },
+      { image: regaPrimeTwo, alt: "Brindavan Enclave architectural view 2" },
+      { image: regaPrimeThree, alt: "Brindavan Enclave architectural view 3" },
     ],
   },
   {
@@ -274,12 +274,12 @@ export const SEA_PROJECTS: SeaProject[] = [
     caption: "Where Architectural Character Meets the Energy of Urban Life",
     category: "architecture",
     location: "Mantralayam, Andhra Pradesh",
-    plotSize: "5850 sqft",
+    plotSize: "650 sqyd",
     builtUpArea: "21519 sqft",
     status: "Ongoing",
     architectureStyle: "Modern",
     description:
-      "Textured stone piers and warm brown recessed bays frame this mixed-use facade, balancing glazed street-level storefronts with glass-railed balconies, perforated screens, and a planted rooftop terrace.",
+      "The design concept is driven by the interplay of mass, texture and transparency, expressed through a rhythmic arrangement of stone-clad vertical piers, recessed façade planes and contrasting warm-toned volumes. The articulated elevation establishes a strong visual hierarchy, while the interplay of projecting balconies, framed openings and layered surfaces creates depth, proportion and a distinctive architectural identity. Glass balustrades, perforated screens and recessed openings introduce visual permeability while maintaining a balance between openness and privacy. The integration of rooftop greenery further softens the built mass, establishing a subtle connection with the surrounding urban context. Through its considered material palette, façade articulation and functional zoning, the development creates a cohesive architectural expression that brings together urban engagement, spatial efficiency and contemporary living.",
     image: mantralayam1,
     alt: "Mantralayam conventions and service apartments building front elevation",
     gallery: [
@@ -293,21 +293,20 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "krishna-sindhura-hospital",
-    title: "Krishna Sindhura Hospital",
+    title: "KSH Central Skylight",
     caption: "Exploring the beauty of form and colour through a play of light",
     category: "architecture",
     location: "Hyderabad",
     architectureStyle: "Modern",
-    plotSize: "12500 sft",
-    status: "Completed",
+    status: "Conceptual",
     description:
-      "A healthcare campus pairing disciplined twin towers and planted podium terraces with a sunlit stained-glass atrium dome beneath a sculptural white shell.",
+      "A sculptural skylight forms the architectural centrepiece of the hospital, conceived to transform the atrium into a luminous, uplifting healing environment. The expansive stained-glass dome, articulated through an intricate geometric framework, filters natural daylight into a dynamic interplay of colour, light and shadow. Enclosed within a fluid, sculpted roof form, the feature creates a striking spatial experience, bringing visual identity, natural illumination and a sense of tranquillity to the healthcare environment.",
     image: sindhuraHospitalFront,
-    alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
+    alt: "KSH Central Skylight front elevation with two towers and a landscaped podium",
     gallery: [
       {
         image: sindhuraHospitalFront,
-        alt: "Krishna Sindhura Hospital front elevation with two towers and a landscaped podium",
+        alt: "KSH Central Skylight front elevation with two towers and a landscaped podium",
       },
       {
         image: sindhuraHospitalDome,
@@ -329,12 +328,12 @@ export const SEA_PROJECTS: SeaProject[] = [
     caption: "An Unconventional Form. An Iconic Presence",
     category: "architecture",
     location: "Vijayawada",
-    plotSize: "18,990 sqft",
+    plotSize: "2110 sqyd",
     builtUpArea: "120000 sqft",
-    status: "Completed",
+    status: "Approval Statutory",
     architectureStyle: "Parametric",
     description:
-      "A commercial development defined by expressive geometric forms, sweeping façade elements and expansive glazing, its layered composition and refined detailing giving it a distinctive and enduring architectural presence.",
+      "A commercial development defined by a bold architectural language and an expressive facade composition. The design features a distinctive sweeping exoskeletal framework, characterised by interconnected geometric forms, projecting volumes and fluid curvilinear elements that create a strong visual identity. Expansive glazed curtain walls are seamlessly integrated within the structural framework, establishing a striking contrast between solid and transparent surfaces while enhancing the building's visual depth. The facade is further articulated through layered horizontal profiles, recessed glazing and carefully detailed architectural junctions, creating a dynamic interplay of light, shadow and materiality. The continuous flow of sculptural elements unifies the building's massing, lending the development a distinctive silhouette and a refined contemporary presence. The overall design brings together structural expression, façade innovation and functional efficiency to create a memorable commercial landmark.",
     image: gangadhar,
     alt: "Gangadhar Estate tower with sculpted slab edges at dusk",
     gallery: [
@@ -350,11 +349,11 @@ export const SEA_PROJECTS: SeaProject[] = [
     category: "architecture",
     location: "Vijayawada",
     architectureStyle: "Modern",
-    plotSize: "144064 sqft",
+    plotSize: "3.30 acre",
     builtUpArea: "845907 sqft",
     status: "Ongoing",
     description:
-      "Wrapped in planted balconies and crowned with sculptural rounded frames, this residential facade pairs pale plaster and dark vertical accents with cascading greenery for a soft, layered street presence.",
+      "The architectural composition is distinguished by sculptural portal frames, elegantly contoured balconies and cascading verdant terraces, forming a striking interplay of fluid geometry and refined detailing. Layered projections and bold architectural framing lend the façade a distinctive sculptural presence, while integrated landscape elements introduce an organic softness to the built form. The considered fusion of bespoke geometries, elevated greenery and sophisticated materiality creates an exceptional architectural statement, redefining contemporary luxury living through a seamless integration of architecture and nature.",
     image: kishoreJain1,
     alt: "Kishore Jain KMS Infra full front facade elevation with planted terraces",
     gallery: [
@@ -374,12 +373,12 @@ export const SEA_PROJECTS: SeaProject[] = [
     caption: "Defining contemporary living through warmth and natural elegance",
     category: "architecture",
     location: "Hyderabad",
-    plotSize: "2200 sqft",
+    plotSize: "244 sqyd",
     builtUpArea: "4972 sqft",
     status: "Completed",
     architectureStyle: "Contemporary",
     description:
-      "A modern residential project that blends elegant architecture with natural elements. Featuring exposed brick detail, spacious balconies, large windows and lush greenery, the design creates a perfect balance of beauty, comfort, and functionality.",
+      "The residence explores the interplay of mass, void and spatial layering. The façade is articulated through exposed brick cladding, a sculptural perforated brick jaali, recessed balconies and clean-lined concrete frames, establishing a distinctive architectural identity. Strategically positioned openings, deep overhangs and integrated planter ledges introduce climatic responsiveness, while enhancing daylight, ventilation and privacy. The interplay of earthy textures, refined detailing and cascading greenery creates a sophisticated residential expression rooted in material authenticity and contemporary design sensibilities.",
     image: sravyaResidence1,
     alt: "Sravya Residence front elevation with terracotta brick facade, circular oculus window, and landscaped balconies",
     gallery: [
@@ -407,12 +406,12 @@ export const SEA_PROJECTS: SeaProject[] = [
     caption: "Where Classical elegance meets a Contemporary Expression",
     category: "architecture",
     location: "Hyderabad",
-    plotSize: "1820 sqft",
+    plotSize: "202 sqyd",
     builtUpArea: "5446.42 sqft",
     status: "Completed",
     architectureStyle: "Neo Classical",
     description:
-      "This residential facade pairs fluted pilasters, subtle cornices, and recessed balconies with dark-framed windows and wrought-iron railings for a quiet, composed street presence.",
+      "The design concept is rooted in symmetry, proportion and architectural hierarchy, expressed through a carefully composed façade featuring fluted pilasters, pronounced cornice profiles, recessed balconies and vertically articulated fenestrations. The interplay of classical mouldings, framed openings and ornamental wrought-iron railings establishes a refined architectural rhythm, lending the elevation a distinctive sense of order and permanence. The façade is conceived as a composition of layered architectural elements, where subtle projections, recessed volumes and intricate detailing create depth and a sophisticated play of light and shadow. A restrained palette of light-toned finishes is contrasted with dark-framed windows and decorative metalwork, enhancing the visual definition of each architectural element. The integration of contemporary spatial functionality with classical detailing results in a residence that balances heritage-inspired elegance with modern living, creating an enduring architectural character.",
     image: mallikarjunReddy1,
     alt: "Mallikarjun Reddy Residence daytime corner perspective showcasing neoclassical facade and wrought iron balconies",
     gallery: [
@@ -437,11 +436,11 @@ export const SEA_PROJECTS: SeaProject[] = [
     category: "architecture",
     location: "Ongole, Andhra Pradesh",
     architectureStyle: "Modern",
-    plotSize: "12,500 sqft",
+    plotSize: "1388 sqyd",
     builtUpArea: "10116 sqft",
     status: "Completed",
     description:
-      "Designed around climate, craft, and privacy, this brick-and-concrete residence balances open living with shaded refuge. A full-height jaali screen, deep overhangs, and recessed balconies temper the harsh sun while drawing natural light and breeze deep into the home.",
+      "The façade is composed through a sophisticated interplay of exposed brick masonry, textured concrete planes and bespoke perforated jaali screens, complemented by deep cantilevered projections, recessed fenestrations and sculptural volumes. These elements establish a layered architectural composition, accentuating the interplay of mass, void, texture and shadow. The intricately articulated brick screens extend beyond their aesthetic function, acting as passive climatic filters that temper solar exposure, encourage natural ventilation and introduce a dynamic play of light and shadow. The juxtaposition of tactile masonry, restrained concrete detailing and carefully proportioned volumes lends the residence a distinctive material character. Rooted in vernacular craftsmanship yet expressed through a contemporary architectural vocabulary, the design embodies understated sophistication, environmental sensitivity and enduring architectural elegance.",
     image: chandramouliArchMain,
     alt: "Chandramouli residence corner elevation featuring exposed terracotta brickwork, a full-height perforated brick jali screen, and diamond facade cutout",
     gallery: [
@@ -477,12 +476,12 @@ export const SEA_PROJECTS: SeaProject[] = [
     caption: "A refined composition of bold silhouettes and earthy finishes",
     category: "architecture",
     location: "Gadwal, Telangana",
-    plotSize: "4380 sqft",
+    plotSize: "486 sqyd",
     builtUpArea: "2680 sqft",
     status: "Ongoing",
     architectureStyle: "Modern",
     description:
-      "Defined by crisp architectural lines, expansive glass openings and a striking terracotta volume, this home brings together thoughtful design, natural light and lush green surroundings.",
+      "This residence is defined by a bold interplay of rectilinear volumes, floating roof planes and deep architectural overhangs. The façade composition juxtaposes textured terracotta finishes with refined concrete elements, creating a distinctive balance of earthy warmth and sculptural simplicity. Recessed balconies, expansive glazing and a statement brick-clad volume establish depth and visual hierarchy, while integrated landscape elements soften the built form. Thoughtfully proportioned openings and shaded transitional spaces enhance natural illumination, privacy and climatic responsiveness, resulting in an understated yet distinctive architectural expression.",
     image: matysaVillaArch1,
     alt: "Matysa Villa corner exterior elevation with cantilevered concrete roof, timber soffit, terracotta volume, double-height glazing, and tropical perimeter landscaping",
     gallery: [
@@ -498,51 +497,56 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "evergreen-nunna",
-    title: "Evergreen Nunna",
+    title: "Vanya Estates",
     caption: "Grounded in brick, framed in concrete.",
     category: "architecture",
     location: "Vijayawada",
-    plotSize: "138345 sqft",
-    status: "Completed",
+    plotSize: "3.17 acre",
+    status: "Conceptual",
     architectureStyle: "Modern",
     description:
-      "A gated residential community featuring brick façades, sloping rooflines, stone finishes, and lush landscaping, brought together through cohesive architecture, warm lighting, and thoughtfully designed outdoor spaces.",
+      "The design draws inspiration from contemporary vernacular architecture, translating familiar elements into a refined residential expression. A rhythmic composition of exposed brick façades, pitched roof profiles and stone-textured surfaces lends each residence a distinctive yet cohesive character. Layered elevations, recessed openings and carefully articulated rooflines create depth, shadow and visual interest, while integrated greenery softens the built form and strengthens the connection with nature. The master-planned streetscape is envisioned as an extension of the living environment, with landscaped avenues, pedestrian-friendly edges, ambient lighting and thoughtfully curated outdoor spaces. Together, these elements cultivate a sense of privacy, community and understated exclusivity. The design intent is to create more than a residential development — a thoughtfully composed neighbourhood where architectural character, landscape and contemporary living converge.",
     image: evergreenNunna1,
-    alt: "Evergreen Nunna clubhouse front elevation with curved concrete terraces, terracotta brick jali walls, planted balconies, and an arched brick drop-off portico",
+    alt: "Vanya Estates clubhouse front elevation with curved concrete terraces, terracotta brick jali walls, planted balconies, and an arched brick drop-off portico",
     gallery: [
       {
         image: evergreenNunna1,
-        alt: "Evergreen Nunna clubhouse front elevation with curved concrete terraces, perforated brick jali walls, and arched brick drop-off portico — view 01",
+        alt: "Vanya Estates clubhouse front elevation with curved concrete terraces, perforated brick jali walls, and arched brick drop-off portico — view 01",
       },
       {
         image: evergreenNunna2,
-        alt: "Evergreen Nunna pitched-roof brick and concrete villas with cascading balcony greenery along a palm-lined street — view 02",
+        alt: "Vanya Estates pitched-roof brick and concrete villas with cascading balcony greenery along a palm-lined street — view 02",
       },
       {
         image: evergreenNunna3,
-        alt: "Evergreen Nunna twilight perspective down the symmetrical residential avenue flanked by gabled brick villas and palms — view 03",
+        alt: "Vanya Estates twilight perspective down the symmetrical residential avenue flanked by gabled brick villas and palms — view 03",
       },
       {
         image: evergreenNunna4,
-        alt: "Evergreen Nunna full front elevation of the clubhouse showing symmetrical curved wings on flaring columns and central brick arches — view 04",
+        alt: "Vanya Estates full front elevation of the clubhouse showing symmetrical curved wings on flaring columns and central brick arches — view 04",
       },
       {
         image: evergreenNunna5,
-        alt: "Evergreen Nunna side perspective showcasing curving cantilevered concrete wings on sculptural flaring columns and vertical louver fins — view 05",
+        alt: "Vanya Estates side perspective showcasing curving cantilevered concrete wings on sculptural flaring columns and vertical louver fins — view 05",
       },
       {
         image: evergreenNunna6,
-        alt: "Evergreen Nunna villa front elevation comparison showing day and dusk views of the gabled brick and concrete facade with planted balcony — view 06",
+        alt: "Vanya Estates villa front elevation comparison showing day and dusk views of the gabled brick and concrete facade with planted balcony — view 06",
       },
     ],
   },
   {
     slug: "usha-guru",
     title: "Usha Guru",
-    caption: "Warm Brick Craft and Layered Living",
+    caption: "Beyond the conventional urban façade.",
     category: "architecture",
+    location: "Bangalore",
+    plotSize: "265 sqyd",
+    builtUpArea: "2403 sqft",
+    status: "Ongoing",
+    architectureStyle: "Modern",
     description:
-      "A multi-storey residential building combining a full-height perforated terracotta brick jali tower with dark-framed planter balconies, warm timber soffits, vertical staircase glazing, and geometric relief wall panelling.",
+      "The design explores a contemporary approach to urban residential architecture, using depth, proportion and material contrast to define the building’s character. A full-height terracotta brick jaali forms the central architectural feature, screening the staircase while facilitating natural light and ventilation. The façade is articulated through a combination of double-height frames, projecting balconies and recessed openings, creating a layered composition across the residential floors. Warm timber finishes and earthy accents complement the predominantly white exterior, while landscaped balconies introduce greenery at different levels. The design brings together functional requirements and architectural detailing to create a visually distinct residential building.",
     image: ushaGuru1,
     alt: "Usha Guru residential elevation featuring a perforated terracotta brick jali tower, planted balconies with timber soffits, and geometric relief paneling",
     gallery: [
@@ -567,10 +571,15 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "avani-architecture",
     title: "AVANI",
-    caption: "Cantilevered Stone, Terracotta and Tropical Calm",
+    caption: "Defined by form, enriched by nature.",
     category: "architecture",
+    location: "Vijayawada",
+    plotSize: "1632 sqyd",
+    builtUpArea: "7532 sqft",
+    status: "Ongoing",
+    architectureStyle: "Modern",
     description:
-      "A contemporary tropical residence pairing cantilevered grey stone volumes and terracotta wall planes with vertical timber louver screens, perforated terracotta blockwork, a shaded verandah, and a poolside garden deck.",
+      "Designed as a retreat amidst nature, this project draws its architectural character from a composition of horizontal volumes, deep overhangs and semi-open living spaces. The material palette combines exposed concrete, terracotta finishes, natural stone and timber screens, bringing warmth and texture to the built form. Solid walls along the street establish privacy, while expansive glazing and shaded verandahs open the residence towards landscaped spaces. Traditional jaali elements are reinterpreted within contemporary architecture, allowing filtered daylight and ventilation. The outdoor seating areas, landscaped terraces, swimming pool and water features extend the living experience beyond the building, strengthening the relationship between architecture and its natural surroundings.",
     image: avaniArch1,
     alt: "AVANI residence street elevation at dusk featuring twin cantilevered stone volumes, vertical timber louver screens, and a terracotta feature wall",
     gallery: [
@@ -599,10 +608,9 @@ export const SEA_PROJECTS: SeaProject[] = [
     category: "landscape",
     location: "Vijayawada",
     architectureStyle: "Cosmological Order",
-    plotSize: "2 Acres.",
-    status: "Completed",
+    status: "Ongoing",
     description:
-      "Inspired by the cosmic principles of 9 Grahas, 12 Rashi and 27 Nakshatras. This project translates the richness of Indian astronomical heritage into a thoughtfully curated landscape. The design brings together geometric patterns, radial pathways and interconnected green spaces, creating a harmonious composition that reflects the relationship between the cosmos, nature and human experience.",
+      "Inspired by the cosmic significance of the Nine Grahas, Twelve Rashis and Twenty-Seven Nakshatras, the landscape translates India's rich astronomical heritage into a contemporary spatial expression. A carefully orchestrated composition of radial pathways, geometric hardscape patterns and interconnected green spaces establishes a distinct spatial hierarchy, blending structured landscape elements with organic planting. Through the interplay of celestial symbolism, geometric articulation and verdant spaces, the design creates an immersive landscape that celebrates the timeless connection between the cosmos, nature and human experience.",
     image: naksthravnam1,
     alt: "Naksthravnam landscape sanctuary with expansive green lawns and pathways",
     gallery: [
@@ -625,7 +633,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Ongoing",
     architectureStyle: "Sculptural Campus Landscape",
     description:
-      "This project blends lush greenery, elegant pergolas and thoughtfully designed outdoor spaces. Creative garden courts offer designers an inspiring setting to develop ideas, while dedicated relaxation zones provide employees with spaces to unwind and rejuvenate.",
+      "The project integrates lush tropical planting, elegant pergola structures and thoughtfully articulated outdoor spaces to create a seamless dialogue between architecture and nature. Layered softscape, landscaped courtyards and carefully defined circulation pathways establish a rich spatial experience, balancing openness, enclosure and visual connectivity. Creative garden courts serve as immersive outdoor workspaces, offering designers an inspiring setting for creative exploration and the development of ideas. Complementary relaxation zones, shaded seating pockets and thoughtfully integrated landscape elements provide employees with tranquil spaces to pause, unwind and rejuvenate. The landscape transforms the workplace into an engaging environment where creativity, well-being and nature converge.",
     image: laitonCrafts1,
     alt: "Laiton Crafts grand entrance gate and signature marquee canopy",
     gallery: [
@@ -662,7 +670,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Completed",
     architectureStyle: "Tropical Mediterranean",
     description:
-      "A semi-covered courtyard lounge pairing patterned stone paving, arched niches, and built-in greenery with a green stone bar, cane swing, and open views into surrounding trees. Designed for easy gatherings and quiet downtime under warm, layered lighting.",
+      "Designed as an immersive courtyard experience, this semi-open lounge celebrates the interplay of architecture, natural materials and landscape. Patterned stone flooring, sculpted arched niches and integrated planters establish a distinctive spatial identity, complemented by a statement green stone bar counter and a suspended cane swing. Open visual connections to the surrounding greenery create a seamless indoor-outdoor relationship, while layered ambient lighting and warm material tones lend the space an intimate and inviting character. Thoughtfully curated for relaxed social gatherings and moments of quiet retreat, the courtyard embodies a refined approach to contemporary outdoor living.",
     image: mallikarjunLandscape1,
     alt: "Mallikarjun Reddy Residence courtyard landscape with illuminated neoclassical arches, marble sculpture, and mosaic stone terrace",
     gallery: [
@@ -694,7 +702,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Ongoing",
     architectureStyle: "Contemporary Lush Villa Garden",
     description:
-      "Stepping stones set into green lawn wind through layered tropical planting to connect quiet outdoor seating with a sculpted timber feature wall. Soft evening lighting warms the grey stone and foliage, creating a calm retreat after dusk.",
+      "Natural stone stepping pads, set within a lush green lawn, form an elegant pedestrian pathway that meanders through carefully curated tropical planting, leading to an intimate outdoor seating space. A sculptural timber feature wall lends the setting a distinctive architectural identity, while the interplay of textured stone, natural timber and verdant foliage creates a rich yet understated material palette. As dusk settles, subtle landscape illumination accentuates the textures of the foliage, defines the pathway and casts a warm glow across the seating area. Through a considered composition of softscape, hardscape and ambient lighting, the landscape transforms into an inviting sanctuary for relaxation and quiet reflection — an elegant expression of contemporary outdoor living.",
     image: matysaLandscape1,
     alt: "Matysa Villa stepping-stone tropical lawn garden leading to an outdoor cinema deck and fire-pit seating at dusk",
     gallery: [
@@ -714,68 +722,71 @@ export const SEA_PROJECTS: SeaProject[] = [
   },
   {
     slug: "evergreen-nunna-landscape",
-    title: "Evergreen Nunna",
+    title: "Vanya Estates",
     caption: "A journey through pergolas, bridges, and quiet sanctuaries.",
     category: "landscape",
     location: "Vijayawada",
     plotSize: "138345 sqft",
-    status: "Completed",
+    status: "Conceptual",
     architectureStyle: "Sensory Garden",
     description:
-      "Waterfront walks, shaded pavilions, and layered gardens wind through calm waterways, lawns, and quiet seating across a gated community landscape. Warm evening light turns the paths and water edges into an easy place to unwind outdoors.",
+      "The landscape is envisioned as a tranquil waterfront retreat, where meandering promenades, shaded pavilion structures and layered garden compositions shape a sequence of immersive outdoor spaces within the gated community. Serene water bodies, expansive lawns and curated planting establish a harmonious balance between open vistas and intimate landscaped enclaves, while thoughtfully positioned seating pockets create inviting spaces for pause and interaction. Defined pathways trace the water edges, connecting recreational greens, sheltered gathering spaces and quiet retreats through a cohesive landscape framework. As dusk settles, ambient landscape illumination accentuates the textures of the planting, highlights the waterfront edges and lends the pathways a warm, inviting character. The result is a thoughtfully articulated outdoor environment that brings together spatial continuity, natural serenity and a refined sense of community living.",
     image: evergreenNunnaLandscape9,
-    alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset",
+    alt: "Vanya Estates bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset",
     gallery: [
       {
         image: evergreenNunnaLandscape9,
-        alt: "Evergreen Nunna bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset — view 01",
+        alt: "Vanya Estates bougainvillea-draped arched trellis walkway illuminated by hanging lanterns at sunset — view 01",
       },
       {
         image: evergreenNunnaLandscapeMain,
-        alt: "Evergreen Nunna circular Buddha meditation court with tiered stone water rings and curved timber pergolas — view 02",
+        alt: "Vanya Estates circular Buddha meditation court with tiered stone water rings and curved timber pergolas — view 02",
       },
       {
         image: evergreenNunnaLandscape1,
-        alt: "Evergreen Nunna sunset garden promenade flanked by perforated leaf sculptures, illuminated portals, and canopy towers — view 03",
+        alt: "Vanya Estates sunset garden promenade flanked by perforated leaf sculptures, illuminated portals, and canopy towers — view 03",
       },
       {
         image: evergreenNunnaLandscape2,
-        alt: "Evergreen Nunna circular red-roofed vine-wrapped gazebo with hanging rattan lanterns on a sunlit lawn — view 04",
+        alt: "Vanya Estates circular red-roofed vine-wrapped gazebo with hanging rattan lanterns on a sunlit lawn — view 04",
       },
       {
         image: evergreenNunnaLandscape3,
-        alt: "Evergreen Nunna curvilinear children's play park with timber log amphitheater edging and hedge maze — view 05",
+        alt: "Vanya Estates curvilinear children's play park with timber log amphitheater edging and hedge maze — view 05",
       },
       {
         image: evergreenNunnaLandscape4,
-        alt: "Evergreen Nunna aerial view of the canal island gazebo, circular plaza, and stepped waterfront terraces — view 06",
+        alt: "Vanya Estates aerial view of the canal island gazebo, circular plaza, and stepped waterfront terraces — view 06",
       },
       {
         image: evergreenNunnaLandscape5,
-        alt: "Evergreen Nunna arched timber footbridge leading to a two-tiered tiled octagonal gazebo over the canal — view 07",
+        alt: "Vanya Estates arched timber footbridge leading to a two-tiered tiled octagonal gazebo over the canal — view 07",
       },
       {
         image: evergreenNunnaLandscape6,
-        alt: "Evergreen Nunna covered tiled-roof stone bridge linking a brick-paved tree court to a curved stone amphitheater — view 08",
+        alt: "Vanya Estates covered tiled-roof stone bridge linking a brick-paved tree court to a curved stone amphitheater — view 08",
       },
       {
         image: evergreenNunnaLandscape7,
-        alt: "Evergreen Nunna aerial masterplan perspective of the central canal park, stepped water ghats, and avenue — view 09",
+        alt: "Vanya Estates aerial masterplan perspective of the central canal park, stepped water ghats, and avenue — view 09",
       },
       {
         image: evergreenNunnaLandscape8,
-        alt: "Evergreen Nunna waterfront deck with twin timber pergolas, stone stepped ghats descending to the water, and central palm planter — view 10",
+        alt: "Vanya Estates waterfront deck with twin timber pergolas, stone stepped ghats descending to the water, and central palm planter — view 10",
       },
     ],
   },
   {
     slug: "avani",
     title: "AVANI",
-    caption: "Tropical Calm, Structured in Stone and Canopy",
+    caption: "An expression of tropical tranquillity.",
     category: "landscape",
-    architectureStyle: "Tropical Estate Landscape",
+    location: "Vijayawada",
+    plotSize: "14686 sqft",
+    status: "Conceptual",
+    architectureStyle: "Contemporary Lush Villa Garden",
     description:
-      "Framed by flowering jacaranda and royal palms, layered lawns, stepped concrete terraces, an overflowing stone fountain court, and a timber-decked poolside retreat create a tranquil tropical estate garden.",
+      "The landscape is designed as a tropical retreat, with lush greenery, open lawns and shaded pathways shaping the outdoor experience. Layered planting combines tall palms, flowering trees, ornamental shrubs and dense ground covers to create privacy, shade and seasonal colour. The central lawn, landscaped courtyards, terraced greens and poolside garden offer distinct spaces for relaxation and recreation. Natural stone paving, grass-jointed pathways and timber decking complement the planting palette, while dense vegetation separates pedestrian areas from vehicular movement. Thoughtfully positioned landscape lighting highlights the foliage and pathways, extending the outdoor experience into the evening.",
     image: avaniPool,
     alt: "AVANI poolside garden retreat with timber deck, flowering gulmohar tree, royal palms, and tropical border plantings",
     gallery: [
@@ -831,7 +842,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     plotSize: "12,500 sqft",
     status: "Completed",
     description:
-      "A beautiful home with elegant marble, warm wooden finishes, and carefully chosen details, creating a cosy and welcoming space with a touch of luxury.",
+      "The residence is conceived as a refined expression of contemporary luxury, where elegant materiality, thoughtful planning and warm textures create a seamless living experience. Rich marble surfaces lend timeless sophistication, while bespoke wooden finishes introduce warmth and visual depth. Carefully considered proportions, fluid transitions and a harmonious balance of openness and intimacy enhance the character of each space. A restrained palette, refined detailing and tactile finishes bring cohesion to the interiors, creating an atmosphere that is both sophisticated and welcoming. The result is a home where contemporary elegance meets everyday comfort.",
     image: chandramouli1,
     alt: "Chandramouli master bedroom with bookmatched marble accent wall and custom lighting",
     gallery: [
@@ -861,7 +872,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Ongoing",
     architectureStyle: "Contemporary Luxury",
     description:
-      "A beautifully curated home featuring rich wooden textures, elegant neutral tones, and bespoke detailing. Subtle warmth, understated luxury, and timeless elegance come together to create a welcoming living experience.",
+      "The interiors unfold as a warm and elegant composition of rich wooden textures, muted neutral tones and bespoke craftsmanship. Natural materiality takes centre stage, with expressive wood finishes bringing depth and character, while soft tonal layers create a serene and inviting ambience. Custom-designed joinery, refined surface treatments and thoughtfully curated details lend each space a distinctive sense of sophistication without compromising its warmth. Subtle contrasts in texture, carefully balanced proportions and ambient lighting enrich the sensory experience, creating interiors that feel both intimate and effortlessly refined. Every element is thoughtfully composed to evoke a sense of quiet luxury, resulting in a home where timeless elegance and contemporary comfort come together beautifully.",
     image: kishoreDuplex1,
     alt: "Kishore Jain Duplex planted courtyard with stone paving, built-in bench seating and a low water basin",
     gallery: [
@@ -890,7 +901,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Completed",
     architectureStyle: "Modern Classic",
     description:
-      "A sophisticated contemporary interior blending elegant classic detailing with modern functionality. The project features a refined muted colour palette, luxurious finishes, and thoughtfully designed spaces that balance comfort, aesthetics, and practicality.",
+      "An exquisite fusion of classic sophistication and contemporary design, this residence reflects a refined approach to modern living. Defined by a muted colour palette, luxurious material finishes, and elegant architectural detailing, the interiors establish a seamless balance between timeless aesthetics and everyday functionality. Curated furnishings, rich textures, and subtle classical accents add depth and character, while clean lines and thoughtfully integrated elements lend a contemporary sensibility. Layered lighting and harmonious material combinations further enhance the ambience, creating an atmosphere of understated luxury and warmth.",
     image: mallikarjunInterior1,
     alt: "Mallikarjun Reddy Residence living lounge with botanical palm mural, olive velvet sofa, and timber screen divider",
     gallery: [
@@ -930,7 +941,7 @@ export const SEA_PROJECTS: SeaProject[] = [
     status: "Ongoing",
     architectureStyle: "Contemporary Biophilic",
     description:
-      "A calm, modern, nature-led home where sunlit double-height living areas, indoor gardens, and warm wood textures ease the boundary between inside and out.",
+      "A contemporary residence conceived around the principles of openness, natural light, and biophilic design. Expansive double-height living spaces, integrated indoor gardens, and warm wooden textures establish a seamless connection between the built environment and nature. An earthy material palette, clean architectural lines, and carefully framed views create a sense of visual continuity and understated elegance. Thoughtfully composed interiors balance spatial openness with intimate moments of retreat, while natural illumination and organic elements bring warmth and tranquillity into everyday living. The result is a refined, nature-inspired home where architecture and landscape come together to create a serene and immersive living experience.",
     image: matysaVilla1,
     alt: "Matysa Villa double-height atrium with sculptural floating timber staircase, organic wave lighting, and perforated brick jali screen",
     gallery: [
@@ -963,14 +974,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "srinidhi-weekend-homes",
     title: "AVANI",
-    caption: "Warm Cane, Timber and Light Crafted for Weekend Living",
+    caption: "An interior shaped by nature and craft.",
     category: "interior",
     location: "Vijayawada",
     plotSize: "7532 sqft",
     status: "Ongoing",
-    architectureStyle: "Contemporary Luxury",
+    architectureStyle: "Modern",
     description:
-      "Designed for serene weekend living, this contemporary residence pairs natural woven cane and fluted glass screens with warm timber joinery, a sculptural spiral staircase, sunlit skylights, indoor planted baths, and a terracotta-clad terrace bar lounge.",
+      "The interiors are inspired by Balinese design, with a focus on natural materials, warm colours and comfortable living. Timber, woven cane, terracotta and stone finishes create a consistent theme throughout the residence. Large windows and open balconies allow natural light to enter the spaces while offering views of the surrounding greenery. The furniture, ceiling details and handcrafted lighting complement the tropical setting. The overall design maintains a sense of simplicity and warmth, creating a relaxed atmosphere.",
     image: srinidhi1,
     alt: "AVANI split-level living room with cane-and-fluted-glass partitions, linear fireplace, and spiral timber staircase",
     gallery: [
@@ -1067,10 +1078,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "manjunath-interiors",
     title: "Manjunath Interiors",
-    caption: "Refined Workspaces Shaped by Material Warmth and Precision",
+    caption: "Designed for work, detailed for experience.",
     category: "interior",
+    location: "Vijayawada",
+    plotSize: "2200 sqft",
+    status: "Completed",
+    architectureStyle: "Modern",
     description:
-      "A contemporary corporate office interior designed for Manjunatha Constructions, pairing backlit stone and green marble feature walls, sculpted acoustic ceilings, warm timber cabinetry, recessed indoor greenery, and tailored executive cabins.",
+      "The office interiors offer a contemporary workplace experience that balances professionalism with warmth and comfort. An illuminated mountain-inspired feature wall defines the reception, creating a welcoming first impression. The spatial arrangement gradually transitions from informal visitor areas to private executive cabins, each with a distinct character. Timber finishes, textured surfaces, geometric patterns and subtle colour accents enrich the interiors, while natural daylight and integrated greenery soften the working environment. The design brings together functionality and visual character to create an engaging everyday workplace.",
     image: manjunathInt1,
     alt: "Manjunath Interiors reception and lounge featuring backlit contour feature wall, sage marble backdrop, fluted counter, and blue sofa",
     gallery: [
@@ -1111,10 +1126,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "pavani-residence",
     title: "Pavani Residence",
-    caption: "Warm Teakwood Craft and Calm Residential Elegance",
+    caption: "Tradition woven into contemporary living.",
     category: "interior",
+    location: "Hyderabad",
+    plotSize: "1430 sqft",
+    status: "Completed",
+    architectureStyle: "Modern",
     description:
-      "A bespoke residential interior blending warm teakwood joinery, traditional Indian art, fluted and chevron-grooved cabinetry, serene four-poster and twin bedrooms, a sunlit study nook, and a backlit fluted-glass pooja pavilion.",
+      "Rooted in contemporary Indian living, the interiors balance modern simplicity with the warmth of familiar materials and traditional details. Rich walnut finishes, fluted surfaces, ribbed glass and subtle marble accents add depth to a soft, neutral colour palette. The living and dining spaces are designed for everyday interactions, while the bedrooms offer a more intimate and restful atmosphere. Custom-crafted furniture, concealed storage and integrated window seating make thoughtful use of the available space. Traditional artwork and a softly illuminated puja unit bring a personal and cultural identity to the home. Throughout the residence, natural daylight and carefully layered lighting highlight the textures and detailing, creating interiors that feel elegant, comfortable and effortlessly lived-in.",
     image: pavani1,
     alt: "Pavani Residence living room featuring a large traditional procession painting above a linen sofa, solid teak coffee table, and open wooden shelf divider",
     gallery: [
@@ -1171,10 +1190,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "sweet-stories",
     title: "Sweet Stories",
-    caption: "Whimsical Patisserie Interiors Where Storytelling Meets Hospitality",
+    caption: "Timeless arches, playful interiors.",
     category: "interior",
+    location: "Hyderabad",
+    plotSize: "1730 sqft",
+    status: "Completed",
+    architectureStyle: "Modern",
     description:
-      "Designed for The Sweet Stories Café, Patisserie & Desserts, this vibrant commercial interior blends gold-trimmed neoclassical counter arches, sage and pastel wainscoting, bespoke booth lounges framed by starry castle and hearth murals, and a pastel kids' play nook.",
+      "The café interiors combine classical European design elements with a contemporary and playful theme. Arched openings, decorative mouldings, pastel colours and timber finishes create a warm and inviting atmosphere. The layout includes comfortable seating booths, casual dining spaces, confectionery display counters and a dedicated children's play area. Customised wall art and furniture bring a unique character to each space, while warm lighting and subtle gold accents highlight the interior details. The overall design focuses on comfort, functionality and creating an enjoyable dining experience for families.",
     image: sweetStories1,
     alt: "Sweet Stories patisserie interior showcasing white-and-gold arched pastry and mocktail counters with central circular signage",
     gallery: [
@@ -1231,10 +1254,14 @@ export const SEA_PROJECTS: SeaProject[] = [
   {
     slug: "kanakadurga-enterprises",
     title: "Kanakadurga Enterprises",
-    caption: "Biophilic Workspaces Shaped by Light and Greenery",
+    caption: "Where work meets the tranquillity of nature.",
     category: "interior",
+    location: "Vijayawada",
+    plotSize: "2180 sqft",
+    status: "Completed",
+    architectureStyle: "Modern",
     description:
-      "A biophilic corporate office interior for Kanakadurga Enterprises, transforming a multi-bay floor plate with a skylit palm-mural corridor, hanging indoor greenery, sage and terracotta accent walls, a sunlit marble-and-wood lift lobby, and tailored executive cabins.",
+      "Nature becomes an integral part of the workplace rather than an element of decoration. The interiors are organised around a continuous green corridor, with tropical murals, integrated planters and suspended greenery bringing a garden-like experience into the office. A palette of sage green, deep teal, mustard and light timber introduces colour without overwhelming the professional setting. Linear workstations, glazed partitions and clear circulation establish an efficient spatial arrangement while maintaining visual openness. The interplay of natural light, greenery and contemporary detailing creates a refreshing work environment that moves away from the rigidity of conventional office interiors.",
     image: kanakadurga1,
     alt: "Kanakadurga Enterprises skylit office workstation aisle lined with palm mural, potted greenery, hanging pothos baskets, and timber desks",
     gallery: [
@@ -1305,6 +1332,10 @@ export function getProject(slug: string) {
       (slug === "ushaguru" && project.slug === "usha-guru") ||
       (slug === "kanakadurga" && project.slug === "kanakadurga-enterprises") ||
       (slug === "kankadurga-enterprises" && project.slug === "kanakadurga-enterprises") ||
+      (slug === "brindavan-enclave" && project.slug === "rega-prime") ||
+      (slug === "ksh-central-skylight" && project.slug === "krishna-sindhura-hospital") ||
+      (slug === "vanya-estates" && project.slug === "evergreen-nunna") ||
+      (slug === "vanya-estates-landscape" && project.slug === "evergreen-nunna-landscape") ||
       (slug === "sindhura-hospital" && project.slug === "krishna-sindhura-hospital"),
   );
 }
