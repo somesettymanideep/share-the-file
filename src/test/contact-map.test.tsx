@@ -23,6 +23,9 @@ describe("Contact presence map", () => {
     expect(screen.queryByRole("tab", { name: "Branches" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Projects" })).toBeNull();
 
+    expect(screen.getByRole("heading", { name: "Hyderabad" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Vijayawada" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Bangalore" })).toBeTruthy();
     expect(screen.getByText(/Begumpet Main Road, Hyderabad/)).toBeTruthy();
     expect(screen.getByText(/BENZ Circle, Vijayawada/)).toBeTruthy();
     expect(screen.getByText(/Dummy Address — Bangalore, Karnataka/)).toBeTruthy();
@@ -30,14 +33,14 @@ describe("Contact presence map", () => {
 
   it("highlights a pin when clicking its office card and restores all office states on Our Locations click without opening a tooltip", () => {
     render(<ContactLocations />);
-    const vijayawadaCardButton = screen.getByRole("button", { name: /Vijayawada Branch.*BENZ Circle/ });
-    const vijayawadaPin = screen.getByRole("button", { name: "Vijayawada Branch, Vijayawada, Andhra Pradesh" });
+    const vijayawadaCardButton = screen.getByRole("button", { name: /Vijayawada.*BENZ Circle/ });
+    const vijayawadaPin = screen.getByRole("button", { name: "Vijayawada, Vijayawada, Andhra Pradesh" });
     fireEvent.click(vijayawadaCardButton);
     expect(vijayawadaCardButton.getAttribute("aria-pressed")).toBe("true");
     expect(vijayawadaPin.getAttribute("aria-pressed")).toBe("true");
     expect(screen.queryByRole("status")).toBeNull();
 
-    fireEvent.mouseEnter(screen.getByRole("button", { name: "Corporate Office, Hyderabad, Telangana" }));
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "Hyderabad, Hyderabad, Telangana" }));
     expect(screen.getByRole("status").textContent).toContain("Hyderabad");
 
     fireEvent.click(screen.getByRole("tab", { name: "Our Locations" }));
@@ -46,9 +49,9 @@ describe("Contact presence map", () => {
   });
 
   it.each([
-    ["Corporate Office, Hyderabad, Telangana", "Hyderabad"],
-    ["Vijayawada Branch, Vijayawada, Andhra Pradesh", "Vijayawada"],
-    ["Bangalore Branch, Bangalore, Karnataka", "Bangalore"],
+    ["Hyderabad, Hyderabad, Telangana", "Hyderabad"],
+    ["Vijayawada, Vijayawada, Andhra Pradesh", "Vijayawada"],
+    ["Bangalore, Bangalore, Karnataka", "Bangalore"],
   ])("shows %s pin details only during hover or keyboard focus", (pinLabel, expectedCity) => {
     render(<ContactLocations />);
     const pin = screen.getByRole("button", { name: pinLabel });

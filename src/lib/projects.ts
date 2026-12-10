@@ -55,6 +55,9 @@ import laitonCrafts6 from "@/assets/lation-crafts-01.png";
 import laitonCrafts7 from "@/assets/lation-crafts-02.png";
 import laitonCrafts8 from "@/assets/lation-crafts-03.png";
 import laitonCrafts9 from "@/assets/lation-crafts-04.png";
+import laitonCrafts10 from "@/assets/lotion-crafts-site-image-two.png";
+import laitonCrafts11 from "@/assets/lotion-crafts-site-two.jpg";
+import laitonCrafts12 from "@/assets/lotion-crafts-siteone.jpeg";
 import kishoreDuplex1 from "@/assets/kishore-jain-duplex-main.png";
 import kishoreDuplex2 from "@/assets/sea-project-kishore-jain-duplex-02.webp";
 import kishoreDuplex3 from "@/assets/sea-project-kishore-jain-duplex-03.webp";
@@ -66,6 +69,8 @@ import kishoreDuplex8 from "@/assets/sea-project-kishore-jain-duplex-08.webp";
 import kishoreDuplex9 from "@/assets/sea-project-kishore-jain-duplex-09.webp";
 import sravyaResidence1 from "@/assets/sravya-three.png";
 import sravyaResidence2 from "@/assets/sravya-one.png";
+import sravyaResidence3 from "@/assets/sravya-residence-site-one.png";
+import sravyaResidence4 from "@/assets/sravya-residence-site-two.png";
 import mallikarjunReddy1 from "@/assets/malikarjun-reddy-one.png";
 import mallikarjunReddy2 from "@/assets/malikarjun-reddy-two.png";
 import mallikarjunReddy3 from "@/assets/Mallikarjun-reddy-site.png";
@@ -77,6 +82,7 @@ import mallikarjunInterior5 from "@/assets/malikarjun-reddy-interior-five.png";
 import mallikarjunLandscape1 from "@/assets/malikarjun-reddy-landscape-three.png";
 import mallikarjunLandscape2 from "@/assets/malikarjun-reddy-landscape-two.png";
 import mallikarjunLandscape3 from "@/assets/malikarjun-reddy-landscape-one.png";
+import mallikarjunLandscape4 from "@/assets/Mallikarjun-Reddy-landscape-siteimage .jpeg";
 import matysaVillaArch1 from "@/assets/matysa-villa-arch.png";
 import matysaVillaArch2 from "@/assets/matysa-villa-two-arch.png";
 import evergreenNunna1 from "@/assets/Nunna-architecture-main.png";
@@ -85,6 +91,14 @@ import evergreenNunna3 from "@/assets/Nunna-architecture-three.png";
 import evergreenNunna4 from "@/assets/Nunna-architecture-four.png";
 import evergreenNunna5 from "@/assets/Nunna-architecture-five.png";
 import evergreenNunna6 from "@/assets/evergreen-nunna-arch-last.png";
+import ushaGuru1 from "@/assets/usha-archiecture-main.png";
+import ushaGuru2 from "@/assets/usha-archietcture-one.png";
+import ushaGuru3 from "@/assets/usha-archietcture-site-image.jpeg";
+import ushaGuru4 from "@/assets/usha-archietcture-site-two.jpeg";
+import avaniArch1 from "@/assets/avani-archietcture-main.png";
+import avaniArch2 from "@/assets/avani-archietcture-one.png";
+import avaniArch3 from "@/assets/avani-archietcture-two.png";
+import avaniArch4 from "@/assets/avani-archietcture-three.png";
 import matysaLandscape1 from "@/assets/matysa-landscape-main.png";
 import matysaLandscape2 from "@/assets/matysa-landscape-two.png";
 import matysaLandscape3 from "@/assets/matysa-landscape-three.png";
@@ -137,17 +151,11 @@ import srinidhi21 from "@/assets/avani-interior-righteen.png";
 import srinidhi22 from "@/assets/avani-interior-twenty.png";
 import manjunathInt1 from "@/assets/manjunath-interiorstwo.png";
 import manjunathInt2 from "@/assets/manjunath-interiorsthree.png";
-import manjunathInt3 from "@/assets/manjunath-interiorsseven.png";
 import manjunathInt4 from "@/assets/manjunath-interiorsone (6).png";
 import manjunathInt5 from "@/assets/manjunath-interiorsone (5).png";
 import manjunathInt6 from "@/assets/manjunath-interiorsone (4).png";
-import manjunathInt7 from "@/assets/manjunath-interiorsone (3).png";
-import manjunathInt8 from "@/assets/manjunath-interiorsone (2).png";
 import manjunathInt9 from "@/assets/manjunath-interiorsone (1).png";
 import manjunathInt10 from "@/assets/manjunath-interiorsnine.png";
-import manjunathInt11 from "@/assets/manjunath-interiorsix.png";
-import manjunathInt12 from "@/assets/manjunath-interiorsgour.png";
-import manjunathInt13 from "@/assets/manjunath-interiorsfive.png";
 import manjunathInt14 from "@/assets/manjunath-interiorseight.png";
 import pavani1 from "@/assets/pavani-resisdance.png";
 import pavani2 from "@/assets/pavani-resisdancetwo.png";
@@ -166,15 +174,21 @@ import sweetStories3 from "@/assets/sweet-stories-interiors-three.png";
 import sweetStories4 from "@/assets/sweet-stories-interiors-four.png";
 import sweetStories6 from "@/assets/sweet-stories-interiors-six.png";
 import sweetStories7 from "@/assets/sweet-stories-interiors-seven.png";
-import sweetStories9 from "@/assets/sweet-stories-interiors-nine.png";
 import sweetStories10 from "@/assets/sweet-stories-interiors-ten.png";
-import sweetStories11 from "@/assets/sweet-stories-interiors-eleven.png";
-import sweetStories12 from "@/assets/sweet-stories-interiors-tweleve.png";
 import sweetStories13 from "@/assets/sweet-stories-interiors-thirteen.png";
 import sweetStories14 from "@/assets/sweet-stories-interiors-gourteen.png";
 import sweetStories15 from "@/assets/sweet-stories-interiors-fifteen.png";
 import sweetStories16 from "@/assets/sweet-stories-interiors-sixteen.png";
 import sweetStories17 from "@/assets/sweet-stories-interiors-seventeen.png";
+import kanakadurga1 from "@/assets/kankadurga-interiors-one.png";
+import kanakadurga2 from "@/assets/kankadurga-interiors-two.png";
+import kanakadurga3 from "@/assets/kankadurga-interiors-three.png";
+import kanakadurga4 from "@/assets/kankadurga-interiors-four.png";
+import kanakadurga5 from "@/assets/kankadurga-interiors-five.png";
+import kanakadurga6 from "@/assets/kankadurga-interiors-six.png";
+import kanakadurga7 from "@/assets/kankadurga-interiors-seven.png";
+import kanakadurga8 from "@/assets/kankadurga-site-one.png";
+import kanakadurga9 from "@/assets/kankadurga-site-two.png";
 import chandramouliFloorPlan from "@/assets/CHANDRAMOULI RESIDENCE  floor- plan.png";
 import kishoreJainFloorPlan from "@/assets/KISHORE JAIN  floor plan.png";
 import mallikarjunFloorPlan from "@/assets/MALLIKARJUN REDDY  floor plan.png";
@@ -377,6 +391,14 @@ export const SEA_PROJECTS: SeaProject[] = [
         image: sravyaResidence2,
         alt: "Sravya Residence corner perspective with perforated brick jali screen and rooftop spiral staircase — view 02",
       },
+      {
+        image: sravyaResidence3,
+        alt: "Sravya Residence dual-view site progress showing terracotta brick jali panels, bamboo scaffolding, cantilevered balcony box, and slatted gate — view 03",
+      },
+      {
+        image: sravyaResidence4,
+        alt: "Sravya Residence dual-view site perspective showcasing the circular oculus brick facade, grey upper volumes, entrance gate, and jali wall — view 04",
+      },
     ],
   },
   {
@@ -515,6 +537,62 @@ export const SEA_PROJECTS: SeaProject[] = [
     ],
   },
   {
+    slug: "usha-guru",
+    title: "Usha Guru",
+    caption: "Warm Brick Craft and Layered Living",
+    category: "architecture",
+    description:
+      "A multi-storey residential building combining a full-height perforated terracotta brick jali tower with dark-framed planter balconies, warm timber soffits, vertical staircase glazing, and geometric relief wall panelling.",
+    image: ushaGuru1,
+    alt: "Usha Guru residential elevation featuring a perforated terracotta brick jali tower, planted balconies with timber soffits, and geometric relief paneling",
+    gallery: [
+      {
+        image: ushaGuru1,
+        alt: "Usha Guru front and side elevations featuring a perforated terracotta brick jali tower, planted cantilevered balconies with timber soffits, and geometric facade relief — view 01",
+      },
+      {
+        image: ushaGuru2,
+        alt: "Usha Guru corner and rear elevations showcasing recessed corner terraces, terracotta brick jali, chevron wall paneling, and perimeter streetscape — view 02",
+      },
+      {
+        image: ushaGuru3,
+        alt: "Usha Guru site construction progress showing concrete columns wrapped in curing hessian and blockwork partition walls — view 03",
+      },
+      {
+        image: ushaGuru4,
+        alt: "Usha Guru site foundation and slab concreting work with column reinforcement cages and construction crew — view 04",
+      },
+    ],
+  },
+  {
+    slug: "avani-architecture",
+    title: "AVANI",
+    caption: "Cantilevered Stone, Terracotta and Tropical Calm",
+    category: "architecture",
+    description:
+      "A contemporary tropical residence pairing cantilevered grey stone volumes and terracotta wall planes with vertical timber louver screens, perforated terracotta blockwork, a shaded verandah, and a poolside garden deck.",
+    image: avaniArch1,
+    alt: "AVANI residence street elevation at dusk featuring twin cantilevered stone volumes, vertical timber louver screens, and a terracotta feature wall",
+    gallery: [
+      {
+        image: avaniArch1,
+        alt: "AVANI street elevation at dusk showing cantilevered stone-clad upper volumes, timber louver terrace screen, stone wall, and terracotta facade plane — view 01",
+      },
+      {
+        image: avaniArch2,
+        alt: "AVANI aerial twilight perspective showcasing the glazed cantilevered master suite, upper terrace deck, stepped lawn entry, and timber-decked swimming pool — view 02",
+      },
+      {
+        image: avaniArch3,
+        alt: "AVANI corner architectural perspective highlighting the cantilevered bedroom box, upper timber-screened terrace dining, cobblestone wall, and backlit terracotta block lounge — view 03",
+      },
+      {
+        image: avaniArch4,
+        alt: "AVANI arrival court centered on a circular overflowing fountain facing the shaded verandah, carved entry doors, illuminated terracotta block screen, and upper wooden lattice — view 04",
+      },
+    ],
+  },
+  {
     slug: "naksthravnam",
     title: "Naksthravnam",
     caption: "Rooted in heritage, designed for tranquillity",
@@ -560,6 +638,18 @@ export const SEA_PROJECTS: SeaProject[] = [
       { image: laitonCrafts7, alt: "Laiton Crafts industrial frontage with golden sculptural art installations — view 03" },
       { image: laitonCrafts8, alt: "Laiton Crafts driveway promenade with circular seating pods and blooming trees — view 04" },
       { image: laitonCrafts9, alt: "Laiton Crafts courtyard garden with timber pergola and manicured hedges — view 05" },
+      {
+        image: laitonCrafts10,
+        alt: "Laiton Crafts site progress along the facility facade showing brick planter steps, glazed windows, and corrugated metal cladding — view 10",
+      },
+      {
+        image: laitonCrafts11,
+        alt: "Laiton Crafts perimeter compound wall site view showing painted masonry boundary wall with pilasters and fencing brackets — view 11",
+      },
+      {
+        image: laitonCrafts12,
+        alt: "Laiton Crafts site entrance showing the guard pavilion, slatted metal gate, and facility frontage with Laiton Crafts signage — view 12",
+      },
     ],
   },
   {
@@ -587,6 +677,10 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: mallikarjunLandscape3,
         alt: "Mallikarjun Reddy Residence cinema pavilion with grid-iron glass facade overlooking the landscaped courtyard — view 03",
+      },
+      {
+        image: mallikarjunLandscape4,
+        alt: "Mallikarjun Reddy Residence courtyard site progress showing plastered perimeter walls, concrete overhead beam, and bamboo scaffolding — view 04",
       },
     ],
   },
@@ -989,10 +1083,6 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Manjunath Interiors main reception with backlit diagonal stone wall showcasing MC Manjunatha Constructions logo, trophy shelves, and hardwood slat door — view 02",
       },
       {
-        image: manjunathInt3,
-        alt: "Manjunath Interiors reception corridor with mustard lounge sofa, backlit wall relief, sage marble counter backdrop, and brochure display — view 03",
-      },
-      {
         image: manjunathInt4,
         alt: "Manjunath Interiors waiting area anchored by a mustard tufted sofa against layered backlit mountain-silhouette panelling and slatted wood door — view 04",
       },
@@ -1005,32 +1095,12 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Manjunath Interiors cabin lounge nook featuring light-oak credenza, blue fabric loveseat under architectural art, and Venetian window blinds — view 06",
       },
       {
-        image: manjunathInt7,
-        alt: "Manjunath Interiors manager lounge pairing deep-toned teak cabinetry, sculpted ceiling, blue loveseat, and chevron stone feature wall — view 07",
-      },
-      {
-        image: manjunathInt8,
-        alt: "Manjunath Interiors sunlit office lounge with honey-oak overhead cabinets, warm under-cabinet lighting, blue loveseat, and marble floor — view 08",
-      },
-      {
         image: manjunathInt9,
         alt: "Manjunath Interiors director office featuring bookmatched grey marble wall, illuminated curio niches, vertical indoor planter feature, and navy sofa — view 09",
       },
       {
         image: manjunathInt10,
         alt: "Manjunath Interiors partner suite with veined marble MC Manjunatha Constructions backdrop framed by oak cabinetry and sculpted ceiling — view 10",
-      },
-      {
-        image: manjunathInt11,
-        alt: "Manjunath Interiors lounge angle looking toward mustard sofa, recessed linear ceiling lights, fluted reception desk, and sage marble logo wall — view 11",
-      },
-      {
-        image: manjunathInt12,
-        alt: "Manjunath Interiors reception foyer with warm backlit relief wall, triple circular pendant lights, mustard seating, and backlit project frames — view 12",
-      },
-      {
-        image: manjunathInt13,
-        alt: "Manjunath Interiors entry hall perspective highlighting backlit sage marble signage, illuminated wall contours, and vertical timber door framing — view 13",
       },
       {
         image: manjunathInt14,
@@ -1133,20 +1203,8 @@ export const SEA_PROJECTS: SeaProject[] = [
         alt: "Sweet Stories teal-and-gold tiered dessert display column topped with Corinthian capital beside glass patisserie vitrines and lilac counter — view 06",
       },
       {
-        image: sweetStories9,
-        alt: "Sweet Stories patisserie island view with pink-trimmed glass dessert cases, turquoise-shuttered arch mirror, and lilac terrazzo counter — view 07",
-      },
-      {
         image: sweetStories10,
         alt: "Sweet Stories wide patisserie hall connecting the arched Chats and Pastries bays, central dessert island, lilac billing counter, and kids' play slide — view 08",
-      },
-      {
-        image: sweetStories11,
-        alt: "Sweet Stories lilac fluted reception counter with gold plinth angled in front of Chats and Pastries display arches and pastel play zone — view 09",
-      },
-      {
-        image: sweetStories12,
-        alt: "Sweet Stories pastel-striped kids' play corner with neon cloud arch, curved pink slide, ball pit, and starry castle lounge booth behind — view 10",
       },
       {
         image: sweetStories13,
@@ -1167,6 +1225,54 @@ export const SEA_PROJECTS: SeaProject[] = [
       {
         image: sweetStories17,
         alt: "Sweet Stories panoramic lounge wall uniting glowing animal light arches, classical fresco fireplace niche, and castle-mural booth — view 15",
+      },
+    ],
+  },
+  {
+    slug: "kanakadurga-enterprises",
+    title: "Kanakadurga Enterprises",
+    caption: "Biophilic Workspaces Shaped by Light and Greenery",
+    category: "interior",
+    description:
+      "A biophilic corporate office interior for Kanakadurga Enterprises, transforming a multi-bay floor plate with a skylit palm-mural corridor, hanging indoor greenery, sage and terracotta accent walls, a sunlit marble-and-wood lift lobby, and tailored executive cabins.",
+    image: kanakadurga1,
+    alt: "Kanakadurga Enterprises skylit office workstation aisle lined with palm mural, potted greenery, hanging pothos baskets, and timber desks",
+    gallery: [
+      {
+        image: kanakadurga1,
+        alt: "Kanakadurga Enterprises skylit workstation aisle lined with botanical palm mural, potted indoor plants, and hanging pothos baskets — view 01",
+      },
+      {
+        image: kanakadurga2,
+        alt: "Kanakadurga Enterprises sunlit lift lobby featuring wood-and-marble elevator frame, window planter bench, dark chairs, and backlit logo wall — view 02",
+      },
+      {
+        image: kanakadurga3,
+        alt: "Kanakadurga Enterprises open-plan workspace with sage green walls, glass conference partition, storage credenza, and skylit palm corridor — view 03",
+      },
+      {
+        image: kanakadurga4,
+        alt: "Kanakadurga Enterprises double-row workstation bay pairing oak desks, terrazzo partitions, hanging greenery, and framed typography on sage wall — view 04",
+      },
+      {
+        image: kanakadurga5,
+        alt: "Kanakadurga Enterprises director cabin featuring walnut executive desk, grey visitor lounge seating, framed certificates, and terracotta accent wall — view 05",
+      },
+      {
+        image: kanakadurga6,
+        alt: "Kanakadurga Enterprises executive suite with textured terracotta backdrop, timber desk, mesh guest chairs, indoor bamboo planter, and glazed window — view 06",
+      },
+      {
+        image: kanakadurga7,
+        alt: "Kanakadurga Enterprises reception waiting lounge showcasing backlit signage on textured concrete wall against olive green backdrop and tall indoor palms — view 07",
+      },
+      {
+        image: kanakadurga8,
+        alt: "Kanakadurga Enterprises three-panel site condition views showing exterior corridor, glazed window lobby, and dark green marble elevator surround — view 08",
+      },
+      {
+        image: kanakadurga9,
+        alt: "Kanakadurga Enterprises three-panel pre-renovation site interior views showing windowed office bay, desk room, and curtained hall — view 09",
       },
     ],
   },
@@ -1196,6 +1302,9 @@ export function getProject(slug: string) {
       (slug === "matysa" && project.slug === "matysa-villa") ||
       (slug === "matsya-villa" && project.slug === "matysa-villa") ||
       (slug === "matsya" && project.slug === "matysa-villa") ||
+      (slug === "ushaguru" && project.slug === "usha-guru") ||
+      (slug === "kanakadurga" && project.slug === "kanakadurga-enterprises") ||
+      (slug === "kankadurga-enterprises" && project.slug === "kanakadurga-enterprises") ||
       (slug === "sindhura-hospital" && project.slug === "krishna-sindhura-hospital"),
   );
 }

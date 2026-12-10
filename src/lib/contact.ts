@@ -40,7 +40,7 @@ export interface StudioLocation {
 }
 // Confirmed locations only: corporate office in Hyderabad, projects in Vijayawada.
 export const STUDIO_LOCATIONS: StudioLocation[] = [
-  { id: "head-office", kind: "office", name: "Corporate Office", city: STUDIO_CONTACT.city, latitude: 17.4399, longitude: 78.4667 },
+  { id: "head-office", kind: "office", name: "Hyderabad", city: STUDIO_CONTACT.city, latitude: 17.4399, longitude: 78.4667 },
   ...SEA_PROJECTS.filter(project => project.location && project.location.includes("Vijayawada")).map(project => ({
     id: project.slug, kind: "project" as const, name: project.title, city: project.location ?? STUDIO_CONTACT.city,
     latitude: 16.5062, longitude: 80.648, slug: project.slug, image: project.image, status: project.status,
@@ -49,6 +49,6 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
 // Confirmed branch offices only. Vijayawada has a client-supplied street address;
 // Bangalore is confirmed as a city only (placeholder text shown on Contact until real street address is supplied).
 export const STUDIO_BRANCHES: StudioLocation[] = [
-  { id: "branch-vijayawada", kind: "branch", name: "Vijayawada Branch", city: "Vijayawada, Andhra Pradesh", address: "Flat No: 101, Sri Sai Nilayam, Chandramoulipuram, ADJ. HDFC Bank, BENZ Circle, Vijayawada, Andhra Pradesh, India- 520 010", latitude: 16.5062, longitude: 80.648 },
-  { id: "branch-bangalore", kind: "branch", name: "Bangalore Branch", city: "Bangalore, Karnataka", placeholderAddress: "Dummy Address — Bangalore, Karnataka (To be updated)", latitude: 12.9716, longitude: 77.5946 },
+  { id: "branch-vijayawada", kind: "branch", name: "Vijayawada", city: "Vijayawada, Andhra Pradesh", address: "Flat No: 101, Sri Sai Nilayam, Chandramoulipuram, ADJ. HDFC Bank, BENZ Circle, Vijayawada, Andhra Pradesh, India- 520 010", latitude: 16.5062, longitude: 80.648 },
+  { id: "branch-bangalore", kind: "branch", name: "Bangalore", city: "Bangalore, Karnataka", placeholderAddress: "Dummy Address — Bangalore, Karnataka (To be updated)", latitude: 12.9716, longitude: 77.5946 },
 ];
