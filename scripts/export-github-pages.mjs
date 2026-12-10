@@ -112,6 +112,8 @@ async function runFullBuildAndExport() {
     'chandramouli-architecture',
     'matysa-villa-architecture',
     'evergreen-nunna',
+    'usha-guru',
+    'avani-architecture',
     'naksthravnam',
     'laiton-crafts',
     'mallikarjun-reddy-landscape',
@@ -126,6 +128,7 @@ async function runFullBuildAndExport() {
     'manjunath-interiors',
     'pavani-residence',
     'sweet-stories',
+    'kanakadurga-enterprises',
   ];
 
   const routes = [
@@ -242,6 +245,8 @@ async function runFullBuildAndExport() {
           "/projects/chandramouli-architecture",
           "/projects/matysa-villa-architecture",
           "/projects/evergreen-nunna",
+          "/projects/usha-guru",
+          "/projects/avani-architecture",
           "/projects/naksthravnam",
           "/projects/laiton-crafts",
           "/projects/mallikarjun-reddy-landscape",
@@ -255,7 +260,8 @@ async function runFullBuildAndExport() {
           "/projects/srinidhi-weekend-homes",
           "/projects/manjunath-interiors",
           "/projects/pavani-residence",
-          "/projects/sweet-stories"
+          "/projects/sweet-stories",
+          "/projects/kanakadurga-enterprises"
         ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {
