@@ -8,11 +8,15 @@ import { Textarea } from "@/components/ui/textarea";
 import SeaProjectShell from "@/components/SeaProjectShell";
 import ContactLocations from "@/components/ContactLocations";
 import { BUDGETS, PROJECT_TYPES, STUDIO_CONTACT, enquirySchema, enquiryEmail } from "@/lib/contact";
+import { deliverContactEnquiry, hasConfiguredFormBackend } from "@/lib/form-delivery";
 
 export default function SeaContact() {
   const root = useRef<HTMLElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [draftUrl, setDraftUrl] = useState<string>();
+  const [submitting, setSubmitting] = useState(false);
+  const [deliverySuccess, setDeliverySuccess] = useState(false);
+  const [deliveryError, setDeliveryError] = useState<string | null>(null);
   useEffect(() => {
     const page = root.current;
     if (!page) return;
@@ -85,16 +89,35 @@ export default function SeaContact() {
     start();
     return () => { observer.disconnect(); media.revert(); };
   }, []);
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const input = Object.fromEntries(new FormData(event.currentTarget));
+    const formElement = event.currentTarget;
+    const input = Object.fromEntries(new FormData(formElement));
     const result = enquirySchema.safeParse(input);
     if (!result.success) {
       setErrors(Object.fromEntries(result.error.issues.map(issue => [String(issue.path[0]), issue.message])));
       setDraftUrl(undefined);
+      setDeliverySuccess(false);
+      setDeliveryError(null);
       return;
     }
     setErrors({});
+    setDeliverySuccess(false);
+    setDeliveryError(null);
+
+    if (hasConfiguredFormBackend("contact")) {
+      setSubmitting(true);
+      const delivery = await deliverContactEnquiry(result.data);
+      setSubmitting(false);
+      if (delivery.delivered) {
+        setDeliverySuccess(true);
+        setDraftUrl(undefined);
+        formElement.reset();
+        return;
+      }
+      setDeliveryError(delivery.error ?? "Direct form submission failed. Your email draft is ready below.");
+    }
+
     const url = enquiryEmail(result.data);
     setDraftUrl(url);
     window.location.href = url;
@@ -122,8 +145,14 @@ export default function SeaContact() {
           <div className="contact-field"><label htmlFor="contact-budget">Estimated Budget</label><select id="contact-budget" name="budget" defaultValue="To be discussed">{BUDGETS.map(budget => <option key={budget}>{budget}</option>)}</select></div>
           <div className="contact-field contact-field-wide"><label htmlFor="contact-message">Message / Project Details<span className="contact-required"> *</span></label><Textarea id="contact-message" name="message" placeholder="Tell us about your project…" rows={4} maxLength={2000} required aria-invalid={Boolean(errors['message'])} aria-describedby={errors['message'] ? "error-message" : undefined} />{errors['message'] && <p id="error-message" className="contact-error">{errors['message']}</p>}</div>
         </div>
-        <Button type="submit" className="contact-submit"><Send size={17} />Submit Enquiry<ArrowUpRight size={18} /></Button>
-        <p className="contact-form-note">Opens your email app with your enquiry ready to send.</p>
+        <Button type="submit" className="contact-submit" disabled={submitting}><Send size={17} />{submitting ? "Sending Enquiry…" : "Submit Enquiry"}<ArrowUpRight size={18} /></Button>
+        <p className="contact-form-note">
+          {hasConfiguredFormBackend("contact")
+            ? "Submits your enquiry directly to our studio inbox."
+            : "Opens your email app with your enquiry ready to send."}
+        </p>
+        {deliveryError && <p className="contact-error" role="alert">{deliveryError}</p>}
+        {deliverySuccess && <div className="contact-feedback" role="status">Thank you! Your enquiry has been submitted to SEA.</div>}
         {draftUrl && <div className="contact-feedback" role="status">Your enquiry draft is ready. Send it from your email app to reach SEA. <a href={draftUrl}>Open email draft<ArrowUpRight size={16} /></a></div>}
       </form>
     </section>

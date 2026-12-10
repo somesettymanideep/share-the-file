@@ -119,10 +119,6 @@ export default function ContactLocations() {
             <span className="contact-pin-tooltip-text"><strong>{tooltipPin.name}</strong><span>{tooltipPin.city}</span></span>
           </div>;
         })()}
-        <ul className="contact-map-legend">
-          <li><i className="contact-legend-pin contact-legend-pin--office" aria-hidden="true" />Head Office</li>
-          <li><i className="contact-legend-pin contact-legend-pin--branch" aria-hidden="true" />Branch Offices</li>
-        </ul>
       </div>
       <div className="contact-presence">
         <div className="contact-presence-tabs" role="tablist" aria-label="SEA locations">

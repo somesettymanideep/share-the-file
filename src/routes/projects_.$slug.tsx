@@ -60,7 +60,9 @@ function ProjectDetailsPage() {
   return <SeaProjectShell heroHeader footerHeading={
     project.category === "architecture"
       ? <>Architecture,<br />approached differently</>
-      : <>Have a site in mind?<br />Let&apos;s shape your space.</>
+      : project.category === "interior"
+        ? <>Next interesting space<br />could start here</>
+        : <>Have a site in mind?<br />Let&apos;s shape your space.</>
   }><main className="project-details" key={slug}>
     <Link to="/projects/$slug" params={{ slug: project.category }} className="project-back project-back-overlay"><ArrowLeft size={18} />Back to Projects</Link>
     <ProjectMorphGallery key={slug} project={project} />

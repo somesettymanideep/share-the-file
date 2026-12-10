@@ -37,6 +37,7 @@ import {
   formatResumeFileSize,
   validateResumeFile,
 } from "@/lib/careers";
+import { deliverCareerApplication, hasConfiguredFormBackend } from "@/lib/form-delivery";
 
 export default function SeaCareers() {
   const [selectedDept, setSelectedDept] = useState<CareerDepartment>("All");
@@ -46,6 +47,9 @@ export default function SeaCareers() {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [draftUrl, setDraftUrl] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliverySuccess, setDeliverySuccess] = useState(false);
+  const [deliveryError, setDeliveryError] = useState<string | null>(null);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
   const resumeInputRef = useRef<HTMLInputElement>(null);
@@ -153,9 +157,10 @@ export default function SeaCareers() {
     }
   };
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
     const resumeValidationError = validateResumeFile(resumeFile);
     const data = {
       fullName: String(formData.get("fullName") ?? "").trim(),
@@ -208,6 +213,23 @@ export default function SeaCareers() {
     }
 
     setFormErrors({});
+    setDeliverySuccess(false);
+    setDeliveryError(null);
+
+    if (hasConfiguredFormBackend("careers")) {
+      setSubmitting(true);
+      const delivery = await deliverCareerApplication(parsed.data, resumeFile);
+      setSubmitting(false);
+      if (delivery.delivered) {
+        setDeliverySuccess(true);
+        setDraftUrl(null);
+        formElement.reset();
+        handleClearResume();
+        return;
+      }
+      setDeliveryError(delivery.error ?? "Direct submission failed. Your email draft is ready below.");
+    }
+
     const mailUrl = createCareerEmailDraft(parsed.data);
     setDraftUrl(mailUrl);
     window.location.href = mailUrl;
@@ -770,15 +792,39 @@ export default function SeaCareers() {
                         <ArrowLeft size={18} />
                         <span>Back: Personal Details</span>
                       </Button>
-                      <Button type="submit" className="careers-submit-btn">
+                      <Button type="submit" className="careers-submit-btn" disabled={submitting}>
                         <Send size={18} />
-                        <span>Prepare Application Draft</span>
+                        <span>
+                          {submitting
+                            ? "Submitting Application…"
+                            : hasConfiguredFormBackend("careers")
+                              ? "Submit Application"
+                              : "Prepare Application Draft"}
+                        </span>
                         <ArrowUpRight size={18} />
                       </Button>
                     </div>
                     <p className="careers-submit-note">
                       Once you submit your application, our team will get back to you within 24–36 hours.
                     </p>
+
+                    {deliveryError && (
+                      <p className="careers-field-error" role="alert">
+                        {deliveryError}
+                      </p>
+                    )}
+
+                    {deliverySuccess && (
+                      <div className="careers-feedback" role="status">
+                        <CheckCircle2 size={18} className="careers-feedback-icon" />
+                        <div>
+                          <strong>Application submitted!</strong>
+                          <p>
+                            Thank you for applying to Studio for Eclectic Architecture. We will review your portfolio and respond shortly.
+                          </p>
+                        </div>
+                      </div>
+                    )}
 
                     {draftUrl && (
                       <div className="careers-feedback" role="status">

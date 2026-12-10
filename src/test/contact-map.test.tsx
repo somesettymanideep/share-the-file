@@ -16,12 +16,15 @@ describe("Contact presence map", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("shows Our Locations without Branches or Projects tabs and displays all three office addresses", () => {
-    render(<ContactLocations />);
+  it("shows Our Locations without Branches or Projects tabs or map legend and displays all three office addresses", () => {
+    const { container } = render(<ContactLocations />);
     expect(screen.getByRole("tab", { name: "Our Locations" })).toBeTruthy();
     expect(screen.queryByRole("tab", { name: "Head Office" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Branches" })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Projects" })).toBeNull();
+    expect(container.querySelector(".contact-map-legend")).toBeNull();
+    expect(screen.queryByText("Head Office")).toBeNull();
+    expect(screen.queryByText("Branch Offices")).toBeNull();
 
     expect(screen.getByRole("heading", { name: "Hyderabad" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Vijayawada" })).toBeTruthy();
