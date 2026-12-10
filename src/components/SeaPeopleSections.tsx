@@ -9,12 +9,30 @@ import portraitThree from "@/assets/sea-sample-team-3.jpg";
 import portraitFour from "@/assets/sea-sample-team-4.jpg";
 
 const testimonials = [
-  { quote: "From our first conversation to the final detail, every space felt thoughtfully considered. The result is a home that feels unmistakably ours.", name: "Ananya Rao", role: "Residential client", company: "Private residence" },
-  { quote: "They brought clarity to a complex brief, balancing a strong design vision with the everyday needs of our team. The space feels both purposeful and inspiring.", name: "Vikram Mehta", role: "Managing Director", company: "Sample workspace client" },
-  { quote: "What stood out was the care behind every decision. Light, materials and movement come together in a space that is as practical as it is beautiful.", name: "Priya Nair", role: "Business owner", company: "Sample hospitality client" },
-  { quote: "The design brought together everything we hoped for: welcoming spaces, natural light and details that make everyday living feel special.", name: "Karthik Rao", role: "Residential client", company: "Sample private residence" },
-  { quote: "Our ideas were met with thoughtful questions and fresh perspectives. The finished space strikes a beautiful balance between character and comfort.", name: "Neha Desai", role: "Workspace client", company: "Sample workspace" },
-  { quote: "From the layout to the smallest finishing touches, the approach was considered and collaborative. We feel a genuine connection to our new space.", name: "Rahul Menon", role: "Business owner", company: "Sample commercial client" },
+  {
+    quote: "True professionals — the finest design I've seen. Mr. Naresh implemented his ideas perfectly and executed flawlessly. The result became the talk of the town. I am beyond happy and would 100% recommend SEAIPL for any project.",
+    name: "Sree KMS Infraas",
+    role: "Client",
+    portrait: portraitTwo,
+  },
+  {
+    quote: "Mr. Naresh's creative landscape design exceeded all expectations. He was easy to work with, delivered on time, and remained flexible to our feedback throughout. The result blends beautifully with the natural surroundings.",
+    name: "Badrinath",
+    role: "Client",
+    portrait: portraitFour,
+  },
+  {
+    quote: "An excellent architect and a contemporary designer with a truly unique sense of concept. The villa design is a class apart — every detail has been thought through with care and intention.",
+    name: "Pavani",
+    role: "Client",
+    portrait: clientPortrait,
+  },
+  {
+    quote: "I just wanted to share a quick note and let you know that you guys do a really good job. The team is Attentive, efficient, and excellent communicators. I’m glad I decided to work with you, Mr. Naresh. Thank you so much for a job well done.",
+    name: "Manjula Rao",
+    role: "Client",
+    portrait: clientPortraitTwo,
+  },
 ];
 
 const team = [
@@ -23,8 +41,6 @@ const team = [
   { name: "Meera Iyer", role: "Interior Designer", image: portraitThree },
   { name: "Rohan Patel", role: "BIM Specialist", image: portraitFour },
 ];
-
-const testimonialPortraits = [clientPortrait, portraitTwo, clientPortraitTwo, portraitFour, portraitThree, portraitOne];
 
 export default function SeaPeopleSections({ showTeamMeta = true, parts = "all", testimonialStyle = "cards" }: { showTeamMeta?: boolean; parts?: "all" | "team" | "testimonials"; testimonialStyle?: "cards" | "editorial" }) {
   const [active, setActive] = useState(0);
@@ -60,7 +76,7 @@ export default function SeaPeopleSections({ showTeamMeta = true, parts = "all", 
           <div className="people-heading people-testimonials-heading"><h2 id="people-testimonials-title">What Our Clients Say<span>.</span></h2></div>
           <div className="people-editorial-panel">
           <div className="people-editorial-copy">
-            <div className="people-editorial-story" aria-roledescription="carousel" aria-label="Sample client testimonials" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
+            <div className="people-editorial-story" aria-roledescription="carousel" aria-label="Client testimonials" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
               <div key={active} className="people-editorial-slide">
                 <blockquote>“{testimonials[active]?.quote}”</blockquote>
                 <div className="people-client"><h3>{testimonials[active]?.name}</h3><p>{testimonials[active]?.role}</p></div>
@@ -73,20 +89,20 @@ export default function SeaPeopleSections({ showTeamMeta = true, parts = "all", 
             </div>
           </div>
           <div className="people-portrait-cluster" aria-label="Choose testimonial">
-            {testimonials.map((item, index) => <Button key={item.name} variant="ghost" size="icon" className="people-portrait-choice" data-slot={(index - active + testimonials.length) % testimonials.length} aria-label={`Show testimonial ${index + 1}`} aria-pressed={active === index} title={item.name} onClick={() => setActive(index)}><img src={testimonialPortraits[index]} alt={`Illustrative sample portrait for ${item.name}`} width={816} height={816} loading="lazy" /></Button>)}
+            {testimonials.map((item, index) => <Button key={item.name} variant="ghost" size="icon" className="people-portrait-choice" data-slot={(index - active + testimonials.length) % testimonials.length} aria-label={`Show testimonial ${index + 1}`} aria-pressed={active === index} title={item.name} onClick={() => setActive(index)}><img src={item.portrait} alt={`Illustrative portrait for ${item.name}`} width={816} height={816} loading="lazy" /></Button>)}
           </div>
         </div></> : <>
         <div className="people-heading people-testimonials-heading">
           <h2 id="people-testimonials-title">What Our Clients Say<span>.</span></h2>
         </div>
-        <div className="people-testimonial-layout" aria-roledescription="carousel" aria-label="Sample client testimonials" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
+        <div className="people-testimonial-layout" aria-roledescription="carousel" aria-label="Client testimonials" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
           {visibleTestimonials.map((testimonial) => testimonial && <article className="people-testimonial-card" key={testimonial.name}>
-            <div className="people-testimonial-portrait"><img src={testimonial.name === "Vikram Mehta" || testimonial.name === "Karthik Rao" ? portraitTwo : testimonial.name === "Rahul Menon" ? portraitFour : testimonial.name === "Neha Desai" ? portraitThree : clientPortrait} alt={`Illustrative sample portrait for ${testimonial.name}`} loading="lazy" width={816} height={816} /></div>
+            <div className="people-testimonial-portrait"><img src={testimonial.portrait} alt={`Illustrative portrait for ${testimonial.name}`} loading="lazy" width={816} height={816} /></div>
             <div className="people-quote-content">
               <Quote className="people-quote-mark" size={46} strokeWidth={1.5} fill="currentColor" aria-hidden="true" />
               <blockquote>“{testimonial.quote}”</blockquote>
               <div className="people-client"><h3>{testimonial.name}</h3><p>{testimonial.role}</p>
-                <div className="people-stars" aria-label="Illustrative five-star rating">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />)}</div>
+                <div className="people-stars" aria-label="Five-star rating">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />)}</div>
               </div>
             </div>
           </article>)}
