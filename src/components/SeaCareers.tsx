@@ -37,7 +37,8 @@ import {
   formatResumeFileSize,
   validateResumeFile,
 } from "@/lib/careers";
-import { deliverCareerApplication, hasConfiguredFormBackend } from "@/lib/form-delivery";
+import { deliverCareerApplication, hasConfiguredFormBackend, type FormDeliveryResult } from "@/lib/form-delivery";
+import { submitCareerApplication } from "@/lib/admin";
 
 export default function SeaCareers() {
   const [selectedDept, setSelectedDept] = useState<CareerDepartment>("All");
@@ -215,20 +216,28 @@ export default function SeaCareers() {
     setFormErrors({});
     setDeliverySuccess(false);
     setDeliveryError(null);
+    setSubmitting(true);
 
-    if (hasConfiguredFormBackend("careers")) {
-      setSubmitting(true);
-      const delivery = await deliverCareerApplication(parsed.data, resumeFile);
-      setSubmitting(false);
-      if (delivery.delivered) {
-        setDeliverySuccess(true);
-        setDraftUrl(null);
-        formElement.reset();
-        handleClearResume();
-        return;
-      }
-      setDeliveryError(delivery.error ?? "Direct submission failed. Your email draft is ready below.");
+    const [cloudResult, emailResult] = await Promise.all([
+      submitCareerApplication(parsed.data, resumeFile),
+      hasConfiguredFormBackend("careers")
+        ? deliverCareerApplication(parsed.data, resumeFile)
+        : Promise.resolve<FormDeliveryResult>({ delivered: false, provider: null }),
+    ]);
+
+    setSubmitting(false);
+
+    if (cloudResult.saved || emailResult.delivered) {
+      setDeliverySuccess(true);
+      setDraftUrl(null);
+      formElement.reset();
+      handleClearResume();
+      return;
     }
+
+    setDeliveryError(
+      cloudResult.error ?? emailResult.error ?? "Unable to submit directly right now. Your email draft is ready below.",
+    );
 
     const mailUrl = createCareerEmailDraft(parsed.data);
     setDraftUrl(mailUrl);
@@ -704,17 +713,16 @@ export default function SeaCareers() {
                           )}
                         </div>
 
-                        {/* Portfolio URL */}
+                        {/* Portfolio URL (Optional) */}
                         <div className="careers-field">
                           <label htmlFor="career-field-portfolioUrl">
-                            Portfolio URL (Drive, Behance, Website) <span className="careers-required">*</span>
+                            Portfolio URL (Drive, Behance, Website) <span>(Optional)</span>
                           </label>
                           <Input
                             id="career-field-portfolioUrl"
                             name="portfolioUrl"
                             type="url"
-                            placeholder="https://drive.google.com/... or https://behance.net/..."
-                            required
+                            placeholder="https://drive.google.com/... or https://behance.net/... (optional)"
                             aria-invalid={Boolean(formErrors["portfolioUrl"])}
                             aria-describedby={formErrors["portfolioUrl"] ? "error-portfolioUrl" : undefined}
                           />
@@ -795,11 +803,7 @@ export default function SeaCareers() {
                       <Button type="submit" className="careers-submit-btn" disabled={submitting}>
                         <Send size={18} />
                         <span>
-                          {submitting
-                            ? "Submitting Application…"
-                            : hasConfiguredFormBackend("careers")
-                              ? "Submit Application"
-                              : "Prepare Application Draft"}
+                          {submitting ? "Submitting Application…" : "Submit Application"}
                         </span>
                         <ArrowUpRight size={18} />
                       </Button>
@@ -818,9 +822,9 @@ export default function SeaCareers() {
                       <div className="careers-feedback" role="status">
                         <CheckCircle2 size={18} className="careers-feedback-icon" />
                         <div>
-                          <strong>Application submitted!</strong>
+                          <strong>Message sent successfully</strong>
                           <p>
-                            Thank you for applying to Studio for Eclectic Architecture. We will review your portfolio and respond shortly.
+                            Thank you for applying to Studio for Eclectic Architecture. We have received your application and will review it shortly.
                           </p>
                         </div>
                       </div>

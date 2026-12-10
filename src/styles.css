@@ -5028,12 +5028,12 @@ html.sea-pre-lock body {
 .sea-projects-tile figure { will-change: clip-path; overflow: hidden; }
 .sea-projects-tile img { will-change: transform; }
 
-/* ============ Sticky Bottom-Right Social Media Rail ============ */
+/* ============ Sticky Lower-Right Social Media Rail (above scroll-to-top) ============ */
 .sea-social-rail {
   position: fixed;
   right: 16px;
   top: auto;
-  bottom: 24px;
+  bottom: 92px;
   transform: none;
   z-index: 45;
   pointer-events: none;
@@ -5105,7 +5105,7 @@ html.sea-pre-lock body {
   outline-offset: 2px;
 }
 @media (max-width: 767px) {
-  .sea-social-rail { right: 10px; bottom: 16px; }
+  .sea-social-rail { right: 10px; bottom: 78px; }
   .sea-social-rail nav { gap: 8px; }
   .sea-social-pill { height: 38px; }
   .sea-social-icon { width: 38px; height: 38px; }
@@ -5120,4 +5120,893 @@ html.sea-pre-lock body {
 }
 @media print {
   .sea-social-rail { display: none; }
+}
+
+/* =========================================================
+   SEA Admin Portal (/admin, /admin/login, /admin/signup, /reset-password)
+   Styled with SEA template brand tokens:
+   - Canvas mist: #E9F1F2 / #eef3f3
+   - Deep Navy-Teal: #0a222a / #0b3445
+   - Primary Teal: #006b80 / #267c80
+   ========================================================= */
+
+.sea-admin-auth,
+.sea-admin-shell {
+  --sea-admin-canvas: #e9f1f2;
+  --sea-admin-mist: #eef3f3;
+  --sea-admin-surface: #ffffff;
+  --sea-admin-ink: #0a222a;
+  --sea-admin-navy: #0b3445;
+  --sea-admin-teal: #006b80;
+  --sea-admin-teal-hover: #267c80;
+  --sea-admin-muted: rgba(10, 34, 42, 0.72);
+  --sea-admin-line: rgba(0, 107, 128, 0.18);
+  --sea-admin-amber: #c97f1d;
+  --sea-admin-error: #b42318;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: var(--sea-admin-ink);
+}
+
+.sea-admin-auth {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(0, 107, 128, 0.16) 0%, transparent 52%),
+    linear-gradient(155deg, #0b3445 0%, #0a222a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.sea-admin-auth-card {
+  width: 100%;
+  max-width: 472px;
+  background: var(--sea-admin-surface);
+  border: 1px solid rgba(0, 107, 128, 0.22);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(10, 34, 42, 0.38);
+}
+
+.sea-admin-auth-header {
+  margin-bottom: 20px;
+}
+
+.sea-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.sea-admin-brand img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.sea-admin-auth-header .sea-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 107, 128, 0.1);
+  border: 1px solid rgba(0, 107, 128, 0.28);
+  color: var(--sea-admin-teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sea-admin-auth-header h1 {
+  font-family: "Oswald", "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-auth-header p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sea-admin-muted);
+  margin: 0;
+}
+
+.sea-admin-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: var(--sea-admin-mist);
+  border: 1px solid var(--sea-admin-line);
+}
+
+.sea-admin-mode-tab {
+  height: 38px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sea-admin-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sea-admin-mode-tab:hover {
+  color: var(--sea-admin-ink);
+}
+
+.sea-admin-mode-tab.is-active {
+  background: var(--sea-admin-teal);
+  color: #ffffff;
+}
+
+.sea-admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sea-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sea-admin-field label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sea-admin-input-wrap > svg:first-child {
+  position: absolute;
+  left: 12px;
+  color: var(--sea-admin-teal);
+  pointer-events: none;
+}
+
+.sea-admin-input-wrap input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 38px;
+  border-radius: 8px;
+  border: 1px solid var(--sea-admin-line);
+  background: #ffffff;
+  color: var(--sea-admin-ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sea-admin-input-wrap--password input {
+  padding-right: 42px;
+}
+
+.sea-admin-input-wrap input:focus {
+  border-color: var(--sea-admin-teal);
+  box-shadow: 0 0 0 3px rgba(0, 107, 128, 0.16);
+}
+
+.sea-admin-eye {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--sea-admin-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sea-admin-eye:hover {
+  color: var(--sea-admin-teal);
+}
+
+.sea-admin-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.sea-admin-alert--error {
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.28);
+  color: #8a1911;
+}
+
+.sea-admin-alert--info {
+  background: rgba(0, 107, 128, 0.08);
+  border: 1px solid rgba(0, 107, 128, 0.26);
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-submit {
+  height: 44px;
+  width: 100%;
+  background: var(--sea-admin-teal);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sea-admin-submit:hover:not(:disabled) {
+  background: var(--sea-admin-navy);
+}
+
+.sea-admin-auth-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.sea-admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sea-admin-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.sea-admin-back-link:hover {
+  color: var(--sea-admin-teal);
+}
+
+.sea-admin-text-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sea-admin-teal);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sea-admin-text-btn:hover {
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-auth-footnote {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sea-admin-line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sea-admin-muted);
+}
+
+.sea-admin-auth-footnote strong {
+  color: var(--sea-admin-navy);
+}
+
+/* Dashboard Layout */
+
+.sea-admin-shell {
+  min-height: 100vh;
+  background: var(--sea-admin-canvas);
+}
+
+.sea-admin-loading {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--sea-admin-muted);
+}
+
+.sea-admin-shell > .sea-admin-loading {
+  min-height: 100vh;
+}
+
+.sea-admin-topbar {
+  background: var(--sea-admin-navy);
+  color: #eef3f3;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 3px solid var(--sea-admin-teal);
+}
+
+.sea-admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sea-admin-topbar-left .sea-admin-brand {
+  margin-bottom: 0;
+  background: #ffffff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.sea-admin-topbar-left h1 {
+  font-family: "Oswald", "DM Sans", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.sea-admin-user-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #d6e3e5;
+  margin: 4px 0 0;
+}
+
+.sea-admin-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 107, 128, 0.32);
+  border: 1px solid rgba(133, 212, 224, 0.45);
+  color: #e9f6f8;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.sea-admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sea-admin-topbar-actions button,
+.sea-admin-topbar-actions a {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(233, 241, 242, 0.25);
+  color: #ffffff;
+}
+
+.sea-admin-topbar-actions button:hover,
+.sea-admin-topbar-actions a:hover {
+  background: var(--sea-admin-teal);
+  border-color: var(--sea-admin-teal);
+  color: #ffffff;
+}
+
+.sea-admin-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.sea-admin-setup-banner {
+  background: #ffffff;
+  border: 1px solid rgba(0, 107, 128, 0.35);
+  border-left: 4px solid var(--sea-admin-teal);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(10, 34, 42, 0.06);
+}
+
+.sea-admin-setup-banner h2 {
+  font-family: "Oswald", "DM Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-setup-banner p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--sea-admin-muted);
+}
+
+.sea-admin-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sea-admin-sql-pre {
+  background: var(--sea-admin-ink);
+  color: #e9f1f2;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 360px;
+  margin: 0;
+}
+
+.sea-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sea-admin-stat-card {
+  background: var(--sea-admin-surface);
+  border: 1px solid var(--sea-admin-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 6px 20px rgba(0, 107, 128, 0.07);
+}
+
+.sea-admin-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--sea-admin-mist);
+  color: var(--sea-admin-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sea-admin-stat-icon--accent {
+  background: rgba(0, 107, 128, 0.14);
+  color: var(--sea-admin-teal);
+}
+
+.sea-admin-stat-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--sea-admin-muted);
+  font-weight: 600;
+}
+
+.sea-admin-stat-card strong {
+  display: block;
+  font-family: "Oswald", "DM Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--sea-admin-ink);
+  margin-top: 2px;
+}
+
+.sea-admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 0;
+  background: var(--sea-admin-surface);
+  border: 1px solid var(--sea-admin-line);
+  border-bottom: 1px solid var(--sea-admin-line);
+  border-radius: 12px 12px 0 0;
+}
+
+.sea-admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sea-admin-muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.sea-admin-tab:hover {
+  color: var(--sea-admin-ink);
+}
+
+.sea-admin-tab.is-active {
+  color: var(--sea-admin-teal);
+  border-bottom-color: var(--sea-admin-teal);
+}
+
+.sea-admin-panel {
+  background: var(--sea-admin-surface);
+  border: 1px solid var(--sea-admin-line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 107, 128, 0.08);
+}
+
+.sea-admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--sea-admin-line);
+  flex-wrap: wrap;
+}
+
+.sea-admin-search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+}
+
+.sea-admin-search svg {
+  position: absolute;
+  left: 12px;
+  color: var(--sea-admin-teal);
+  pointer-events: none;
+}
+
+.sea-admin-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border-radius: 8px;
+  border: 1px solid var(--sea-admin-line);
+  font-size: 13px;
+  background: var(--sea-admin-mist);
+  color: var(--sea-admin-ink);
+}
+
+.sea-admin-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sea-admin-filters select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--sea-admin-line);
+  background: #ffffff;
+  color: var(--sea-admin-ink);
+  font-size: 13px;
+}
+
+.sea-admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sea-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sea-admin-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sea-admin-navy);
+  background: var(--sea-admin-mist);
+  border-bottom: 1px solid var(--sea-admin-line);
+  white-space: nowrap;
+}
+
+.sea-admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 107, 128, 0.1);
+  vertical-align: top;
+}
+
+.sea-admin-table tbody tr:hover {
+  background: rgba(233, 241, 242, 0.55);
+}
+
+.sea-admin-sub {
+  font-size: 12px;
+  color: var(--sea-admin-muted);
+  margin-top: 2px;
+}
+
+.sea-admin-sub a {
+  color: var(--sea-admin-teal);
+  font-weight: 600;
+}
+
+.sea-admin-nowrap {
+  white-space: nowrap;
+}
+
+.sea-admin-status {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.sea-admin-status--new {
+  background: rgba(0, 107, 128, 0.12);
+  color: var(--sea-admin-teal);
+  border-color: rgba(0, 107, 128, 0.35);
+}
+
+.sea-admin-status--in_review {
+  background: rgba(201, 127, 29, 0.12);
+  color: #93570c;
+  border-color: rgba(201, 127, 29, 0.35);
+}
+
+.sea-admin-status--contacted,
+.sea-admin-status--shortlisted,
+.sea-admin-status--interviewing {
+  background: rgba(38, 124, 128, 0.14);
+  color: #0e5a5d;
+  border-color: rgba(38, 124, 128, 0.35);
+}
+
+.sea-admin-status--archived {
+  background: #edf1f2;
+  color: #46585e;
+  border-color: #c7d4d7;
+}
+
+.sea-admin-status--rejected {
+  background: rgba(180, 35, 24, 0.1);
+  color: var(--sea-admin-error);
+  border-color: rgba(180, 35, 24, 0.3);
+}
+
+.sea-admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sea-admin-empty {
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--sea-admin-muted);
+  font-size: 14px;
+}
+
+/* Detail Modal */
+
+.sea-admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 34, 42, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sea-admin-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: #ffffff;
+  color: var(--sea-admin-ink);
+  border: 1px solid var(--sea-admin-line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(10, 34, 42, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sea-admin-modal-head {
+  padding: 20px 24px;
+  background: var(--sea-admin-mist);
+  border-bottom: 1px solid var(--sea-admin-line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sea-admin-modal-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sea-admin-teal);
+  margin-bottom: 4px;
+}
+
+.sea-admin-modal-head h2 {
+  font-family: "Oswald", "DM Sans", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-modal-close {
+  background: #ffffff;
+  border: 1px solid var(--sea-admin-line);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--sea-admin-navy);
+}
+
+.sea-admin-modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sea-admin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.sea-admin-detail-grid dt,
+.sea-admin-detail-block h3,
+.sea-admin-detail-block > label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sea-admin-teal);
+  margin: 0 0 4px;
+}
+
+.sea-admin-detail-grid dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sea-admin-ink);
+  word-break: break-word;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sea-admin-detail-grid dd a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sea-admin-teal);
+  text-decoration: none;
+}
+
+.sea-admin-detail-grid dd a:hover {
+  text-decoration: underline;
+}
+
+.sea-admin-detail-block select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--sea-admin-line);
+  background: #ffffff;
+  color: var(--sea-admin-ink);
+  font-size: 13px;
+}
+
+.sea-admin-detail-block p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sea-admin-ink);
+  background: var(--sea-admin-mist);
+  border: 1px solid var(--sea-admin-line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+}
+
+.sea-admin-modal-footer {
+  padding-top: 14px;
+  margin-top: 12px;
+  border-top: 1px solid var(--sea-admin-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .sea-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sea-admin-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+
+  .sea-admin-topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .sea-admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .sea-admin-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sea-admin-auth-card {
+    padding: 24px 20px;
+  }
 }

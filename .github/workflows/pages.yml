@@ -25,7 +25,7 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site
-          cp -r index.html studio.html 404.html .nojekyll favicon.svg assets images videos fonts about about-copy careers contact projects _site/
+          cp -r index.html studio.html 404.html .nojekyll favicon.svg assets images videos fonts about about-copy careers contact projects admin reset-password _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -128,12 +128,29 @@ function RootComponent() {
   const isAboutPage = useRouterState({
     select: (state) => state.matches.some((match) => match.routeId === "/about"),
   });
+  const isAdminRoute = useRouterState({
+    select: (state) => {
+      const path = state.location.pathname;
+      return (
+        path === "/admin" ||
+        path.startsWith("/admin/") ||
+        path === "/reset-password" ||
+        state.matches.some(
+          (match) =>
+            match.routeId === "/admin" ||
+            match.routeId === "/admin_/login" ||
+            match.routeId === "/admin_/signup" ||
+            match.routeId === "/reset-password",
+        )
+      );
+    },
+  });
 
   return (
     <QueryClientProvider client={queryClient}>
       <SeaSmoothScroll />
-      {!isAboutPage && <SeaPreloader />}
-      <SeaSocialRail />
+      {!isAboutPage && !isAdminRoute && <SeaPreloader />}
+      {!isAdminRoute && <SeaSocialRail />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

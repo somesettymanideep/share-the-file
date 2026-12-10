@@ -335,7 +335,7 @@ export const careerApplicationSchema = z.object({
   currentLocation: z.string().trim().min(2, "Enter your current city or location.").max(100),
   roleId: z.string().min(1, "Select the role you wish to apply for."),
   experience: z.string().min(1, "Select your experience level."),
-  portfolioUrl: z.string().trim().min(4, "Provide a link to your portfolio (Drive, Behance, Issuu, website, etc.).").max(500),
+  portfolioUrl: z.string().trim().max(500).optional().or(z.literal("")),
   resumeFileName: z.string().trim().min(1, "Upload your resume (PDF or Word, max 5 MB).").max(255).refine(
     (name) => RESUME_ACCEPTED_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext)),
     "Only PDF or Word (.pdf, .doc, .docx) files are allowed.",
@@ -370,7 +370,7 @@ export function createCareerEmailDraft(input: CareerApplication): string {
     `Current Location: ${input.currentLocation}`,
     `Role Applied For: ${roleTitle}`,
     `Experience Level: ${input.experience}`,
-    `Portfolio Link: ${input.portfolioUrl}`,
+    `Portfolio Link: ${input.portfolioUrl?.trim() || "Not provided"}`,
     `Resume File: ${input.resumeFileName} (${formatResumeFileSize(input.resumeFileSize)} — attach this file before sending)`,
   ];
 

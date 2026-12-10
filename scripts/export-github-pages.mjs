@@ -136,6 +136,10 @@ async function runFullBuildAndExport() {
     { route: '/about-copy', outDir: 'about-copy' },
     { route: '/careers', outDir: 'careers' },
     { route: '/contact', outDir: 'contact' },
+    { route: '/admin', outDir: 'admin' },
+    { route: '/admin/login', outDir: 'admin/login' },
+    { route: '/admin/signup', outDir: 'admin/signup' },
+    { route: '/reset-password', outDir: 'reset-password' },
     { route: '/projects/architecture', outDir: 'projects/architecture' },
     { route: '/projects/interior', outDir: 'projects/interior' },
     { route: '/projects/landscape', outDir: 'projects/landscape' },
@@ -167,10 +171,14 @@ async function runFullBuildAndExport() {
       .replaceAll("'/videos/", "'/share-the-file/videos/")
       .replaceAll('"/favicon.svg"', '"/share-the-file/favicon.svg"')
       .replaceAll('href="/studio.html', 'href="/share-the-file/studio.html')
-      .replaceAll('href="/about"', 'href="/share-the-file/about/"')
       .replaceAll('href="/about-copy"', 'href="/share-the-file/about-copy/"')
+      .replaceAll('href="/about"', 'href="/share-the-file/about/"')
       .replaceAll('href="/careers"', 'href="/share-the-file/careers/"')
       .replaceAll('href="/contact"', 'href="/share-the-file/contact/"')
+      .replaceAll('href="/admin/login"', 'href="/share-the-file/admin/login/"')
+      .replaceAll('href="/admin/signup"', 'href="/share-the-file/admin/signup/"')
+      .replaceAll('href="/admin"', 'href="/share-the-file/admin/"')
+      .replaceAll('href="/reset-password"', 'href="/share-the-file/reset-password/"')
       .replaceAll('href="/projects/architecture"', 'href="/share-the-file/projects/architecture/"')
       .replaceAll('href="/projects/interior"', 'href="/share-the-file/projects/interior/"')
       .replaceAll('href="/projects/landscape"', 'href="/share-the-file/projects/landscape/"')
@@ -228,6 +236,10 @@ async function runFullBuildAndExport() {
           "/about-copy",
           "/careers",
           "/contact",
+          "/admin",
+          "/admin/login",
+          "/admin/signup",
+          "/reset-password",
           "/projects",
           "/projects/architecture",
           "/projects/interior",

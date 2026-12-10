@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import SeaProjectShell from "@/components/SeaProjectShell";
 import ContactLocations from "@/components/ContactLocations";
 import { BUDGETS, PROJECT_TYPES, STUDIO_CONTACT, enquirySchema, enquiryEmail } from "@/lib/contact";
-import { deliverContactEnquiry, hasConfiguredFormBackend } from "@/lib/form-delivery";
+import { deliverContactEnquiry, hasConfiguredFormBackend, type FormDeliveryResult } from "@/lib/form-delivery";
+import { submitContactEnquiry } from "@/lib/admin";
 
 export default function SeaContact() {
   const root = useRef<HTMLElement>(null);
@@ -104,19 +105,27 @@ export default function SeaContact() {
     setErrors({});
     setDeliverySuccess(false);
     setDeliveryError(null);
+    setSubmitting(true);
 
-    if (hasConfiguredFormBackend("contact")) {
-      setSubmitting(true);
-      const delivery = await deliverContactEnquiry(result.data);
-      setSubmitting(false);
-      if (delivery.delivered) {
-        setDeliverySuccess(true);
-        setDraftUrl(undefined);
-        formElement.reset();
-        return;
-      }
-      setDeliveryError(delivery.error ?? "Direct form submission failed. Your email draft is ready below.");
+    const [cloudResult, emailResult] = await Promise.all([
+      submitContactEnquiry(result.data),
+      hasConfiguredFormBackend("contact")
+        ? deliverContactEnquiry(result.data)
+        : Promise.resolve<FormDeliveryResult>({ delivered: false, provider: null }),
+    ]);
+
+    setSubmitting(false);
+
+    if (cloudResult.saved || emailResult.delivered) {
+      setDeliverySuccess(true);
+      setDraftUrl(undefined);
+      formElement.reset();
+      return;
     }
+
+    setDeliveryError(
+      cloudResult.error ?? emailResult.error ?? "Unable to submit directly right now. Your email draft is ready below.",
+    );
 
     const url = enquiryEmail(result.data);
     setDraftUrl(url);
@@ -146,13 +155,9 @@ export default function SeaContact() {
           <div className="contact-field contact-field-wide"><label htmlFor="contact-message">Message / Project Details<span className="contact-required"> *</span></label><Textarea id="contact-message" name="message" placeholder="Tell us about your project…" rows={4} maxLength={2000} required aria-invalid={Boolean(errors['message'])} aria-describedby={errors['message'] ? "error-message" : undefined} />{errors['message'] && <p id="error-message" className="contact-error">{errors['message']}</p>}</div>
         </div>
         <Button type="submit" className="contact-submit" disabled={submitting}><Send size={17} />{submitting ? "Sending Enquiry…" : "Submit Enquiry"}<ArrowUpRight size={18} /></Button>
-        <p className="contact-form-note">
-          {hasConfiguredFormBackend("contact")
-            ? "Submits your enquiry directly to our studio inbox."
-            : "Opens your email app with your enquiry ready to send."}
-        </p>
+        <p className="contact-form-note">Saves your enquiry to our studio dashboard.</p>
         {deliveryError && <p className="contact-error" role="alert">{deliveryError}</p>}
-        {deliverySuccess && <div className="contact-feedback" role="status">Thank you! Your enquiry has been submitted to SEA.</div>}
+        {deliverySuccess && <div className="contact-feedback" role="status">Thank you! Message received by admin.</div>}
         {draftUrl && <div className="contact-feedback" role="status">Your enquiry draft is ready. Send it from your email app to reach SEA. <a href={draftUrl}>Open email draft<ArrowUpRight size={16} /></a></div>}
       </form>
     </section>

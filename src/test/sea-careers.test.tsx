@@ -147,11 +147,26 @@ describe("SeaCareers Page", () => {
     render(<SeaCareers />);
 
     // Click submit empty to trigger errors
-    const submitBtn = screen.getByRole("button", { name: /Prepare Application Draft/i });
+    const submitBtn = screen.getByRole("button", { name: /Submit Application/i });
     fireEvent.click(submitBtn);
 
     expect(screen.getByText("Enter your full name.")).toBeInTheDocument();
     expect(screen.getByText("Enter a valid email address.")).toBeInTheDocument();
+
+    // Test helper functions for valid application without optional portfolioUrl
+    const validWithoutPortfolio = {
+      fullName: "Ar. Priya Nair",
+      email: "priya@example.com",
+      phone: "+91 98765 43210",
+      currentLocation: "Hyderabad",
+      roleId: "senior-architect-lead",
+      experience: "Senior (5–8 Years)",
+      portfolioUrl: "",
+      resumeFileName: "priya-nair-resume.pdf",
+      resumeFileSize: 1024 * 512,
+    };
+    expect(careerApplicationSchema.safeParse(validWithoutPortfolio).success).toBe(true);
+    expect(createCareerEmailDraft(validWithoutPortfolio)).toContain("Portfolio%20Link%3A%20Not%20provided");
 
     // Test helper functions for valid application
     const validData = {
