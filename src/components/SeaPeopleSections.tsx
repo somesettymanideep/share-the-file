@@ -1,37 +1,47 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, Instagram, Linkedin, Quote, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import clientPortrait from "@/assets/sea-sample-client.jpg";
-import clientPortraitTwo from "@/assets/sea-sample-client-2.jpg";
 import portraitOne from "@/assets/sea-sample-team-1.jpg";
 import portraitTwo from "@/assets/sea-sample-team-2.jpg";
 import portraitThree from "@/assets/sea-sample-team-3.jpg";
 import portraitFour from "@/assets/sea-sample-team-4.jpg";
+import testimonialOneImg from "@/assets/testimonial-1-sree-kms-infraas.png";
+import testimonialTwoImg from "@/assets/testimonial-2-badrinath.jpg";
+import testimonialThreeImg from "@/assets/testimonial-3-pavani.jpg";
+import testimonialFourImg from "@/assets/testimonial-4-manjula-rao.jpg";
 
 const testimonials = [
   {
     quote: "True professionals — the finest design I've seen. Mr. Naresh implemented his ideas perfectly and executed flawlessly. The result became the talk of the town. I am beyond happy and would 100% recommend SEAIPL for any project.",
     name: "Sree KMS Infraas",
     role: "Client",
-    portrait: portraitTwo,
+    portrait: testimonialOneImg,
+    isLogo: true,
+    alt: "Sree KMS Infraas logo",
   },
   {
     quote: "Mr. Naresh's creative landscape design exceeded all expectations. He was easy to work with, delivered on time, and remained flexible to our feedback throughout. The result blends beautifully with the natural surroundings.",
     name: "Badrinath",
     role: "Client",
-    portrait: portraitFour,
+    portrait: testimonialTwoImg,
+    isLogo: false,
+    alt: "Portrait of client Badrinath",
   },
   {
     quote: "An excellent architect and a contemporary designer with a truly unique sense of concept. The villa design is a class apart — every detail has been thought through with care and intention.",
     name: "Pavani",
     role: "Client",
-    portrait: clientPortrait,
+    portrait: testimonialThreeImg,
+    isLogo: false,
+    alt: "Portrait of client Pavani",
   },
   {
     quote: "I just wanted to share a quick note and let you know that you guys do a really good job. The team is Attentive, efficient, and excellent communicators. I’m glad I decided to work with you, Mr. Naresh. Thank you so much for a job well done.",
     name: "Manjula Rao",
     role: "Client",
-    portrait: clientPortraitTwo,
+    portrait: testimonialFourImg,
+    isLogo: false,
+    alt: "Portrait for Manjula Rao testimonial",
   },
 ];
 
@@ -89,7 +99,7 @@ export default function SeaPeopleSections({ showTeamMeta = true, parts = "all", 
             </div>
           </div>
           <div className="people-portrait-cluster" aria-label="Choose testimonial">
-            {testimonials.map((item, index) => <Button key={item.name} variant="ghost" size="icon" className="people-portrait-choice" data-slot={(index - active + testimonials.length) % testimonials.length} aria-label={`Show testimonial ${index + 1}`} aria-pressed={active === index} title={item.name} onClick={() => setActive(index)}><img src={item.portrait} alt={`Illustrative portrait for ${item.name}`} width={816} height={816} loading="lazy" /></Button>)}
+            {testimonials.map((item, index) => <Button key={item.name} variant="ghost" size="icon" className={`people-portrait-choice${item.isLogo ? " people-portrait-choice--logo" : ""}`} data-slot={(index - active + testimonials.length) % testimonials.length} aria-label={`Show testimonial ${index + 1}`} aria-pressed={active === index} title={item.name} onClick={() => setActive(index)}><img src={item.portrait} alt={item.alt} width={816} height={816} loading="lazy" /></Button>)}
           </div>
         </div></> : <>
         <div className="people-heading people-testimonials-heading">
@@ -97,7 +107,7 @@ export default function SeaPeopleSections({ showTeamMeta = true, parts = "all", 
         </div>
         <div className="people-testimonial-layout" aria-roledescription="carousel" aria-label="Client testimonials" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
           {visibleTestimonials.map((testimonial) => testimonial && <article className="people-testimonial-card" key={testimonial.name}>
-            <div className="people-testimonial-portrait"><img src={testimonial.portrait} alt={`Illustrative portrait for ${testimonial.name}`} loading="lazy" width={816} height={816} /></div>
+            <div className={`people-testimonial-portrait${testimonial.isLogo ? " people-testimonial-portrait--logo" : ""}`}><img src={testimonial.portrait} alt={testimonial.alt} loading="lazy" width={816} height={816} /></div>
             <div className="people-quote-content">
               <Quote className="people-quote-mark" size={46} strokeWidth={1.5} fill="currentColor" aria-hidden="true" />
               <blockquote>“{testimonial.quote}”</blockquote>
