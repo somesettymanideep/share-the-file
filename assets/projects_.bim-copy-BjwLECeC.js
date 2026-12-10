@@ -1,0 +1,1 @@
+import{C as e}from"./index-C3yBxu2g.js";import{t}from"./SeaProjects-Ba6VfzDk.js";var n=e();function r(){return(0,n.jsx)(t,{category:`bim`})}export{r as component};

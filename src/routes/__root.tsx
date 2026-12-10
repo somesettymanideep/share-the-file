@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import SeaPreloader from "../components/SeaPreloader";
 import SeaSmoothScroll from "../components/SeaSmoothScroll";
+import SeaSocialRail from "../components/SeaSocialRail";
 
 function NotFoundComponent() {
   return (
@@ -132,6 +133,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <SeaSmoothScroll />
       {!isAboutPage && <SeaPreloader />}
+      <SeaSocialRail />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
