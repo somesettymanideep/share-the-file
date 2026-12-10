@@ -3424,6 +3424,7 @@ html.lenis, html.lenis body { height: auto; }
 .project-information dd { margin: 0; font-size: clamp(21px, 1.8vw, 30px); font-weight: 500; }
 .project-floorplan { padding: 0 5% 76px; }
 .project-floorplan h2 { font-size: clamp(32px, 3vw, 48px); line-height: 1.1; text-transform: uppercase; margin: 0 0 28px; }
+.project-floorplan-grid { display: grid; gap: 28px; }
 .project-floorplan-frame { margin: 0; padding: clamp(14px, 2vw, 28px); border: 1px solid var(--input); border-radius: 12px; background: #ffffff; }
 .project-floorplan-frame img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: contain; margin: 0 auto; }
 .project-adjacent { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; border-top: 1px solid var(--input); margin: 0 5%; padding-top: 32px; }

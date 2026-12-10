@@ -53,6 +53,10 @@ function ProjectDetailsPage() {
   const project = getProject(slug);
   if (!project) return null;
   const { previous, next } = getAdjacentProjects(slug);
+  const floorPlans = [
+    ...(project.floorPlan ? [project.floorPlan] : []),
+    ...(project.floorPlans ?? []),
+  ];
   return <SeaProjectShell heroHeader footerHeading={
     project.category === "architecture"
       ? <>Architecture,<br />approached differently</>
@@ -77,12 +81,16 @@ function ProjectDetailsPage() {
         ["Architecture Style", project.architectureStyle],
       ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? "To be confirmed"}</dd></div>)}</dl>
     </section>
-    {project.floorPlan && (
+    {floorPlans.length > 0 && (
       <section className="project-floorplan" aria-labelledby="project-floorplan-heading">
         <h2 id="project-floorplan-heading">Floor Plan</h2>
-        <figure className="project-floorplan-frame">
-          <img src={project.floorPlan.image} alt={project.floorPlan.alt} loading="lazy" />
-        </figure>
+        <div className="project-floorplan-grid">
+          {floorPlans.map((plan) => (
+            <figure className="project-floorplan-frame" key={plan.image}>
+              <img src={plan.image} alt={plan.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
       </section>
     )}
     <nav className="project-adjacent" aria-label="Project navigation">

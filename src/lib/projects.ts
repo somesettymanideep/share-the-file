@@ -190,6 +190,7 @@ import kanakadurga7 from "@/assets/kankadurga-interiors-seven.png";
 import kanakadurga8 from "@/assets/kankadurga-site-one.png";
 import kanakadurga9 from "@/assets/kankadurga-site-two.png";
 import chandramouliFloorPlan from "@/assets/CHANDRAMOULI RESIDENCE  floor- plan.png";
+import chandramouliFloorPlanTwo from "@/assets/CHANDRAMOULI-residence-floor-plan-two.png";
 import kishoreJainFloorPlan from "@/assets/KISHORE JAIN  floor plan.png";
 import mallikarjunFloorPlan from "@/assets/MALLIKARJUN REDDY  floor plan.png";
 import pavaniFloorPlan from "@/assets/PAVANI RESIDENCE floor plan.png";
@@ -235,6 +236,7 @@ export interface SeaProject {
   architectureStyle?: string;
   gallery?: { image: string; alt: string }[];
   floorPlan?: { image: string; alt: string };
+  floorPlans?: { image: string; alt: string }[];
 }
 
 export const SEA_PROJECTS: SeaProject[] = [
@@ -861,6 +863,12 @@ export const SEA_PROJECTS: SeaProject[] = [
       image: chandramouliFloorPlan,
       alt: "Chandramouli Residence floor plan showing bedroom suites, dressing room, family living, home theater, swimming pool with deck, covered patio, and terrace landscape",
     },
+    floorPlans: [
+      {
+        image: chandramouliFloorPlanTwo,
+        alt: "Chandramouli Residence ground floor plan showing master bedroom suite, dressing room, living room, dining, dry and wet kitchens, foyer, pooja, office, lift, and landscaped courts",
+      },
+    ],
   },
   {
     slug: "kishore-jain-duplex",

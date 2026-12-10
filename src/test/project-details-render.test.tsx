@@ -91,6 +91,12 @@ describe("Project details metadata list", () => {
     expect(floorPlanImg?.getAttribute("alt")).toContain("Pavani Residence");
     withFloorPlan.unmount();
 
+    mocks.slug = "chandramouli";
+    const withTwoFloorPlans = render(<Page />);
+    const chandramouliPlans = withTwoFloorPlans.container.querySelectorAll(".project-floorplan img");
+    expect(chandramouliPlans).toHaveLength(2);
+    withTwoFloorPlans.unmount();
+
     mocks.slug = "sweet-stories";
     const withoutFloorPlan = render(<Page />);
     expect(withoutFloorPlan.container.querySelector(".project-floorplan")).toBeNull();

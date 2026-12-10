@@ -818,6 +818,8 @@ describe("Project details", () => {
       return project?.floorPlan?.image;
     });
     expect(new Set(floorPlans).size).toBe(5);
+    expect(getProject("chandramouli")?.floorPlans).toHaveLength(1);
+    expect(getProject("chandramouli")?.floorPlans?.[0]?.image).toBeTruthy();
     expect(getProject("sweet-stories")?.floorPlan).toBeUndefined();
     expect(getProject("manjunath-interiors")?.floorPlan).toBeUndefined();
     expect(getProject("srinidhi-weekend-homes")?.floorPlan).toBeUndefined();
