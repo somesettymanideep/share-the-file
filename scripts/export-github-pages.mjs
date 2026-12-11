@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 
-process.env.ROUTER_BASEPATH = '/share-the-file';
+process.env.ROUTER_BASEPATH = '';
 
 async function runFullBuildAndExport() {
   console.log('--- Step 1: Preparing clean environment for Vite / Nitro build ---');
@@ -24,7 +24,7 @@ async function runFullBuildAndExport() {
     stdio: 'inherit',
     env: {
       ...process.env,
-      ROUTER_BASEPATH: '/share-the-file',
+      ROUTER_BASEPATH: '',
       RAYON_NUM_THREADS: process.env.RAYON_NUM_THREADS || '1',
       UV_THREADPOOL_SIZE: process.env.UV_THREADPOOL_SIZE || '1',
     },
@@ -83,7 +83,7 @@ async function runFullBuildAndExport() {
       '            except Exception:',
       "                if os.path.exists(p + '.tmp'): os.remove(p + '.tmp')",
     ].join('\n');
-    execSync(`python -c ${JSON.stringify(pyScript)}`, { stdio: 'inherit' });
+    execFileSync('python', ['-c', pyScript], { stdio: 'inherit' });
   } catch {
     console.log('Skipping Pillow image optimization (Python/Pillow unavailable)');
   }
@@ -99,38 +99,33 @@ async function runFullBuildAndExport() {
     fs.copyFileSync('public/favicon.svg', 'favicon.svg');
     console.log('Copied public/favicon.svg -> ./favicon.svg');
   }
-  // Ensure .nojekyll exists
+  // Ensure .nojekyll and CNAME exist
   fs.writeFileSync('.nojekyll', '', 'utf-8');
+  fs.writeFileSync('CNAME', 's4eaindia.com\n', 'utf-8');
 
   // Homepage & studio.html: public/studio.html
   let studioHtml = fs.readFileSync('public/studio.html', 'utf-8');
   if (!studioHtml.includes('<base href=')) {
-    studioHtml = studioHtml.replace('<head>', '<head>\n  <base href="/share-the-file/">');
+    studioHtml = studioHtml.replace('<head>', '<head>\n  <base href="/">');
   }
   studioHtml = studioHtml
-    .replaceAll('href="/about"', 'href="/share-the-file/about/"')
-    .replaceAll('href="/about-copy"', 'href="/share-the-file/about-copy/"')
-    .replaceAll('href="/careers"', 'href="/share-the-file/careers/"')
-    .replaceAll('href="/contact"', 'href="/share-the-file/contact/"')
-    .replaceAll('href="/projects"', 'href="/share-the-file/projects/architecture/"')
-    .replaceAll('href="/projects/architecture"', 'href="/share-the-file/projects/architecture/"')
-    .replaceAll('href="/projects/interior"', 'href="/share-the-file/projects/interior/"')
-    .replaceAll('href="/projects/landscape"', 'href="/share-the-file/projects/landscape/"')
-    .replaceAll('href="/projects/bim"', 'href="/share-the-file/projects/bim/"')
-    .replaceAll('href="/studio.html', 'href="/share-the-file/studio.html')
-    .replaceAll('"/images/', '"/share-the-file/images/')
-    .replaceAll("'/images/", "'/share-the-file/images/")
-    .replaceAll('src="images/', 'src="/share-the-file/images/')
-    .replaceAll('"/videos/', '"/share-the-file/videos/')
-    .replaceAll("'/videos/", "'/share-the-file/videos/")
-    .replaceAll('poster="videos/', 'poster="/share-the-file/videos/')
-    .replaceAll('src="videos/', 'src="/share-the-file/videos/')
-    .replaceAll('url("fonts/', 'url("/share-the-file/fonts/')
-    .replaceAll('["/projects/architecture"]', '["/share-the-file/projects/architecture/"]')
-    .replaceAll('["/projects/interior"]', '["/share-the-file/projects/interior/"]')
-    .replaceAll('["/projects/landscape"]', '["/share-the-file/projects/landscape/"]')
-    .replaceAll('["/projects/bim"]', '["/share-the-file/projects/bim/"]')
-    .replaceAll('href="/"', 'href="/share-the-file/"');
+    .replaceAll('href="/about"', 'href="/about/"')
+    .replaceAll('href="/about-copy"', 'href="/about-copy/"')
+    .replaceAll('href="/careers"', 'href="/careers/"')
+    .replaceAll('href="/contact"', 'href="/contact/"')
+    .replaceAll('href="/projects"', 'href="/projects/architecture/"')
+    .replaceAll('href="/projects/architecture"', 'href="/projects/architecture/"')
+    .replaceAll('href="/projects/interior"', 'href="/projects/interior/"')
+    .replaceAll('href="/projects/landscape"', 'href="/projects/landscape/"')
+    .replaceAll('href="/projects/bim"', 'href="/projects/bim/"')
+    .replaceAll('src="images/', 'src="/images/')
+    .replaceAll('poster="videos/', 'poster="/videos/')
+    .replaceAll('src="videos/', 'src="/videos/')
+    .replaceAll('url("fonts/', 'url("/fonts/')
+    .replaceAll('["/projects/architecture"]', '["/projects/architecture/"]')
+    .replaceAll('["/projects/interior"]', '["/projects/interior/"]')
+    .replaceAll('["/projects/landscape"]', '["/projects/landscape/"]')
+    .replaceAll('["/projects/bim"]', '["/projects/bim/"]');
 
   fs.writeFileSync('index.html', studioHtml, 'utf-8');
   fs.writeFileSync('studio.html', studioHtml, 'utf-8');
@@ -193,60 +188,36 @@ async function runFullBuildAndExport() {
   ];
 
   for (const { route, outDir } of routes) {
-    let res = await server.default.fetch(new Request('http://localhost/share-the-file' + route), env, context);
+    let res = await server.default.fetch(new Request('http://localhost' + route), env, context);
     if (res.status === 307 || res.status === 404) {
-      res = await server.default.fetch(new Request('http://localhost' + route), env, context);
+      res = await server.default.fetch(new Request('http://localhost' + route + '/'), env, context);
     }
     let html = await res.text();
 
     if (!html.includes('<base href=')) {
-      html = html.replace('<head>', '<head>\n    <base href="/share-the-file/">');
+      html = html.replace('<head>', '<head>\n    <base href="/">');
     }
-
-    html = html
-      .replaceAll('"/assets/', '"/share-the-file/assets/')
-      .replaceAll("'/assets/", "'/share-the-file/assets/")
-      .replaceAll('"/images/', '"/share-the-file/images/')
-      .replaceAll("'/images/", "'/share-the-file/images/")
-      .replaceAll('"/videos/', '"/share-the-file/videos/')
-      .replaceAll("'/videos/", "'/share-the-file/videos/")
-      .replaceAll('"/favicon.svg"', '"/share-the-file/favicon.svg"')
-      .replaceAll('href="/studio.html', 'href="/share-the-file/studio.html')
-      .replaceAll('href="/about-copy"', 'href="/share-the-file/about-copy/"')
-      .replaceAll('href="/about"', 'href="/share-the-file/about/"')
-      .replaceAll('href="/careers"', 'href="/share-the-file/careers/"')
-      .replaceAll('href="/contact"', 'href="/share-the-file/contact/"')
-      .replaceAll('href="/admin/login"', 'href="/share-the-file/admin/login/"')
-      .replaceAll('href="/admin/signup"', 'href="/share-the-file/admin/signup/"')
-      .replaceAll('href="/admin"', 'href="/share-the-file/admin/"')
-      .replaceAll('href="/reset-password"', 'href="/share-the-file/reset-password/"')
-      .replaceAll('href="/projects/architecture"', 'href="/share-the-file/projects/architecture/"')
-      .replaceAll('href="/projects/interior"', 'href="/share-the-file/projects/interior/"')
-      .replaceAll('href="/projects/landscape"', 'href="/share-the-file/projects/landscape/"')
-      .replaceAll('href="/projects/bim"', 'href="/share-the-file/projects/bim/"')
-      .replaceAll('href="/projects/bim-copy"', 'href="/share-the-file/projects/bim-copy/"')
-      .replaceAll('href="/"', 'href="/share-the-file/"');
 
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
     console.log(`Generated ${outDir}/index.html (${html.length} bytes, status ${res.status})`);
   }
 
-  // projects/index.html redirects to /share-the-file/projects/architecture/
+  // projects/index.html redirects to /projects/architecture/
   const projectsIndexHtml = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/share-the-file/" />
+    <base href="/" />
     <title>Projects — SEA</title>
-    <meta http-equiv="refresh" content="0; url=/share-the-file/projects/architecture/" />
+    <meta http-equiv="refresh" content="0; url=/projects/architecture/" />
     <script>
-      window.location.replace("/share-the-file/projects/architecture/" + window.location.search + window.location.hash);
+      window.location.replace("/projects/architecture/" + window.location.search + window.location.hash);
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/share-the-file/projects/architecture/">Projects — SEA</a>...</p>
+    <p>Redirecting to <a href="/projects/architecture/">Projects — SEA</a>...</p>
   </body>
 </html>`;
   fs.mkdirSync('projects', { recursive: true });
@@ -259,17 +230,16 @@ async function runFullBuildAndExport() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/share-the-file/" />
+    <base href="/" />
     <title>Studio for Eclectic Architecture</title>
     <script>
       (function() {
-        var base = "/share-the-file";
         var pathname = window.location.pathname;
-        if (pathname.indexOf(base) === 0) {
-          pathname = pathname.substring(base.length);
+        if (pathname.indexOf("/share-the-file") === 0) {
+          pathname = pathname.substring("/share-the-file".length);
         }
         if (!pathname || pathname === "/" || pathname === "/index.html") {
-          window.location.replace(base + "/");
+          window.location.replace("/");
           return;
         }
         var validRoutes = [
@@ -318,16 +288,16 @@ async function runFullBuildAndExport() {
         ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {
-            window.location.replace(base + validRoutes[i] + "/" + window.location.search + window.location.hash);
+            window.location.replace(validRoutes[i] + "/" + window.location.search + window.location.hash);
             return;
           }
         }
-        window.location.replace(base + "/");
+        window.location.replace("/");
       })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/share-the-file/">Studio for Eclectic Architecture</a>...</p>
+    <p>Redirecting to <a href="/">Studio for Eclectic Architecture</a>...</p>
   </body>
 </html>`;
   fs.writeFileSync('404.html', notFoundHtml, 'utf-8');

@@ -3,17 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/share-the-file/" />
+    <base href="/" />
     <title>Studio for Eclectic Architecture</title>
     <script>
       (function() {
-        var base = "/share-the-file";
         var pathname = window.location.pathname;
-        if (pathname.indexOf(base) === 0) {
-          pathname = pathname.substring(base.length);
+        if (pathname.indexOf("/share-the-file") === 0) {
+          pathname = pathname.substring("/share-the-file".length);
         }
         if (!pathname || pathname === "/" || pathname === "/index.html") {
-          window.location.replace(base + "/");
+          window.location.replace("/");
           return;
         }
         var validRoutes = [
@@ -62,15 +61,15 @@
         ];
         for (var i = 0; i < validRoutes.length; i++) {
           if (pathname === validRoutes[i]) {
-            window.location.replace(base + validRoutes[i] + "/" + window.location.search + window.location.hash);
+            window.location.replace(validRoutes[i] + "/" + window.location.search + window.location.hash);
             return;
           }
         }
-        window.location.replace(base + "/");
+        window.location.replace("/");
       })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/share-the-file/">Studio for Eclectic Architecture</a>...</p>
+    <p>Redirecting to <a href="/">Studio for Eclectic Architecture</a>...</p>
   </body>
 </html>
