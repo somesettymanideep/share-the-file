@@ -37,8 +37,7 @@ import {
   formatResumeFileSize,
   validateResumeFile,
 } from "@/lib/careers";
-import { deliverCareerApplication, hasConfiguredFormBackend, type FormDeliveryResult } from "@/lib/form-delivery";
-import { submitCareerApplication } from "@/lib/admin";
+import { deliverCareerApplication, hasConfiguredFormBackend } from "@/lib/form-delivery";
 
 export default function SeaCareers() {
   const [selectedDept, setSelectedDept] = useState<CareerDepartment>("All");
@@ -216,28 +215,24 @@ export default function SeaCareers() {
     setFormErrors({});
     setDeliverySuccess(false);
     setDeliveryError(null);
-    setSubmitting(true);
 
-    const [cloudResult, emailResult] = await Promise.all([
-      submitCareerApplication(parsed.data, resumeFile),
-      hasConfiguredFormBackend("careers")
-        ? deliverCareerApplication(parsed.data, resumeFile)
-        : Promise.resolve<FormDeliveryResult>({ delivered: false, provider: null }),
-    ]);
+    if (hasConfiguredFormBackend("careers")) {
+      setSubmitting(true);
+      const emailResult = await deliverCareerApplication(parsed.data, resumeFile);
+      setSubmitting(false);
 
-    setSubmitting(false);
+      if (emailResult.delivered) {
+        setDeliverySuccess(true);
+        setDraftUrl(null);
+        formElement.reset();
+        handleClearResume();
+        return;
+      }
 
-    if (cloudResult.saved || emailResult.delivered) {
-      setDeliverySuccess(true);
-      setDraftUrl(null);
-      formElement.reset();
-      handleClearResume();
-      return;
+      setDeliveryError(
+        emailResult.error ?? "Unable to submit directly right now. Your email draft is ready below.",
+      );
     }
-
-    setDeliveryError(
-      cloudResult.error ?? emailResult.error ?? "Unable to submit directly right now. Your email draft is ready below.",
-    );
 
     const mailUrl = createCareerEmailDraft(parsed.data);
     setDraftUrl(mailUrl);

@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SeaContact from "@/components/SeaContact";
 import SeaCareers from "@/components/SeaCareers";
 import {
+  DEFAULT_EMAILJS_CONFIG,
+  EMAILJS_ENDPOINT,
+  EMAILJS_SEND_FORM_ENDPOINT,
   NOTIFICATION_EMAIL,
   deliverCareerApplication,
   deliverContactEnquiry,
@@ -11,14 +14,18 @@ import {
   hasConfiguredFormBackend,
 } from "@/lib/form-delivery";
 
-const adminMocks = vi.hoisted(() => ({
-  submitContactEnquiry: vi.fn(),
-  submitCareerApplication: vi.fn(),
-}));
+const storageMock = {
+  upload: vi.fn(),
+  createSignedUrl: vi.fn(),
+  getPublicUrl: vi.fn(),
+};
 
-vi.mock("@/lib/admin", () => ({
-  submitContactEnquiry: (...args: unknown[]) => adminMocks.submitContactEnquiry(...args),
-  submitCareerApplication: (...args: unknown[]) => adminMocks.submitCareerApplication(...args),
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    storage: {
+      from: () => storageMock,
+    },
+  },
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -67,8 +74,17 @@ const sampleCareerApplication = {
 
 beforeEach(() => {
   vi.restoreAllMocks();
-  adminMocks.submitContactEnquiry.mockReset();
-  adminMocks.submitCareerApplication.mockReset();
+  storageMock.upload.mockResolvedValue({
+    data: { path: "mock-uuid-Ananya_CV.pdf" },
+    error: null,
+  });
+  storageMock.createSignedUrl.mockResolvedValue({
+    data: { signedUrl: "https://example.supabase.co/storage/v1/object/sign/resumes/mock-uuid-Ananya_CV.pdf" },
+    error: null,
+  });
+  storageMock.getPublicUrl.mockReturnValue({
+    data: { publicUrl: "https://example.supabase.co/storage/v1/object/public/resumes/mock-uuid-Ananya_CV.pdf" },
+  });
 });
 
 afterEach(() => {
@@ -76,12 +92,34 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)", () => {
-  it("pins manideep723@gmail.com as the optional email notification recipient", () => {
+describe("Form delivery via EmailJS & optional Formspree", () => {
+  it("configures EmailJS defaults for Contact and Careers forms", () => {
     expect(NOTIFICATION_EMAIL).toBe("manideep723@gmail.com");
+    expect(DEFAULT_EMAILJS_CONFIG.publicKey).toBe("RXvUMepIGk2SG_sfO");
+    expect(DEFAULT_EMAILJS_CONFIG.contact).toEqual({
+      serviceId: "service_oj4x04g",
+      templateId: "template_qa3g339",
+    });
+    expect(DEFAULT_EMAILJS_CONFIG.careers).toEqual({
+      serviceId: "service_rku4un1",
+      templateId: "template_avn8em9",
+    });
+
+    const contactCfg = getFormDeliveryConfig("contact");
+    const careersCfg = getFormDeliveryConfig("careers");
+    expect(contactCfg.emailjs).toEqual({
+      publicKey: "RXvUMepIGk2SG_sfO",
+      serviceId: "service_oj4x04g",
+      templateId: "template_qa3g339",
+    });
+    expect(careersCfg.emailjs).toEqual({
+      publicKey: "RXvUMepIGk2SG_sfO",
+      serviceId: "service_rku4un1",
+      templateId: "template_avn8em9",
+    });
   });
 
-  it("rejects non-Formspree endpoints and returns false when unconfigured", () => {
+  it("rejects non-Formspree endpoints and returns false when override clears providers", () => {
     const cfg = getFormDeliveryConfig("contact", {
       formspreeEndpoint: "https://evil.example.com/hook",
     });
@@ -95,13 +133,95 @@ describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)",
     ).toBe(true);
   });
 
-  it("returns delivered: false without hitting FormSubmit when Formspree is not configured", async () => {
+  it("returns delivered: false when override provides neither EmailJS nor Formspree", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     const result = await deliverContactEnquiry(sampleEnquiry, {});
     expect(result).toEqual({ delivered: false, provider: null });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("delivers contact enquiries via EmailJS using Contact service & template", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => "OK",
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await deliverContactEnquiry(sampleEnquiry);
+
+    expect(result).toEqual({ delivered: true, provider: "emailjs" });
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe(EMAILJS_ENDPOINT);
+    expect(init.method).toBe("POST");
+    const parsedBody = JSON.parse(init.body as string);
+    expect(parsedBody).toMatchObject({
+      service_id: "service_oj4x04g",
+      template_id: "template_qa3g339",
+      user_id: "RXvUMepIGk2SG_sfO",
+      template_params: {
+        to_email: "manideep723@gmail.com",
+        from_name: "Kiran Rao",
+        from_email: "kiran@example.com",
+        project_type: "Residence",
+      },
+    });
+  });
+
+  it("sends career resume attachment via EmailJS send-form and includes signed download URL", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => "OK",
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const resumeFile = new File(["pdf-bytes"], "Ananya_CV.pdf", { type: "application/pdf" });
+
+    const result = await deliverCareerApplication(sampleCareerApplication, resumeFile);
+
+    expect(result).toEqual({ delivered: true, provider: "emailjs" });
+    expect(storageMock.upload).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe(EMAILJS_SEND_FORM_ENDPOINT);
+    expect(init.body).toBeInstanceOf(FormData);
+    const sentForm = init.body as FormData;
+    expect(sentForm.get("service_id")).toBe("service_rku4un1");
+    expect(sentForm.get("template_id")).toBe("template_avn8em9");
+    expect(sentForm.get("user_id")).toBe("RXvUMepIGk2SG_sfO");
+    expect(sentForm.get("my_file")).toBeInstanceOf(File);
+    expect(sentForm.get("resume_download_url")).toBe(
+      "https://example.supabase.co/storage/v1/object/sign/resumes/mock-uuid-Ananya_CV.pdf",
+    );
+  });
+
+  it("falls back to EmailJS JSON with resume_download_url if send-form attachment is rejected by plan", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 403,
+        text: async () => "Attachments require paid plan",
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        text: async () => "OK",
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const resumeFile = new File(["pdf-bytes"], "Ananya_CV.pdf", { type: "application/pdf" });
+
+    const result = await deliverCareerApplication(sampleCareerApplication, resumeFile);
+
+    expect(result).toEqual({ delivered: true, provider: "emailjs" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0]![0]).toBe(EMAILJS_SEND_FORM_ENDPOINT);
+    expect(fetchMock.mock.calls[1]![0]).toBe(EMAILJS_ENDPOINT);
+    const jsonBody = JSON.parse(fetchMock.mock.calls[1]![1].body as string);
+    expect(jsonBody.template_params.resume_download_url).toBe(
+      "https://example.supabase.co/storage/v1/object/sign/resumes/mock-uuid-Ananya_CV.pdf",
+    );
   });
 
   it("delivers contact enquiries via Formspree when configured", async () => {
@@ -116,33 +236,15 @@ describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)",
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).toBe("https://formspree.io/f/contact123");
     expect(init.method).toBe("POST");
-    const parsedBody = JSON.parse(init.body as string);
-    expect(parsedBody).toMatchObject({
-      name: "Kiran Rao",
-      recipientEmail: "manideep723@gmail.com",
-    });
   });
 
-  it("submits career applications with resume upload via Formspree FormData", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+  it("displays 'Message received by admin' after valid Contact form EmailJS submission", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => "OK",
+    });
     vi.stubGlobal("fetch", fetchMock);
-    const resumeFile = new File(["pdf-bytes"], "Ananya_CV.pdf", { type: "application/pdf" });
-
-    const result = await deliverCareerApplication(sampleCareerApplication, resumeFile, {
-      formspreeEndpoint: "https://formspree.io/f/careers123",
-    });
-
-    expect(result).toEqual({ delivered: true, provider: "formspree" });
-    const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toBe("https://formspree.io/f/careers123");
-    expect(init.body).toBeInstanceOf(FormData);
-    const sentForm = init.body as FormData;
-    expect(sentForm.get("portfolioUrl")).toBe("Not provided");
-    expect(sentForm.get("resume")).toBeInstanceOf(File);
-  });
-
-  it("displays 'Message received by admin' after Lovable Cloud saves the Contact enquiry", async () => {
-    adminMocks.submitContactEnquiry.mockResolvedValue({ saved: true });
 
     render(<SeaContact />);
 
@@ -158,14 +260,19 @@ describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)",
     fireEvent.click(screen.getByRole("button", { name: /Submit Enquiry/i }));
 
     expect(await screen.findByText(/Message received by admin/i)).toBeInTheDocument();
-    expect(adminMocks.submitContactEnquiry).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      EMAILJS_ENDPOINT,
+      expect.objectContaining({ method: "POST" }),
+    );
   });
 
-  it("shows error & fallback email draft instead of false confirmation when Lovable Cloud save fails", async () => {
-    adminMocks.submitContactEnquiry.mockResolvedValue({
-      saved: false,
-      error: "Could not find the table 'public.contact_enquiries' in the schema cache",
+  it("shows error & fallback email draft instead of false confirmation when EmailJS fails", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 422,
+      text: async () => "Template error",
     });
+    vi.stubGlobal("fetch", fetchMock);
 
     render(<SeaContact />);
 
@@ -180,15 +287,18 @@ describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)",
 
     fireEvent.click(screen.getByRole("button", { name: /Submit Enquiry/i }));
 
-    expect(
-      await screen.findByText(/Could not find the table 'public\.contact_enquiries'/i),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Template error/i)).toBeInTheDocument();
     expect(screen.queryByText(/Message received by admin/i)).toBeNull();
     expect(screen.getByRole("link", { name: /Open email draft/i })).toBeInTheDocument();
   });
 
-  it("submits Careers form without Portfolio URL to Lovable Cloud and displays 'Message sent successfully'", async () => {
-    adminMocks.submitCareerApplication.mockResolvedValue({ saved: true });
+  it("submits Careers form without Portfolio URL via EmailJS send-form and displays 'Message sent successfully'", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => "OK",
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
     render(<SeaCareers />);
 
@@ -207,7 +317,10 @@ describe("Form delivery via Lovable Cloud & optional Formspree (no FormSubmit)",
 
     expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
     await waitFor(() => {
-      expect(adminMocks.submitCareerApplication).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledWith(
+        EMAILJS_SEND_FORM_ENDPOINT,
+        expect.objectContaining({ method: "POST" }),
+      );
     });
   });
 });
