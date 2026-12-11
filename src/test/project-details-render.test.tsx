@@ -108,4 +108,23 @@ describe("Project details metadata list", () => {
     const withoutFloorPlan = render(<Page />);
     expect(withoutFloorPlan.container.querySelector(".project-floorplan")).toBeNull();
   });
+
+  it("keeps the first Project Details paragraph untouched and renders the second paragraph in a separate landscape container section", () => {
+    const Page = Route.options.component;
+    if (!Page) throw new Error("Route component missing");
+
+    for (const slug of ["rega-prime", "naksthravnam", "chandramouli"]) {
+      mocks.slug = slug;
+      const view = render(<Page />);
+      const primaryParagraphs = view.container.querySelectorAll(".project-information p");
+      const landscapeParagraphs = view.container.querySelectorAll(
+        ".project-information-landscape .project-information-landscape-container p",
+      );
+      expect(primaryParagraphs, `${slug} primary paragraph count`).toHaveLength(1);
+      expect(landscapeParagraphs, `${slug} landscape paragraph count`).toHaveLength(1);
+      expect(primaryParagraphs[0]?.textContent?.trim().length).toBeGreaterThan(20);
+      expect(landscapeParagraphs[0]?.textContent?.trim().length).toBeGreaterThan(20);
+      view.unmount();
+    }
+  });
 });

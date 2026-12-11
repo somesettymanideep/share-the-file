@@ -37,27 +37,23 @@ export default function ProjectMorphGallery({ project }: { project: SeaProject }
     const context = gsap.context(() => {
       const heading = caption.querySelector("h1");
       if (heading) {
-        if (project.category === "architecture") {
-          gsap.fromTo(
-            heading,
-            { opacity: 1, scale: 1, y: "-18vh", transformOrigin: "left bottom" },
-            {
-              opacity: 1,
-              scale: 0.68,
-              y: 0,
-              delay: 2,
-              duration: 1.1,
-              ease: "power3.out",
-              transformOrigin: "left bottom",
-            },
-          );
-        } else {
-          gsap.fromTo(heading, { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power3.out" });
-        }
+        gsap.fromTo(
+          heading,
+          { opacity: 1, scale: 1, y: "-18vh", transformOrigin: "left bottom" },
+          {
+            opacity: 1,
+            scale: 0.68,
+            y: 0,
+            delay: 2,
+            duration: 1.1,
+            ease: "power3.out",
+            transformOrigin: "left bottom",
+          },
+        );
       }
     }, caption);
     return () => context.revert();
-  }, [project.slug, project.category]);
+  }, [project.slug]);
 
   const scrollToSlide = useCallback((target: number) => {
     if (isCarousel) {

@@ -118,9 +118,13 @@ describe("Project gallery photo-count rules", () => {
     scrollSpy.mockRestore();
   });
 
-  it("holds large first-slide title for 2s then zooms out to left bottom on architecture project pages", () => {
-    const project = getProject("gangadhar-estate");
-    if (!project) throw new Error("gangadhar-estate project missing");
+  it.each([
+    ["architecture", "gangadhar-estate"],
+    ["interior", "kishore-jain-duplex"],
+    ["landscape", "naksthravnam"],
+  ])("holds large first-slide title for 2s then zooms out to left bottom on %s project pages", (_category, slug) => {
+    const project = getProject(slug);
+    if (!project) throw new Error(`${slug} project missing`);
 
     const fromToSpy = gsap.fromTo as unknown as ReturnType<typeof vi.fn>;
     fromToSpy.mockClear();

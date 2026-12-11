@@ -57,6 +57,10 @@ function ProjectDetailsPage() {
     ...(project.floorPlan ? [project.floorPlan] : []),
     ...(project.floorPlans ?? []),
   ];
+  const [leadParagraph, ...detailParagraphs] = project.description
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
   return <SeaProjectShell heroHeader footerHeading={
     project.category === "architecture"
       ? <>Architecture,<br />approached differently</>
@@ -67,7 +71,10 @@ function ProjectDetailsPage() {
     <Link to="/projects/$slug" params={{ slug: project.category }} className="project-back project-back-overlay"><ArrowLeft size={18} />Back to Projects</Link>
     <ProjectMorphGallery key={slug} project={project} />
     <section className="project-information" aria-labelledby="project-information-heading">
-      <div><h2 id="project-information-heading">Project Details</h2><p>{project.description}</p></div>
+      <div>
+        <h2 id="project-information-heading">Project Details</h2>
+        {leadParagraph && <p>{leadParagraph}</p>}
+      </div>
       <dl>{[
         ["Project", project.title],
         ["Location", project.location],
@@ -83,6 +90,15 @@ function ProjectDetailsPage() {
         ["Architecture Style", project.architectureStyle],
       ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? "To be confirmed"}</dd></div>)}</dl>
     </section>
+    {detailParagraphs.length > 0 && (
+      <section className="project-information-landscape" aria-label="Additional project details">
+        <div className="project-information-landscape-container">
+          {detailParagraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    )}
     {floorPlans.length > 0 && (
       <section className="project-floorplan" aria-labelledby="project-floorplan-heading">
         <h2 id="project-floorplan-heading">Floor Plan</h2>

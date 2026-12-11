@@ -845,4 +845,18 @@ describe("Project details", () => {
     expect(SEA_PROJECT_CATEGORY_HEADING_LINES.bim).toEqual(["The Models", "Behind the Build"]);
     expect(SEA_PROJECT_CATEGORY_HEADING_LINES.architecture).toEqual(["Architecture that inspires,", "design that endures"]);
   });
+
+  it("divides every active project's details content into two paragraphs", () => {
+    const activeProjects = (["architecture", "interior", "landscape"] as const).flatMap((category) =>
+      getProjectsByCategory(category),
+    );
+    expect(activeProjects).toHaveLength(27);
+    for (const project of activeProjects) {
+      const paragraphs = project.description
+        .split(/\n{2,}/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean);
+      expect(paragraphs, `${project.category}/${project.slug} paragraph count`).toHaveLength(2);
+    }
+  });
 });
