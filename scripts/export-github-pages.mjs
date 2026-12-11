@@ -46,6 +46,47 @@ async function runFullBuildAndExport() {
     fs.cpSync('public/images', 'images', { recursive: true });
     console.log('Copied public/images -> ./images');
   }
+
+  // Optimize oversized images in ./assets and ./images when Python Pillow is available
+  try {
+    const pyScript = [
+      'import os',
+      'from PIL import Image, ImageOps',
+      "for folder in ('assets', 'images'):",
+      '    if not os.path.isdir(folder): continue',
+      '    for dirpath, _, filenames in os.walk(folder):',
+      '        for name in filenames:',
+      '            p = os.path.join(dirpath, name)',
+      '            ext = os.path.splitext(name)[1].lower()',
+      "            if ext not in ('.jpg', '.jpeg', '.png', '.webp'): continue",
+      '            orig = os.path.getsize(p)',
+      '            if orig < 200 * 1024: continue',
+      '            try:',
+      '                os.chmod(p, 0o666)',
+      '                with Image.open(p) as im:',
+      '                    im = ImageOps.exif_transpose(im)',
+      "                    max_dim = 2200 if 'floor' in name.lower() else 1800",
+      '                    if max(im.size) > max_dim: im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)',
+      "                    tmp = p + '.tmp'",
+      "                    if ext in ('.jpg', '.jpeg'):",
+      "                        if im.mode in ('RGBA', 'P', 'LA'): im = im.convert('RGB')",
+      "                        im.save(tmp, format='JPEG', quality=82, optimize=True, progressive=True)",
+      "                    elif ext == '.webp':",
+      "                        im.save(tmp, format='WEBP', quality=82, method=4)",
+      '                    else:',
+      "                        if 'floor' in name.lower() or 'logo' in name.lower():",
+      "                            im.save(tmp, format='PNG', optimize=True, compress_level=9)",
+      '                        else:',
+      "                            im.convert('RGBA').quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(tmp, format='PNG', optimize=True, compress_level=9)",
+      '                if os.path.getsize(tmp) < orig: os.replace(tmp, p)',
+      '                else: os.remove(tmp)',
+      '            except Exception:',
+      "                if os.path.exists(p + '.tmp'): os.remove(p + '.tmp')",
+    ].join('\n');
+    execSync(`python -c ${JSON.stringify(pyScript)}`, { stdio: 'inherit' });
+  } catch {
+    console.log('Skipping Pillow image optimization (Python/Pillow unavailable)');
+  }
   if (fs.existsSync('public/videos')) {
     fs.cpSync('public/videos', 'videos', { recursive: true });
     console.log('Copied public/videos -> ./videos');
