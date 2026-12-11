@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { gsap } from "gsap";
+import HistoryText from "@/components/HistoryText";
 import ProjectMorphGallery from "@/components/ProjectMorphGallery";
 import { getProject } from "@/lib/projects";
 
@@ -114,5 +116,33 @@ describe("Project gallery photo-count rules", () => {
     expect(screen.getByText("3 / 5")).toBeInTheDocument();
     expect(scrollSpy).not.toHaveBeenCalled();
     scrollSpy.mockRestore();
+  });
+
+  it("holds large first-slide title for 2s then zooms out to left bottom on architecture project pages", () => {
+    const project = getProject("gangadhar-estate");
+    if (!project) throw new Error("gangadhar-estate project missing");
+
+    const fromToSpy = gsap.fromTo as unknown as ReturnType<typeof vi.fn>;
+    fromToSpy.mockClear();
+
+    render(<ProjectMorphGallery project={project} />);
+
+    expect(fromToSpy).toHaveBeenCalledWith(
+      expect.any(HTMLElement),
+      expect.objectContaining({ scale: 1, y: "-18vh", transformOrigin: "left bottom" }),
+      expect.objectContaining({ scale: 0.68, y: 0, delay: 2, transformOrigin: "left bottom" }),
+    );
+  });
+});
+
+describe("About Where It All Began copy", () => {
+  it("uses Studio for Eclectic Architecture Pvt Ltd in paragraph 1 and At SEAIPL in paragraph 2", () => {
+    render(<HistoryText />);
+    expect(
+      screen.getByText(/^Studio for Eclectic Architecture Pvt Ltd is a dynamic firm/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/^At SEAIPL, we blend creativity with practicality/i),
+    ).toBeInTheDocument();
   });
 });
